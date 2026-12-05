@@ -23,7 +23,7 @@ export default function RegisterPage() {
     setLoading(true);
     setError("");
     try {
-      const cred = await createUserWithEmailAndPassword(firebaseAuth, email, password);
+      const cred = await createUserWithEmailAndPassword(firebaseAuth, email.trim(), password);
       if (name) await updateProfile(cred.user, { displayName: name });
       // simpan tinggi & berat (best-effort, kalau gagal bisa diubah di Settings)
       try {
@@ -36,10 +36,28 @@ export default function RegisterPage() {
           body: JSON.stringify({ ...(h > 0 ? { heightCm: h } : {}), ...(w > 0 ? { currentWeight: w } : {}) }),
         });
       } catch { /* ignore */ }
-      router.push("/onboarding");
+      // Email lama yang sudah punya profil tetap memakai progres dan status onboarding-nya.
+      let profile: { onboardingCompleted?: boolean } | null = null;
+      try {
+        const profileRes = await fetch("/api/user", {
+          headers: { Authorization: `Bearer ${await cred.user.getIdToken()}` },
+          cache: "no-store",
+        });
+        profile = profileRes.ok ? await profileRes.json() : null;
+      } catch { /* akun Firebase sudah dibuat; lanjutkan ke onboarding sebagai fallback */ }
+      router.push(profile?.onboardingCompleted === true ? "/" : "/onboarding");
       router.refresh();
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Pendaftaran gagal");
+      const code = typeof err === "object" && err !== null && "code" in err
+        ? String((err as { code: unknown }).code)
+        : "";
+      if (code === "auth/operation-not-allowed") {
+        setError("Pendaftaran email belum diaktifkan di Firebase. Aktifkan provider Email/Password di Firebase Console.");
+      } else if (code === "auth/email-already-in-use") {
+        setError("Email ini sudah terdaftar. Coba masuk atau gunakan Lupa password di halaman login.");
+      } else {
+        setError(err instanceof Error ? err.message : "Pendaftaran gagal");
+      }
       setLoading(false);
     }
   };

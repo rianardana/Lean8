@@ -5,7 +5,32 @@ import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { Eye, EyeOff } from "lucide-react";
 import { firebaseAuth, googleProvider } from "@/lib/firebase";
-import { signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+import { sendPasswordResetEmail, signInWithEmailAndPassword, signInWithPopup } from "firebase/auth";
+
+function getLoginError(err: unknown): string {
+  const code = typeof err === "object" && err !== null && "code" in err
+    ? String((err as { code: unknown }).code)
+    : "";
+
+  switch (code) {
+    case "auth/invalid-credential":
+    case "auth/user-not-found":
+    case "auth/wrong-password":
+      return "Email atau password salah. Kalau belum pernah membuat password, gunakan Daftar atau reset password.";
+    case "auth/invalid-email":
+      return "Format email belum benar.";
+    case "auth/operation-not-allowed":
+      return "Login email belum diaktifkan di Firebase. Aktifkan provider Email/Password di Firebase Console.";
+    case "auth/user-disabled":
+      return "Akun ini dinonaktifkan. Hubungi admin untuk bantuan.";
+    case "auth/too-many-requests":
+      return "Terlalu banyak percobaan. Coba lagi beberapa saat.";
+    case "auth/network-request-failed":
+      return "Koneksi bermasalah. Periksa internet lalu coba lagi.";
+    default:
+      return err instanceof Error ? err.message : "Login gagal";
+  }
+}
 
 export default function LoginPage() {
   const router = useRouter();
@@ -13,6 +38,7 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
+  const [notice, setNotice] = useState("");
   const [loading, setLoading] = useState(false);
 
   const afterAuth = async () => {
@@ -29,11 +55,31 @@ export default function LoginPage() {
     e.preventDefault();
     setLoading(true);
     setError("");
+    setNotice("");
     try {
-      await signInWithEmailAndPassword(firebaseAuth, email, password);
+      await signInWithEmailAndPassword(firebaseAuth, email.trim(), password);
       await afterAuth();
     } catch (err: unknown) {
-      setError(err instanceof Error ? err.message : "Login gagal");
+      setError(getLoginError(err));
+      setLoading(false);
+    }
+  };
+
+  const handlePasswordReset = async () => {
+    setError("");
+    setNotice("");
+    if (!email.trim()) {
+      setError("Masukkan email dulu untuk menerima tautan reset password.");
+      return;
+    }
+
+    setLoading(true);
+    try {
+      await sendPasswordResetEmail(firebaseAuth, email.trim());
+      setNotice("Jika email terdaftar, tautan reset password akan dikirim. Periksa juga folder spam.");
+    } catch (err: unknown) {
+      setError(getLoginError(err));
+    } finally {
       setLoading(false);
     }
   };
@@ -78,9 +124,15 @@ export default function LoginPage() {
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-500">Password</label>
+          <div className="flex items-center justify-between">
+            <label htmlFor="login-password" className="text-xs font-semibold text-slate-500">Password</label>
+            <button type="button" onClick={handlePasswordReset} disabled={loading} className="text-xs text-emerald-600 hover:underline disabled:opacity-50">
+              Lupa password?
+            </button>
+          </div>
           <div className="relative">
             <input
+              id="login-password"
               type={show ? "text" : "password"}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
@@ -100,6 +152,7 @@ export default function LoginPage() {
         </div>
 
         {error && <p className="text-xs text-rose-600">{error}</p>}
+        {notice && <p role="status" className="text-xs text-emerald-700">{notice}</p>}
 
         <button
           type="submit"
