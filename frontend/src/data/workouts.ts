@@ -1,4 +1,4 @@
-export type WorkoutType = "gym" | "calisthenics";
+export type WorkoutType = "gym" | "calisthenics" | "home";
 
 export interface Exercise {
   id: string;
@@ -53,11 +53,11 @@ export const WORKOUTS: Exercise[] = [
     how: "Berdiri, tekan barbel dari depan bahu ke atas kepala, kunci siku di puncak.",
     setsReps: "3 set x 6-10 rep", tip: "Kencangkan inti agar punggung bawah tidak melengkung.",
     gif: "/Overhead%20Press.webm", image: "/overhead.webp" },
-  { id: "lateral-raise", name: "Lateral Raise", type: "gym", muscle: "bahu", emoji: "🕊️",
+  { id: "lateral-raise", name: "Lateral Raise", type: "home", muscle: "bahu", emoji: "🕊️",
     how: "Angkat dumbbell ke samping setinggi bahu dengan siku sedikit menekuk, turun pelan.",
     setsReps: "4 set x 12-15 rep", tip: "Beban ringan, jangan pakai momentum.",
     gif: "/Lateral%20Raise.webm", image: "/lateral%20raise.webp" },
-  { id: "bicep-curl", name: "Bicep Curl", type: "gym", muscle: "lengan", emoji: "💪",
+  { id: "bicep-curl", name: "Bicep Curl", type: "home", muscle: "lengan", emoji: "💪",
     how: "Curl dumbbell/barbel ke atas dengan siku diam di sisi tubuh, turun penuh.",
     setsReps: "3 set x 10-12 rep", tip: "Hindari mengayunkan badan.",
     gif: "/Bicep%20Curl.webm", image: "/bicep%20curl.webp" },
@@ -77,7 +77,7 @@ export const WORKOUTS: Exercise[] = [
     how: "Barbel di depan paha, dorong pinggul ke belakang sambil turunkan barbel sepanjang kaki, rasakan regangan hamstring.",
     setsReps: "3 set x 8-12 rep", tip: "Lutut hanya menekuk sedikit.",
     gif: "/RomanianDeadlift.webm", image: "/romanian%20deadlift.webp" },
-  { id: "lunge", name: "Dumbbell Lunge", type: "gym", muscle: "kaki", emoji: "🦵",
+  { id: "lunge", name: "Dumbbell Lunge", type: "home", muscle: "kaki", emoji: "🦵",
     how: "Langkah maju lalu turunkan lutut belakang mendekati lantai, dorong kembali berdiri.",
     setsReps: "3 set x 10-12 per kaki", tip: "Tulang kering depan tegak lurus.",
     gif: "/DumbbellLunge.webm", image: "/dumbbell%20lunge.webp" },
@@ -135,8 +135,10 @@ export const WORKOUTS: Exercise[] = [
     how: "Posisi plank, tarik lutut ke dada bergantian dengan cepat, jaga pinggul rendah.",
     setsReps: "4 set x 30-45 detik", tip: "Fokus ritme stabil, bukan kecepatan membabi buta.",
     gif: "/Mountain%20Climber.webm", image: "/mountain%20climber.webp" },
-  { id: "burpee", name: "Burpee", type: "calisthenics", muscle: "fullbody", emoji: "🤸",
-    how: "Dari berdiri jongkok letakkan tangan, tendang kaki ke plank, push up, tarik kaki, lompat tegak.",
-    setsReps: "3 set x 8-15", tip: "Opsional tanpa push up di awal.",
-    gif: "/Burpee.webm", image: "/burpee.webp" },
+  // === Home Workout ===
+  { id: "running-dumble", name: "Running Dumble", type: "home", muscle: "fullbody", emoji: "🏃",
+    how: "Latihan dumbbell sambil berlari di tempat, jaga ritme napas dan kontrol beban.",
+    setsReps: "3 set x 30-60 detik", tip: "Mulai beban ringan, tingkatkan bertahap.",
+    gif: "/running%20dumble.webm", image: "/running%20dumble.webp" },
 ];
+

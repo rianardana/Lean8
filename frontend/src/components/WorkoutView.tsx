@@ -8,11 +8,12 @@ import { Dumbbell, Play, Pause, RotateCcw, Timer, ChevronRight, ChevronLeft, Arr
 import { api } from "@/lib/api";
 import { ProgramEnrollmentData } from "@/types";
 
-type TypeFilter = "all" | WorkoutType;
+type TypeFilter = "all" | WorkoutType | "home";
 
 const TYPE_LABEL: Record<WorkoutType, { label: string; cls: string }> = {
   gym: { label: "Gym", cls: "text-amber-600 bg-amber-500/10 border-amber-500/30" },
   calisthenics: { label: "Calisthenics", cls: "text-emerald-600 bg-emerald-500/10 border-emerald-500/30" },
+  home: { label: "Home Wo", cls: "text-blue-600 bg-blue-500/10 border-blue-500/30" },
 };
 
 const fmt = (s: number) => {
@@ -331,7 +332,7 @@ export const WorkoutView: React.FC = () => {
         </div>
 
         <div className="flex gap-2">
-          {([["all", "Semua"], ["gym", "Gym"], ["calisthenics", "Calisthenics"]] as const).map(([key, label]) => (
+          {([["all", "Semua"], ["gym", "Gym"], ["calisthenics", "Calisthenics"], ["home", "Home Wo"]] as const).map(([key, label]) => (
             <button
               key={key}
               onClick={() => setType(key)}
