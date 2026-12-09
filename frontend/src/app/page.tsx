@@ -20,6 +20,7 @@ import { WeeklyTargetCard } from "@/components/WeeklyTargetCard";
 import { AchievementsView } from "@/components/AchievementsView";
 import { EtaInsightCard } from "@/components/EtaInsightCard";
 import { MotivationCard } from "@/components/MotivationCard";
+import { ProactiveCoachCard } from "@/components/ProactiveCoachCard";
 import { MilestoneToast } from "@/components/MilestoneToast";
 import { XpCard } from "@/components/XpCard";
 import { QuestBoard } from "@/components/QuestBoard";
@@ -212,6 +213,7 @@ export default function Home() {
         {activeTab === "dashboard" && dashboardData && (
           <>
             <MotivationCard />
+            <ProactiveCoachCard />
             <XpCard xp={dashboardData.xp ?? 0} level={dashboardData.level ?? 1} />
             <QuestBoard onXpClaimed={refreshDashboard} />
             <QuickDailyLogCard onSaved={refreshDashboard} onOpenDailyLog={openDailyLog} />
@@ -314,3 +316,4 @@ export default function Home() {
     </div>
   );
 };
+
