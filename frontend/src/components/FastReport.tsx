@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { wibDate, ymd } from "@/lib/time";
+import { addDaysYmd, wibDate, ymd } from "@/lib/time";
 import { FastData } from "@/types";
 import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -16,14 +16,14 @@ const RANGES: { id: Range; label: string }[] = [
 ];
 
 const RANGE_HINT: Record<Range, string> = {
-  day: "Jam puasa per jam pada hari terpilih.",
+  day: "Jam puasa per hari dalam rentang tanggal terpilih.",
   week: "Jam puasa per hari dalam minggu terpilih (Senin–Minggu).",
   month: "Jam puasa per hari dalam bulan terpilih.",
   year: "Jam puasa per bulan dalam tahun terpilih.",
 };
 
 const STEP_LABEL: Record<Range, { prev: string; next: string; reset: string }> = {
-  day: { prev: "Hari sebelumnya", next: "Hari berikutnya", reset: "Hari ini" },
+  day: { prev: "Rentang sebelumnya", next: "Rentang berikutnya", reset: "7 hari terakhir" },
   week: { prev: "Minggu sebelumnya", next: "Minggu berikutnya", reset: "Minggu ini" },
   month: { prev: "Bulan sebelumnya", next: "Bulan berikutnya", reset: "Bulan ini" },
   year: { prev: "Tahun sebelumnya", next: "Tahun berikutnya", reset: "Tahun ini" },
@@ -67,27 +67,48 @@ function mondayOf(y: number, m: number, d: number): Date {
   return date;
 }
 
+function diffDays(start: string, end: string): number {
+  const s = parseYmd(start);
+  const e = parseYmd(end);
+  if (!s || !e) return 0;
+  return Math.round((Date.UTC(e.y, e.m - 1, e.d) - Date.UTC(s.y, s.m - 1, s.d)) / 86400000);
+}
+
 function fmtDayMonth(date: Date) {
   return date.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
 }
 
-function buildPeriod(range: Range, anchor: string): Period {
+function buildPeriod(range: Range, anchor: string, dayStart: string, dayEnd: string): Period {
   const p = parseYmd(anchor) ?? parseYmd(wibDate()) ?? { y: 1970, m: 1, d: 1 };
   const { y, m, d } = p;
 
   if (range === "day") {
-    const buckets: Bucket[] = Array.from({ length: 24 }, (_, h) => ({
-      label: pad2(h),
-      showLabel: h % 6 === 0,
-      start: new Date(y, m - 1, d, h).getTime(),
-      end: new Date(y, m - 1, d, h + 1).getTime(),
-      hours: 0,
-    }));
+    const s = parseYmd(dayStart) ?? p;
+    const e = parseYmd(dayEnd) ?? p;
+    const swapped = diffDays(dayStart, dayEnd) < 0;
+    const first = swapped ? e : s;
+    const count = Math.max(1, Math.abs(diffDays(dayStart, dayEnd)) + 1);
+    const step = Math.ceil(count / 12);
+    const buckets: Bucket[] = Array.from({ length: count }, (_, i) => {
+      const date = new Date(first.y, first.m - 1, first.d + i);
+      const next = new Date(first.y, first.m - 1, first.d + i + 1);
+      return {
+        label: count <= 7 ? date.toLocaleDateString("id-ID", { weekday: "short" }) : count <= 31 ? String(date.getDate()) : `${date.getDate()}/${date.getMonth() + 1}`,
+        showLabel: count <= 14 || i === 0 || i === count - 1 || i % step === 0,
+        start: date.getTime(),
+        end: next.getTime(),
+        hours: 0,
+      };
+    });
+    const firstDate = new Date(first.y, first.m - 1, first.d);
+    const lastDate = new Date(first.y, first.m - 1, first.d + count - 1);
     return {
       buckets,
       start: buckets[0].start,
       end: buckets[buckets.length - 1].end,
-      label: new Date(y, m - 1, d).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+      label: count === 1
+        ? firstDate.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" })
+        : `${fmtDayMonth(firstDate)} – ${fmtDayMonth(lastDate)}`,
     };
   }
 
@@ -158,21 +179,15 @@ function fillBuckets(buckets: Bucket[], sessions: FastData[]) {
   }
 }
 
-function fmtDuration(ms: number) {
-  const h = ms / 3600000;
-  return `${Number.isInteger(h) ? h : h.toFixed(1)} jam`;
-}
-
-function fmtDateTime(ms: number) {
-  return new Date(ms).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
-}
-
 export const FastReport: React.FC = () => {
   const [todayStr] = useState(() => wibDate());
   const today = parseYmd(todayStr) ?? { y: 1970, m: 1, d: 1 };
   const [history, setHistory] = useState<FastData[]>([]);
   const [range, setRange] = useState<Range>("week");
   const [anchor, setAnchor] = useState(todayStr);
+  const defaultDayStart = addDaysYmd(todayStr, -6);
+  const [dayStart, setDayStart] = useState(defaultDayStart);
+  const [dayEnd, setDayEnd] = useState(todayStr);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -182,7 +197,7 @@ export const FastReport: React.FC = () => {
   }, []);
 
   const anchorParts = parseYmd(anchor) ?? today;
-  const period = buildPeriod(range, anchor);
+  const period = buildPeriod(range, anchor, dayStart, dayEnd);
   const periodSessions = history.filter((f) => {
     const r = sessionRange(f);
     return r !== null && r.start < period.end && r.end > period.start;
@@ -195,29 +210,59 @@ export const FastReport: React.FC = () => {
 
   const mondayAnchor = mondayOf(anchorParts.y, anchorParts.m, anchorParts.d);
   const mondayToday = mondayOf(today.y, today.m, today.d);
-  const isCurrentPeriod =
+  const atLatestPeriod =
     range === "day"
-      ? anchor === todayStr
+      ? dayEnd === todayStr
       : range === "week"
         ? mondayAnchor.getTime() === mondayToday.getTime()
         : range === "month"
           ? anchorParts.y === today.y && anchorParts.m === today.m
           : anchorParts.y === today.y;
+  const dayIsDefault = dayStart === defaultDayStart && dayEnd === todayStr;
+  const showReset = range === "day" ? !dayIsDefault : !atLatestPeriod;
+
+  const applyDayRange = (startRaw: string, endRaw: string) => {
+    const s = parseYmd(startRaw);
+    const e = parseYmd(endRaw);
+    if (!s || !e) return;
+    let start = ymd(new Date(s.y, s.m - 1, s.d));
+    let end = ymd(new Date(e.y, e.m - 1, e.d));
+    if (start > todayStr) start = todayStr;
+    if (end > todayStr) end = todayStr;
+    if (start > end) {
+      const tmp = start;
+      start = end;
+      end = tmp;
+    }
+    if (diffDays(start, end) + 1 > 366) start = addDaysYmd(end, -365);
+    setDayStart(start);
+    setDayEnd(end);
+    setAnchor(end);
+  };
 
   const step = (dir: 1 | -1) => {
-    if (dir === 1 && isCurrentPeriod) return;
+    if (dir === 1 && atLatestPeriod) return;
+    if (range === "day") {
+      const len = Math.max(1, diffDays(dayStart, dayEnd) + 1);
+      let newEnd = addDaysYmd(dayEnd, dir * len);
+      if (newEnd > todayStr) newEnd = todayStr;
+      applyDayRange(addDaysYmd(newEnd, -(len - 1)), newEnd);
+      return;
+    }
     const { y, m, d } = anchorParts;
     let next: Date;
-    if (range === "day") next = new Date(y, m - 1, d + dir);
-    else if (range === "week") next = new Date(y, m - 1, d + 7 * dir);
+    if (range === "week") next = new Date(y, m - 1, d + 7 * dir);
     else if (range === "month") next = new Date(y, m - 1 + dir, 1);
     else next = new Date(y + dir, m - 1, Math.min(d, daysInMonth(y + dir, m)));
     setAnchor(ymd(next));
   };
 
-  const onDayPick = (value: string) => {
-    if (!parseYmd(value)) return;
-    setAnchor(value > todayStr ? todayStr : value);
+  const onDayStartPick = (value: string) => {
+    if (parseYmd(value)) applyDayRange(value, dayEnd);
+  };
+
+  const onDayEndPick = (value: string) => {
+    if (parseYmd(value)) applyDayRange(dayStart, value);
   };
 
   const onWeekPick = (value: string) => {
@@ -304,7 +349,17 @@ export const FastReport: React.FC = () => {
             <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2 rounded-2xl border border-slate-200">
               <Calendar className="w-4 h-4 text-emerald-600 shrink-0" />
               {range === "day" && (
-                <input type="date" aria-label="Pilih tanggal" value={anchor} max={todayStr} onChange={(e) => onDayPick(e.target.value)} className={pickerInputClass} />
+                <>
+                  <label className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Dari</span>
+                    <input type="date" aria-label="Tanggal mulai" value={dayStart} max={dayEnd} onChange={(e) => onDayStartPick(e.target.value)} className={pickerInputClass} />
+                  </label>
+                  <span className="text-xs text-slate-400">–</span>
+                  <label className="flex items-center gap-1.5">
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Sampai</span>
+                    <input type="date" aria-label="Tanggal selesai" value={dayEnd} min={dayStart} max={todayStr} onChange={(e) => onDayEndPick(e.target.value)} className={pickerInputClass} />
+                  </label>
+                </>
               )}
               {range === "week" && (
                 <input type="date" aria-label="Pilih tanggal dalam minggu" value={ymd(mondayAnchor)} max={todayStr} onChange={(e) => onWeekPick(e.target.value)} className={pickerInputClass} />
@@ -323,16 +378,16 @@ export const FastReport: React.FC = () => {
             <button
               type="button"
               onClick={() => step(1)}
-              disabled={isCurrentPeriod}
+              disabled={atLatestPeriod}
               aria-label={STEP_LABEL[range].next}
               className="p-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
-            {!isCurrentPeriod && (
+            {showReset && (
               <button
                 type="button"
-                onClick={() => setAnchor(todayStr)}
+                onClick={() => (range === "day" ? applyDayRange(defaultDayStart, todayStr) : setAnchor(todayStr))}
                 className="px-3 py-1.5 rounded-full text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition"
               >
                 {STEP_LABEL[range].reset}
@@ -385,24 +440,6 @@ export const FastReport: React.FC = () => {
               </div>
             </div>
 
-            {range === "day" && (
-              <div className="space-y-2">
-                <p className="text-[11px] font-mono uppercase text-slate-500">Sesi pada hari terpilih</p>
-                {periodSessions.map((f) => {
-                  const r = sessionRange(f);
-                  if (!r) return null;
-                  return (
-                    <div key={f.id} className="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
-                      <div className="min-w-0">
-                        <p className="text-xs font-semibold text-slate-800 truncate">{fmtDateTime(r.start)} – {fmtDateTime(r.end)}</p>
-                        <p className="text-[10px] text-slate-400">Target {f.planHours} jam</p>
-                      </div>
-                      <span className="shrink-0 text-sm font-black font-mono text-emerald-600">{fmtDuration(r.end - r.start)}</span>
-                    </div>
-                  );
-                })}
-              </div>
-            )}
           </>
         )}
       </div>
