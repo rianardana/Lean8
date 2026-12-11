@@ -2,57 +2,177 @@
 
 import React, { useEffect, useState } from "react";
 import { api } from "@/lib/api";
+import { wibDate, ymd } from "@/lib/time";
 import { FastData } from "@/types";
+import { Calendar, ChevronLeft, ChevronRight } from "lucide-react";
 
-type Range = "week" | "month" | "year";
+type Range = "day" | "week" | "month" | "year";
 
 const RANGES: { id: Range; label: string }[] = [
+  { id: "day", label: "Harian" },
   { id: "week", label: "Mingguan" },
   { id: "month", label: "Bulanan" },
   { id: "year", label: "Tahunan" },
 ];
 
-const DAY = 86400000;
+const RANGE_HINT: Record<Range, string> = {
+  day: "Jam puasa per jam pada hari terpilih.",
+  week: "Jam puasa per hari dalam minggu terpilih (Senin–Minggu).",
+  month: "Jam puasa per hari dalam bulan terpilih.",
+  year: "Jam puasa per bulan dalam tahun terpilih.",
+};
 
-function buildBuckets(range: Range): { label: string; start: number; end: number; hours: number }[] {
-  const now = new Date();
-  const buckets: { label: string; start: number; end: number; hours: number }[] = [];
-  if (range === "week") {
-    for (let i = 6; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
-      buckets.push({ label: d.toLocaleDateString("id-ID", { weekday: "short" }), start: d.getTime(), end: d.getTime() + DAY, hours: 0 });
-    }
-  } else if (range === "month") {
-    for (let i = 3; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i * 7);
-      buckets.push({ label: `${d.getDate()}/${d.getMonth() + 1}`, start: d.getTime(), end: d.getTime() + 7 * DAY, hours: 0 });
-    }
-  } else {
-    for (let i = 11; i >= 0; i--) {
-      const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
-      const next = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
-      buckets.push({ label: d.toLocaleDateString("id-ID", { month: "short" }), start: d.getTime(), end: next.getTime(), hours: 0 });
-    }
-  }
-  return buckets;
+const STEP_LABEL: Record<Range, { prev: string; next: string; reset: string }> = {
+  day: { prev: "Hari sebelumnya", next: "Hari berikutnya", reset: "Hari ini" },
+  week: { prev: "Minggu sebelumnya", next: "Minggu berikutnya", reset: "Minggu ini" },
+  month: { prev: "Bulan sebelumnya", next: "Bulan berikutnya", reset: "Bulan ini" },
+  year: { prev: "Tahun sebelumnya", next: "Tahun berikutnya", reset: "Tahun ini" },
+};
+
+interface Bucket {
+  label: string;
+  showLabel: boolean;
+  start: number;
+  end: number;
+  hours: number;
 }
 
-function aggregate(range: Range, history: FastData[]) {
-  const buckets = buildBuckets(range);
-  for (const f of history) {
-    if (!f.endedAt) continue;
-    const start = new Date(f.startedAt).getTime();
-    const end = new Date(f.endedAt).getTime();
-    const hours = Math.max(0, (end - start) / 3600000);
-    const b = buckets.find((b) => start >= b.start && start < b.end);
-    if (b) b.hours += hours;
+interface Period {
+  buckets: Bucket[];
+  start: number;
+  end: number;
+  label: string;
+}
+
+const pad2 = (n: number) => String(n).padStart(2, "0");
+
+function parseYmd(value: string): { y: number; m: number; d: number } | null {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  if (!match) return null;
+  const y = Number(match[1]);
+  const m = Number(match[2]);
+  const d = Number(match[3]);
+  const date = new Date(y, m - 1, d);
+  if (date.getFullYear() !== y || date.getMonth() !== m - 1 || date.getDate() !== d) return null;
+  return { y, m, d };
+}
+
+function daysInMonth(y: number, m: number) {
+  return new Date(y, m, 0).getDate();
+}
+
+function mondayOf(y: number, m: number, d: number): Date {
+  const date = new Date(y, m - 1, d);
+  date.setDate(date.getDate() - ((date.getDay() + 6) % 7));
+  return date;
+}
+
+function fmtDayMonth(date: Date) {
+  return date.toLocaleDateString("id-ID", { day: "numeric", month: "short", year: "numeric" });
+}
+
+function buildPeriod(range: Range, anchor: string): Period {
+  const p = parseYmd(anchor) ?? parseYmd(wibDate()) ?? { y: 1970, m: 1, d: 1 };
+  const { y, m, d } = p;
+
+  if (range === "day") {
+    const buckets: Bucket[] = Array.from({ length: 24 }, (_, h) => ({
+      label: pad2(h),
+      showLabel: h % 6 === 0,
+      start: new Date(y, m - 1, d, h).getTime(),
+      end: new Date(y, m - 1, d, h + 1).getTime(),
+      hours: 0,
+    }));
+    return {
+      buckets,
+      start: buckets[0].start,
+      end: buckets[buckets.length - 1].end,
+      label: new Date(y, m - 1, d).toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric" }),
+    };
   }
-  return buckets;
+
+  if (range === "week") {
+    const monday = mondayOf(y, m, d);
+    const buckets: Bucket[] = Array.from({ length: 7 }, (_, i) => {
+      const day = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i);
+      const next = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + i + 1);
+      return {
+        label: day.toLocaleDateString("id-ID", { weekday: "short" }),
+        showLabel: true,
+        start: day.getTime(),
+        end: next.getTime(),
+        hours: 0,
+      };
+    });
+    const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+    const label =
+      monday.getMonth() === sunday.getMonth() && monday.getFullYear() === sunday.getFullYear()
+        ? `${monday.getDate()} – ${sunday.getDate()} ${sunday.toLocaleDateString("id-ID", { month: "short", year: "numeric" })}`
+        : `${fmtDayMonth(monday)} – ${fmtDayMonth(sunday)}`;
+    return { buckets, start: buckets[0].start, end: buckets[buckets.length - 1].end, label };
+  }
+
+  if (range === "month") {
+    const dim = daysInMonth(y, m);
+    const buckets: Bucket[] = Array.from({ length: dim }, (_, i) => ({
+      label: String(i + 1),
+      showLabel: i % 5 === 0 || i === dim - 1,
+      start: new Date(y, m - 1, i + 1).getTime(),
+      end: new Date(y, m - 1, i + 2).getTime(),
+      hours: 0,
+    }));
+    return {
+      buckets,
+      start: buckets[0].start,
+      end: buckets[buckets.length - 1].end,
+      label: new Date(y, m - 1, 1).toLocaleDateString("id-ID", { month: "long", year: "numeric" }),
+    };
+  }
+
+  const buckets: Bucket[] = Array.from({ length: 12 }, (_, i) => ({
+    label: new Date(y, i, 1).toLocaleDateString("id-ID", { month: "short" }),
+    showLabel: true,
+    start: new Date(y, i, 1).getTime(),
+    end: new Date(y, i + 1, 1).getTime(),
+    hours: 0,
+  }));
+  return { buckets, start: buckets[0].start, end: buckets[buckets.length - 1].end, label: String(y) };
+}
+
+function sessionRange(f: FastData): { start: number; end: number } | null {
+  if (!f.endedAt) return null;
+  const start = new Date(f.startedAt).getTime();
+  const end = new Date(f.endedAt).getTime();
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start) return null;
+  return { start, end };
+}
+
+function fillBuckets(buckets: Bucket[], sessions: FastData[]) {
+  for (const f of sessions) {
+    const r = sessionRange(f);
+    if (!r) continue;
+    for (const b of buckets) {
+      const overlap = Math.min(r.end, b.end) - Math.max(r.start, b.start);
+      if (overlap > 0) b.hours += overlap / 3600000;
+    }
+  }
+}
+
+function fmtDuration(ms: number) {
+  const h = ms / 3600000;
+  return `${Number.isInteger(h) ? h : h.toFixed(1)} jam`;
+}
+
+function fmtDateTime(ms: number) {
+  return new Date(ms).toLocaleString("id-ID", { day: "numeric", month: "short", hour: "2-digit", minute: "2-digit" });
 }
 
 export const FastReport: React.FC = () => {
+  const [todayStr] = useState(() => wibDate());
+  const today = parseYmd(todayStr) ?? { y: 1970, m: 1, d: 1 };
   const [history, setHistory] = useState<FastData[]>([]);
   const [range, setRange] = useState<Range>("week");
+  const [anchor, setAnchor] = useState(todayStr);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
@@ -61,10 +181,81 @@ export const FastReport: React.FC = () => {
     return () => { mounted = false; };
   }, []);
 
-  const buckets = aggregate(range, history);
-  const completed = history.filter((f) => f.endedAt).length;
+  const anchorParts = parseYmd(anchor) ?? today;
+  const period = buildPeriod(range, anchor);
+  const periodSessions = history.filter((f) => {
+    const r = sessionRange(f);
+    return r !== null && r.start < period.end && r.end > period.start;
+  });
+  fillBuckets(period.buckets, periodSessions);
+  const buckets = period.buckets;
+  const completed = periodSessions.length;
   const totalHours = buckets.reduce((s, b) => s + b.hours, 0);
   const max = Math.max(1, ...buckets.map((b) => b.hours));
+
+  const mondayAnchor = mondayOf(anchorParts.y, anchorParts.m, anchorParts.d);
+  const mondayToday = mondayOf(today.y, today.m, today.d);
+  const isCurrentPeriod =
+    range === "day"
+      ? anchor === todayStr
+      : range === "week"
+        ? mondayAnchor.getTime() === mondayToday.getTime()
+        : range === "month"
+          ? anchorParts.y === today.y && anchorParts.m === today.m
+          : anchorParts.y === today.y;
+
+  const step = (dir: 1 | -1) => {
+    if (dir === 1 && isCurrentPeriod) return;
+    const { y, m, d } = anchorParts;
+    let next: Date;
+    if (range === "day") next = new Date(y, m - 1, d + dir);
+    else if (range === "week") next = new Date(y, m - 1, d + 7 * dir);
+    else if (range === "month") next = new Date(y, m - 1 + dir, 1);
+    else next = new Date(y + dir, m - 1, Math.min(d, daysInMonth(y + dir, m)));
+    setAnchor(ymd(next));
+  };
+
+  const onDayPick = (value: string) => {
+    if (!parseYmd(value)) return;
+    setAnchor(value > todayStr ? todayStr : value);
+  };
+
+  const onWeekPick = (value: string) => {
+    const p = parseYmd(value);
+    if (!p) return;
+    const monday = mondayOf(p.y, p.m, p.d);
+    setAnchor(ymd(monday.getTime() > mondayToday.getTime() ? new Date(today.y, today.m - 1, today.d) : monday));
+  };
+
+  const onMonthPick = (value: string) => {
+    const match = /^(\d{4})-(\d{2})$/.exec(value);
+    if (!match) return;
+    const y = Number(match[1]);
+    const m = Number(match[2]);
+    if (m < 1 || m > 12) return;
+    if (y > today.y || (y === today.y && m > today.m)) {
+      setAnchor(todayStr);
+      return;
+    }
+    setAnchor(ymd(new Date(y, m - 1, 1)));
+  };
+
+  const onYearPick = (value: string) => {
+    const y = Number(value);
+    if (!Number.isInteger(y)) return;
+    if (y > today.y) {
+      setAnchor(todayStr);
+      return;
+    }
+    setAnchor(ymd(new Date(y, anchorParts.m - 1, Math.min(anchorParts.d, daysInMonth(y, anchorParts.m)))));
+  };
+
+  const yearSet = new Set<number>([today.y, anchorParts.y]);
+  for (const f of history) {
+    const y = new Date(f.startedAt).getFullYear();
+    if (Number.isFinite(y) && y <= today.y) yearSet.add(y);
+  }
+  const yearOptions = [...yearSet].sort((a, b) => b - a);
 
   const W = 320, H = 160, P = 10;
   const pts = buckets.map((b, i) => {
@@ -75,6 +266,8 @@ export const FastReport: React.FC = () => {
   const line = pts.map((p) => `${p.x},${p.y}`).join(" ");
   const area = `0,${H} ${line} ${W},${H}`;
 
+  const pickerInputClass = "bg-transparent text-xs font-mono text-slate-800 focus:outline-none cursor-pointer";
+
   if (loading) return <div className="text-center py-16 text-slate-500 text-sm animate-pulse">Memuat laporan...</div>;
 
   return (
@@ -83,19 +276,73 @@ export const FastReport: React.FC = () => {
         <div>
           <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Laporan Puasa</span>
           <h2 className="text-2xl font-bold text-slate-900">Statistik Fasting</h2>
-          <p className="text-xs text-slate-500 mt-1">Jam puasa per {range === "week" ? "hari" : range === "month" ? "minggu" : "bulan"}.</p>
+          <p className="text-xs text-slate-500 mt-1">{RANGE_HINT[range]}</p>
         </div>
 
-        <div className="flex gap-2">
+        <div className="grid grid-cols-4 gap-2">
           {RANGES.map((r) => (
             <button
               key={r.id}
               onClick={() => setRange(r.id)}
-              className={`px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${range === r.id ? "bg-emerald-500 border-emerald-400 text-slate-950" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}
+              className={`px-2 py-2 rounded-xl text-xs font-semibold border truncate transition-all ${range === r.id ? "bg-emerald-500 border-emerald-400 text-slate-950" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}
             >
               {r.label}
             </button>
           ))}
+        </div>
+
+        <div>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => step(-1)}
+              aria-label={STEP_LABEL[range].prev}
+              className="p-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 transition"
+            >
+              <ChevronLeft className="w-4 h-4" />
+            </button>
+            <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2 rounded-2xl border border-slate-200">
+              <Calendar className="w-4 h-4 text-emerald-600 shrink-0" />
+              {range === "day" && (
+                <input type="date" aria-label="Pilih tanggal" value={anchor} max={todayStr} onChange={(e) => onDayPick(e.target.value)} className={pickerInputClass} />
+              )}
+              {range === "week" && (
+                <input type="date" aria-label="Pilih tanggal dalam minggu" value={ymd(mondayAnchor)} max={todayStr} onChange={(e) => onWeekPick(e.target.value)} className={pickerInputClass} />
+              )}
+              {range === "month" && (
+                <input type="month" aria-label="Pilih bulan dan tahun" value={`${anchorParts.y}-${pad2(anchorParts.m)}`} max={todayStr.slice(0, 7)} onChange={(e) => onMonthPick(e.target.value)} className={pickerInputClass} />
+              )}
+              {range === "year" && (
+                <select aria-label="Pilih tahun" value={anchorParts.y} onChange={(e) => onYearPick(e.target.value)} className="bg-transparent text-sm font-semibold text-slate-800 focus:outline-none cursor-pointer">
+                  {yearOptions.map((y) => (
+                    <option key={y} value={y}>{y}</option>
+                  ))}
+                </select>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={() => step(1)}
+              disabled={isCurrentPeriod}
+              aria-label={STEP_LABEL[range].next}
+              className="p-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition"
+            >
+              <ChevronRight className="w-4 h-4" />
+            </button>
+            {!isCurrentPeriod && (
+              <button
+                type="button"
+                onClick={() => setAnchor(todayStr)}
+                className="px-3 py-1.5 rounded-full text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100 transition"
+              >
+                {STEP_LABEL[range].reset}
+              </button>
+            )}
+          </div>
+          <p className="mt-2 text-sm font-semibold text-slate-800">{period.label}</p>
+          {range === "week" && (
+            <p className="mt-0.5 text-[11px] text-slate-400">Pilih tanggal apa pun di dalam minggu — laporan ditampilkan Senin sampai Minggu.</p>
+          )}
         </div>
 
         <div className="grid grid-cols-2 gap-3">
@@ -110,28 +357,53 @@ export const FastReport: React.FC = () => {
         </div>
 
         {completed === 0 ? (
-          <p className="text-xs text-slate-500 text-center py-8">Belum ada puasa selesai. Mulai atau catat puasa dulu ya.</p>
+          <p className="text-xs text-slate-500 text-center py-8">
+            {history.length === 0
+              ? "Belum ada puasa selesai. Mulai atau catat puasa dulu ya."
+              : `Tidak ada puasa pada ${period.label.toLowerCase()}. Coba pilih tanggal lain.`}
+          </p>
         ) : (
-          <div>
-            <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-44">
-              <defs>
-                <linearGradient id="fastGrad" x1="0" y1="0" x2="0" y2="1">
-                  <stop offset="0%" stopColor="#10B981" stopOpacity="0.35" />
-                  <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-              <polygon points={area} fill="url(#fastGrad)" />
-              <polyline points={line} fill="none" stroke="#10B981" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
-              {pts.map((p, i) => (
-                <circle key={i} cx={p.x} cy={p.y} r="3.5" fill="#fff" stroke="#10B981" strokeWidth="2" />
-              ))}
-            </svg>
-            <div className="flex mt-1.5">
-              {buckets.map((b, i) => (
-                <span key={i} className="flex-1 text-center text-[9px] text-slate-500 truncate">{b.label}</span>
-              ))}
+          <>
+            <div>
+              <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-44">
+                <defs>
+                  <linearGradient id="fastGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stopColor="#10B981" stopOpacity="0.35" />
+                    <stop offset="100%" stopColor="#10B981" stopOpacity="0" />
+                  </linearGradient>
+                </defs>
+                <polygon points={area} fill="url(#fastGrad)" />
+                <polyline points={line} fill="none" stroke="#10B981" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round" />
+                {pts.map((p, i) => (
+                  <circle key={i} cx={p.x} cy={p.y} r="3.5" fill="#fff" stroke="#10B981" strokeWidth="2" />
+                ))}
+              </svg>
+              <div className="flex mt-1.5">
+                {buckets.map((b, i) => (
+                  <span key={i} className="flex-1 text-center text-[9px] text-slate-500 truncate">{b.showLabel ? b.label : ""}</span>
+                ))}
+              </div>
             </div>
-          </div>
+
+            {range === "day" && (
+              <div className="space-y-2">
+                <p className="text-[11px] font-mono uppercase text-slate-500">Sesi pada hari terpilih</p>
+                {periodSessions.map((f) => {
+                  const r = sessionRange(f);
+                  if (!r) return null;
+                  return (
+                    <div key={f.id} className="flex items-center justify-between gap-3 rounded-2xl bg-slate-50 border border-slate-200 px-4 py-3">
+                      <div className="min-w-0">
+                        <p className="text-xs font-semibold text-slate-800 truncate">{fmtDateTime(r.start)} – {fmtDateTime(r.end)}</p>
+                        <p className="text-[10px] text-slate-400">Target {f.planHours} jam</p>
+                      </div>
+                      <span className="shrink-0 text-sm font-black font-mono text-emerald-600">{fmtDuration(r.end - r.start)}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
