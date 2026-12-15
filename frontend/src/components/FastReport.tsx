@@ -189,6 +189,18 @@ export const FastReport: React.FC = () => {
   const [dayStart, setDayStart] = useState(defaultDayStart);
   const [dayEnd, setDayEnd] = useState(todayStr);
   const [loading, setLoading] = useState(true);
+  const [chartEl, setChartEl] = useState<HTMLDivElement | null>(null);
+  const [chartW, setChartW] = useState(320);
+
+  useEffect(() => {
+    if (!chartEl) return;
+    const ro = new ResizeObserver((entries) => {
+      const w = Math.round(entries[0].contentRect.width);
+      if (w > 0) setChartW(w);
+    });
+    ro.observe(chartEl);
+    return () => ro.disconnect();
+  }, [chartEl]);
 
   useEffect(() => {
     let mounted = true;
@@ -204,9 +216,11 @@ export const FastReport: React.FC = () => {
   });
   fillBuckets(period.buckets, periodSessions);
   const buckets = period.buckets;
+  const todayEnd = new Date(today.y, today.m - 1, today.d + 1).getTime();
+  const visible = buckets.filter((b) => b.start < todayEnd);
   const completed = periodSessions.length;
   const totalHours = buckets.reduce((s, b) => s + b.hours, 0);
-  const max = Math.max(1, ...buckets.map((b) => b.hours));
+  const max = Math.max(1, ...visible.map((b) => b.hours));
 
   const mondayAnchor = mondayOf(anchorParts.y, anchorParts.m, anchorParts.d);
   const mondayToday = mondayOf(today.y, today.m, today.d);
@@ -302,9 +316,9 @@ export const FastReport: React.FC = () => {
   }
   const yearOptions = [...yearSet].sort((a, b) => b - a);
 
-  const W = 320, H = 160, P = 10;
-  const pts = buckets.map((b, i) => {
-    const x = buckets.length <= 1 ? W / 2 : P + (i / (buckets.length - 1)) * (W - P * 2);
+  const W = chartW, H = 176, P = 12;
+  const pts = visible.map((b, i) => {
+    const x = ((i + 0.5) / visible.length) * W;
     const y = H - P - (b.hours / max) * (H - P * 2);
     return { x, y };
   });
@@ -419,8 +433,8 @@ export const FastReport: React.FC = () => {
           </p>
         ) : (
           <>
-            <div>
-              <svg viewBox={`0 0 ${W} ${H}`} className="w-full h-44">
+            <div ref={setChartEl} className="w-full">
+              <svg viewBox={`0 0 ${W} ${H}`} width={W} height={H} className="block overflow-visible">
                 <defs>
                   <linearGradient id="fastGrad" x1="0" y1="0" x2="0" y2="1">
                     <stop offset="0%" stopColor="#10B981" stopOpacity="0.35" />
@@ -434,8 +448,8 @@ export const FastReport: React.FC = () => {
                 ))}
               </svg>
               <div className="flex mt-1.5">
-                {buckets.map((b, i) => (
-                  <span key={i} className="flex-1 text-center text-[9px] text-slate-500 truncate">{b.showLabel ? b.label : ""}</span>
+                {visible.map((b, i) => (
+                  <span key={i} className="flex-1 text-center text-[10px] text-slate-500 truncate">{b.showLabel ? b.label : ""}</span>
                 ))}
               </div>
             </div>
