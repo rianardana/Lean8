@@ -39,8 +39,6 @@ export const LearningVisual: React.FC<LearningVisualProps> = ({ visual, classNam
             alt={visual.alt}
             className={`w-full h-full object-cover ${aspectClass} transition-opacity duration-300`}
             onError={handleError}
-            loading="lazy"
-            decoding="async"
           />
           {visual.caption && (
             <div className="absolute bottom-0 left-0 right-0 px-3 py-2 bg-gradient-to-t from-[var(--lean-surface)]/90 to-transparent">
