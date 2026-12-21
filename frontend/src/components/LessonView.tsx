@@ -53,9 +53,6 @@ export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onCl
     return () => { mounted = false; };
   }, [lessonId]);
 
-  const allSectionsEngaged = lesson ? lesson.sections.every((s) => engagedSections.has(s.id)) : false;
-  const canAdvance = allSectionsEngaged || (lesson?.sections.length ?? 0) === 0;
-
   const handleSectionEngage = useCallback((id: string) => {
     setEngagedSections((prev) => new Set([...prev, id]));
   }, []);
@@ -67,7 +64,6 @@ export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onCl
 
   const handleAdvance = async () => {
     if (!lesson || saving) return;
-    if (!canAdvance) return;
 
     // Mark current lesson complete
     setSaving(true);
@@ -357,9 +353,9 @@ export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onCl
             {isLast ? (
               <button
                 onClick={handleAdvance}
-                disabled={!canAdvance || saving}
+                disabled={saving}
                 className={`w-full py-4 rounded-2xl font-bold text-sm shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${
-                  canAdvance && !saving
+                  !saving
                     ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-emerald-500/20 hover:opacity-95 active:scale-[0.98]"
                     : "bg-[var(--lean-surface)] border-[var(--lean-border)] text-[var(--lean-text-muted)]"
                 }`}
@@ -368,11 +364,6 @@ export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onCl
                   <>
                     <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
                     Menyimpan...
-                  </>
-                ) : !canAdvance ? (
-                  <>
-                    <Sparkles className="w-4 h-4" />
-                    Selesaikan semua bagian terlebih dahulu
                   </>
                 ) : (
                   <>
@@ -384,9 +375,9 @@ export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onCl
             ) : (
               <button
                 onClick={handleAdvance}
-                disabled={!canAdvance || saving}
+                disabled={saving}
                 className={`w-full py-4 rounded-2xl font-bold text-sm shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${
-                  canAdvance && !saving
+                  !saving
                     ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-emerald-500/20 hover:opacity-95 active:scale-[0.98]"
                     : "bg-[var(--lean-surface)] border-[var(--lean-border)] text-[var(--lean-text-muted)]"
                 }`}
@@ -395,11 +386,6 @@ export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onCl
                   <>
                     <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
                     Memuat...
-                  </>
-                ) : !canAdvance ? (
-                  <>
-                    <ArrowRight className="w-3 h-3" />
-                    Next
                   </>
                 ) : (
                   <>
