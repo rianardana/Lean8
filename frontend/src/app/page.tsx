@@ -26,6 +26,8 @@ import { QuickDailyLogCard } from "@/components/QuickDailyLogCard";
 import { ReflectionView } from "@/components/ReflectionView";
 import { HabitHistoryView } from "@/components/HabitHistoryView";
 import { WeightNudge } from "@/components/WeightNudge";
+import { LearningView } from "@/components/LearningView";
+import { LessonView } from "@/components/LessonView";
 import { maybeShowWeeklyReminder } from "@/lib/weekly-reminder";
 import { ensurePushSubscription, pushSupported } from "@/lib/push";
 import { DashboardData } from "@/types";
@@ -37,13 +39,14 @@ import { InstallPrompt } from "@/components/InstallPrompt";
 import { OnboardingTour } from "@/components/OnboardingTour";
 import { Sun, Moon } from "lucide-react";
 
-type Section = "home" | "growth" | "activity" | "progress";
+type Section = "home" | "growth" | "activity" | "progress" | "learn";
 
 const DEFAULT_TAB: Record<Section, string> = {
   home: "dashboard",
   growth: "prestasi",
   activity: "workout",
   progress: "progress",
+  learn: "library",
 };
 
 export default function Home() {
@@ -62,6 +65,8 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<string>(DEFAULT_TAB.home);
   const [dailyInitialDate, setDailyInitialDate] = useState<string | undefined>();
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
+  const [activeModuleId, setActiveModuleId] = useState<string | null>(null);
+  const [activeLessonId, setActiveLessonId] = useState<string | null>(null);
   const [theme, setTheme] = useState<"dark" | "light">(() => {
     if (typeof window === "undefined") return "dark";
     const stored = localStorage.getItem("leanmode_theme") as "dark" | "light" | null;
@@ -139,10 +144,21 @@ export default function Home() {
     setActiveTab("daily");
   };
 
+  const openLesson = (moduleId: string, lessonId: string) => {
+    setActiveModuleId(moduleId);
+    setActiveLessonId(lessonId);
+    setSection("learn");
+    setActiveTab("lesson");
+  };
+
   const switchSection = (s: Section) => {
     setSection(s);
     setActiveTab(DEFAULT_TAB[s]);
     if (s === "home") setDailyInitialDate(undefined);
+    if (s !== "learn") {
+      setActiveModuleId(null);
+      setActiveLessonId(null);
+    }
   };
 
   useEffect(() => {
@@ -299,6 +315,19 @@ export default function Home() {
             <ProgressView onWeightLogged={refreshDashboard} onOpenDailyLog={openDailyLog} />
             <EtaInsightCard />
             <BmiVisual weight={dashboardData?.currentWeight ?? 0} heightCm={dashboardData?.heightCm ?? 0} />
+          </>
+        )}
+        {section === "learn" && (
+          <>
+            {activeTab === "library" && <LearningView onLessonClick={openLesson} />}
+            {activeTab === "lesson" && activeLessonId && activeModuleId && (
+              <LessonView
+                moduleId={activeModuleId}
+                lessonId={activeLessonId}
+                onClose={() => setActiveTab("library")}
+                onLessonCompleted={refreshDashboard}
+              />
+            )}
           </>
         )}
       </main>

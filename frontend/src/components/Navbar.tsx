@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import { LayoutDashboard, Trophy, Dumbbell, Scale, Settings, MoreHorizontal } from "lucide-react";
+import { LayoutDashboard, Trophy, Dumbbell, Scale, Settings, MoreHorizontal, BookOpen } from "lucide-react";
 
-export type SectionType = "home" | "growth" | "activity" | "progress";
+export type SectionType = "home" | "growth" | "activity" | "progress" | "learn";
 
 interface NavbarProps {
   section: SectionType;
@@ -18,6 +18,7 @@ export const SECTIONS = [
   { id: "growth", label: "Pertumbuhan", icon: Trophy },
   { id: "activity", label: "Aktivitas", icon: Dumbbell },
   { id: "progress", label: "Progres", icon: Scale },
+  { id: "learn", label: "Pelajari", icon: BookOpen },
 ] as const;
 
 export const SECONDARY_TABS = [

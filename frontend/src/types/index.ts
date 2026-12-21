@@ -221,3 +221,65 @@ export interface AIMessageData {
   content: string;
   createdAt?: string;
 }
+
+export interface LearningModule {
+  id: string;
+  title: string;
+  subtitle: string;
+  emoji: string;
+  color: string;
+  lessons: LearningLesson[];
+  isComingSoon?: boolean;
+}
+
+export interface LearningLesson {
+  id: string;
+  moduleId: string;
+  title: string;
+  order: number;
+  xpReward: number;
+  sections: LearningSection[];
+}
+
+export type LearningSectionType = "text" | "visual" | "explore" | "reflect";
+
+export interface LearningSection {
+  id: string;
+  type: LearningSectionType;
+  title?: string;
+  content?: string;
+  visual?: LearningVisual;
+  hotspots?: LearningHotspot[];
+  question?: string;
+  options?: string[];
+  answer?: string;
+}
+
+export interface LearningVisual {
+  src: string;
+  alt: string;
+  caption?: string;
+  aspect?: "square" | "portrait" | "landscape";
+}
+
+export interface LearningHotspot {
+  id: string;
+  label: string;
+  content: string;
+  x: number; // 0-100 percent
+  y: number; // 0-100 percent
+}
+
+export interface LearningProgressData {
+  lessonId: string;
+  completed: boolean;
+  completedAt?: string;
+  xpGained?: number;
+}
+
+export interface LearningProgressList {
+  progress: LearningProgressData[];
+  totalLessons: number;
+  completedLessons: number;
+}
+

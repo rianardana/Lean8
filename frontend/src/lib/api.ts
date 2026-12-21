@@ -1,4 +1,4 @@
-import { DashboardData, DailyLogData, WeightLogData, UserSettingsData, AiReviewData, MealLogData, FoodItemData, WorkoutLogData, FastData, EtaInsightData, ProgramEnrollmentData, ProgressPhotoData, BodyMeasurementData, WeeklyRecapData, WeeklyTargetData, QuestBoardData, QuestClaimData, ProgressCalendarData, ReflectionData, AIConversationData, AIMessageData } from "@/types";
+import { DashboardData, DailyLogData, WeightLogData, UserSettingsData, AiReviewData, MealLogData, FoodItemData, WorkoutLogData, FastData, EtaInsightData, ProgramEnrollmentData, ProgressPhotoData, BodyMeasurementData, WeeklyRecapData, WeeklyTargetData, QuestBoardData, QuestClaimData, ProgressCalendarData, ReflectionData, AIConversationData, AIMessageData, LearningProgressData, LearningProgressList } from "@/types";
 import { wibDate } from "@/lib/time";
 import { firebaseAuth } from "@/lib/firebase";
 
@@ -350,5 +350,23 @@ export const api = {
     points = shuffle(points).slice(0, 5);
 
     return { date, actionablePoints: points, rawSummary: points.join("\n") };
+  },
+
+  async getLearnProgress(): Promise<LearningProgressList> {
+    const res = await request<{ progress: LearningProgressData[] }>(`/api/learn/progress`);
+    const totalLessons = 0;
+    const completedLessons = res.progress.filter((p) => p.completed).length;
+    return {
+      progress: res.progress,
+      totalLessons,
+      completedLessons,
+    };
+  },
+
+  async markLessonComplete(lessonId: string, xpReward: number): Promise<{ xpGained: number }> {
+    return request<{ xpGained: number }>(`/api/learn/progress`, {
+      method: "POST",
+      body: JSON.stringify({ lessonId, xpReward }),
+    });
   },
 };
