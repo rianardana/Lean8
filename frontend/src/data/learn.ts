@@ -29,7 +29,7 @@ export const LEARNING_MODULES: LearningModule[] = [
             id: "s2",
             type: "visual",
             visual: {
-              src: PLACEHOLDER("Anatomi tubuh manusia —Overview torso"),
+              src: "/lemak1.gif",
               alt: "Overview anatomi tubuh",
               caption: "Tubuh menyimpan lemak sebagai cadangan energi yang aman.",
               aspect: "landscape",
@@ -67,7 +67,7 @@ export const LEARNING_MODULES: LearningModule[] = [
             id: "s2",
             type: "visual",
             visual: {
-              src: PLACEHOLDER("Fungsi lemak tubuh — energi, isolasi, perlindungan"),
+              src: "/lemak2.gif",
               alt: "Fungsi lemak tubuh",
               caption: "Lemak menyimpan energi, menahan suhu, dan melindungi organ.",
               aspect: "landscape",
@@ -105,7 +105,7 @@ export const LEARNING_MODULES: LearningModule[] = [
             id: "s2",
             type: "visual",
             visual: {
-              src: PLACEHOLDER("Lemak subkutan — lapisan di bawah kulit"),
+              src: "/lemak3.gif",
               alt: "Lemak subkutan di bawah kulit",
               caption: "Lemak subkutan terletak di bawah kulit, bukan di dalam organ.",
               aspect: "landscape",
@@ -152,7 +152,7 @@ export const LEARNING_MODULES: LearningModule[] = [
             id: "s2",
             type: "visual",
             visual: {
-              src: PLACEHOLDER("Lemak viseral — di sekitar organ dalam perut"),
+              src: "/lemak4.gif",
               alt: "Lemak viseral di sekitar organ dalam",
               caption: "Lemak viseral mengelilingi organ dalam di rongga perut.",
               aspect: "landscape",
@@ -193,7 +193,7 @@ export const LEARNING_MODULES: LearningModule[] = [
             id: "s1",
             type: "visual",
             visual: {
-              src: PLACEHOLDER("Perbandingan lemak subkutan vs viseral"),
+              src: "/lemak5.gif",
               alt: "Perbandingan dua jenis lemak",
               caption: "Dua jenis lemak dengan lokasi dan ciri yang berbeda.",
               aspect: "landscape",
