@@ -19,9 +19,10 @@ interface LessonViewProps {
   onClose?: () => void;
   onLessonCompleted?: () => void;
   onNextLesson?: (nextLessonId: string) => void;
+  onPrevLesson?: (prevLessonId: string) => void;
 }
 
-export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onClose, onLessonCompleted, onNextLesson }) => {
+export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onClose, onLessonCompleted, onNextLesson, onPrevLesson }) => {
   const router = useRouter();
   const lessons = getOrderedLessons(moduleId);
   const lesson = findLessonById(moduleId, lessonId);
@@ -89,8 +90,8 @@ export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onCl
   };
 
   const handleBack = () => {
-    if (prevLessonId) {
-      router.push(`?lesson=${prevLessonId}&module=${moduleId}`);
+    if (prevLessonId && onPrevLesson) {
+      onPrevLesson(prevLessonId);
     } else {
       onClose?.() ?? router.back();
     }
@@ -353,61 +354,61 @@ export const LessonView: React.FC<LessonViewProps> = ({ moduleId, lessonId, onCl
 
       {/* Bottom navigation */}
       <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-5 sm:p-6">
-        {isLast ? (
-          <button
-            onClick={handleAdvance}
-            disabled={!canAdvance || saving}
-            className={`w-full py-4 rounded-2xl font-bold text-sm shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${
-              canAdvance && !saving
-                ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-emerald-500/20 hover:opacity-95 active:scale-[0.98]"
-                : "bg-[var(--lean-surface)] border-[var(--lean-border)] text-[var(--lean-text-muted)]"
-            }`}
-          >
-            {saving ? (
-              <>
-                <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                Menyimpan...
-              </>
-            ) : !canAdvance ? (
-              <>
-                <Sparkles className="w-4 h-4" />
-                Selesaikan semua bagian terlebih dahulu
-              </>
+            {isLast ? (
+              <button
+                onClick={handleAdvance}
+                disabled={!canAdvance || saving}
+                className={`w-full py-4 rounded-2xl font-bold text-sm shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${
+                  canAdvance && !saving
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-emerald-500/20 hover:opacity-95 active:scale-[0.98]"
+                    : "bg-[var(--lean-surface)] border-[var(--lean-border)] text-[var(--lean-text-muted)]"
+                }`}
+              >
+                {saving ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                    Menyimpan...
+                  </>
+                ) : !canAdvance ? (
+                  <>
+                    <Sparkles className="w-4 h-4" />
+                    Selesaikan semua bagian terlebih dahulu
+                  </>
+                ) : (
+                  <>
+                    <CheckCircle2 className="w-4 h-4" />
+                    Selesaikan Modul
+                  </>
+                )}
+              </button>
             ) : (
-              <>
-                <CheckCircle2 className="w-4 h-4" />
-                Selesaikan Modul
-              </>
+              <button
+                onClick={handleAdvance}
+                disabled={!canAdvance || saving}
+                className={`w-full py-4 rounded-2xl font-bold text-sm shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${
+                  canAdvance && !saving
+                    ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-emerald-500/20 hover:opacity-95 active:scale-[0.98]"
+                    : "bg-[var(--lean-surface)] border-[var(--lean-border)] text-[var(--lean-text-muted)]"
+                }`}
+              >
+                {saving ? (
+                  <>
+                    <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
+                    Memuat...
+                  </>
+                ) : !canAdvance ? (
+                  <>
+                    <ArrowRight className="w-3 h-3" />
+                    Next
+                  </>
+                ) : (
+                  <>
+                    <ArrowRight className="w-3 h-3" />
+                    Next
+                  </>
+                )}
+              </button>
             )}
-          </button>
-        ) : (
-          <button
-            onClick={handleAdvance}
-            disabled={!canAdvance || saving}
-            className={`w-full py-4 rounded-2xl font-bold text-sm shadow-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2 ${
-              canAdvance && !saving
-                ? "bg-gradient-to-r from-emerald-500 to-teal-500 text-slate-950 shadow-emerald-500/20 hover:opacity-95 active:scale-[0.98]"
-                : "bg-[var(--lean-surface)] border-[var(--lean-border)] text-[var(--lean-text-muted)]"
-            }`}
-          >
-            {saving ? (
-              <>
-                <div className="w-4 h-4 border-2 border-slate-950 border-t-transparent rounded-full animate-spin" />
-                Memuat...
-              </>
-            ) : !canAdvance ? (
-              <>
-                <Sparkles className="w-4 h-4" />
-                Selesaikan semua bagian terlebih dahulu
-              </>
-            ) : (
-              <>
-                Next
-                <ArrowRight className="w-3 h-3" />
-              </>
-            )}
-          </button>
-        )}
         <p className="mt-2 text-[10px] text-center text-[var(--lean-text-muted)]">
           Hadiah +{lesson.xpReward} XP setelah menyelesaikan pelajaran ini.
         </p>

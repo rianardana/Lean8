@@ -327,6 +327,7 @@ export default function Home() {
                 onClose={() => setActiveTab("library")}
                 onLessonCompleted={refreshDashboard}
                 onNextLesson={(nextLessonId) => setActiveLessonId(nextLessonId)}
+                onPrevLesson={(prevLessonId) => setActiveLessonId(prevLessonId)}
               />
             )}
           </>
