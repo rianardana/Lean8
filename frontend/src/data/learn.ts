@@ -311,3 +311,29 @@ export function findLessonById(moduleId: string, lessonId: string): LearningLess
   if (!mod) return undefined;
   return mod.lessons.find((l) => l.id === lessonId);
 }
+
+export function getOrderedLessons(moduleId: string): LearningLesson[] {
+  const mod = findModuleById(moduleId);
+  if (!mod) return [];
+  return [...mod.lessons].sort((a, b) => a.order - b.order);
+}
+
+export function getNextLessonId(moduleId: string, currentLessonId: string): string | undefined {
+  const lessons = getOrderedLessons(moduleId);
+  const idx = lessons.findIndex((l) => l.id === currentLessonId);
+  if (idx < 0 || idx === lessons.length - 1) return undefined;
+  return lessons[idx + 1].id;
+}
+
+export function getPrevLessonId(moduleId: string, currentLessonId: string): string | undefined {
+  const lessons = getOrderedLessons(moduleId);
+  const idx = lessons.findIndex((l) => l.id === currentLessonId);
+  if (idx <= 0) return undefined;
+  return lessons[idx - 1].id;
+}
+
+export function isLastLesson(moduleId: string, lessonId: string): boolean {
+  const lessons = getOrderedLessons(moduleId);
+  if (lessons.length === 0) return true;
+  return lessons[lessons.length - 1].id === lessonId;
+}
