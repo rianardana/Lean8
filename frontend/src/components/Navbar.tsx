@@ -8,6 +8,8 @@ export type SectionType = "home" | "growth" | "activity" | "progress";
 interface NavbarProps {
   section: SectionType;
   setSection: (section: SectionType) => void;
+  activeTab: string;
+  setActiveTab: (tab: string) => void;
   onOpenMore: () => void;
 }
 
@@ -22,8 +24,23 @@ export const SECONDARY_TABS = [
   { id: "settings", label: "Setting", icon: Settings },
 ] as const;
 
-export const Navbar: React.FC<NavbarProps> = ({ section, setSection, onOpenMore }) => {
+const ACTIVITY_TABS = [
+  { id: "fast", label: "Puasa", icon: Dumbbell },
+  { id: "workout", label: "Workout", icon: Dumbbell },
+  { id: "nutrition", label: "Nutrisi", icon: LayoutDashboard },
+  { id: "mealprep", label: "Meal Prep", icon: LayoutDashboard },
+  { id: "fastReport", label: "Laporan Puasa", icon: LayoutDashboard },
+] as const;
+
+const PROGRESS_TABS = [
+  { id: "progress", label: "Berat", icon: Scale },
+  { id: "bmi", label: "BMI", icon: Scale },
+] as const;
+
+export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, setActiveTab, onOpenMore }) => {
   const moreSections = ["activity", "progress"];
+
+  const subTabs = section === "activity" ? ACTIVITY_TABS : section === "progress" ? PROGRESS_TABS : [];
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#0b1016]/95 backdrop-blur-xl border-t border-[#232e3a] safe-area-pb">
@@ -59,6 +76,27 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, onOpenMore 
           <span className={`text-[10px] font-medium leading-none ${moreSections.includes(section) ? "text-emerald-400" : ""}`}>Lainnya</span>
         </button>
       </div>
+
+      {moreSections.includes(section) && subTabs.length > 0 && (
+        <div className="max-w-4xl mx-auto px-2 mt-1 space-y-0.5">
+          {subTabs.map((t) => {
+            const isActive = activeTab === t.id;
+            return (
+              <button
+                key={t.id}
+                onClick={() => setActiveTab(t.id)}
+                className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition ${
+                  isActive
+                    ? "bg-[#131a23] text-emerald-400 border border-emerald-500/30"
+                    : "text-slate-400 hover:text-slate-200 hover:bg-[#131a23]/50"
+                }`}
+              >
+                {t.label}
+              </button>
+            );
+          })}
+        </div>
+      )}
     </nav>
   );
 };

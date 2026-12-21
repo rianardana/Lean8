@@ -35,6 +35,7 @@ import { onAuthStateChanged, signOut, User as FirebaseUser } from "firebase/auth
 import Swal from "sweetalert2";
 import { InstallPrompt } from "@/components/InstallPrompt";
 import { OnboardingTour } from "@/components/OnboardingTour";
+import { Sun, Moon } from "lucide-react";
 
 type Section = "home" | "growth" | "activity" | "progress";
 
@@ -61,6 +62,28 @@ export default function Home() {
   const [activeTab, setActiveTab] = useState<string>(DEFAULT_TAB.home);
   const [dailyInitialDate, setDailyInitialDate] = useState<string | undefined>();
   const [dashboardData, setDashboardData] = useState<DashboardData | null>(null);
+  const [theme, setTheme] = useState<"dark" | "light">(() => {
+    if (typeof window === "undefined") return "dark";
+    const stored = localStorage.getItem("leanmode_theme") as "dark" | "light" | null;
+    const system = window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark";
+    return stored ?? system;
+  });
+
+  useEffect(() => {
+    if (isPending) return;
+    if (!firebaseUser) router.push("/login");
+  }, [isPending, firebaseUser, router]);
+
+  useEffect(() => {
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+      document.documentElement.classList.remove("light");
+    } else {
+      document.documentElement.classList.remove("dark");
+      document.documentElement.classList.add("light");
+    }
+    localStorage.setItem("leanmode_theme", theme);
+  }, [theme]);
   const [showTour, setShowTour] = useState(() => {
     if (typeof window === "undefined") return false;
     const params = new URLSearchParams(window.location.search);
@@ -146,6 +169,17 @@ export default function Home() {
   }, [isPending, firebaseUser, router]);
 
   useEffect(() => {
+    if (theme === "dark") {
+      document.documentElement.classList.add("dark");
+      document.documentElement.classList.remove("light");
+    } else {
+      document.documentElement.classList.remove("dark");
+      document.documentElement.classList.add("light");
+    }
+    localStorage.setItem("leanmode_theme", theme);
+  }, [theme]);
+
+  useEffect(() => {
     if (!window.matchMedia("(display-mode: standalone)").matches) return;
     history.pushState(null, "", location.href);
     let exitArmed = false;
@@ -181,6 +215,10 @@ export default function Home() {
     router.refresh();
   };
 
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
   const user = firebaseUser;
 
   if (isPending) {
@@ -192,8 +230,8 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-[#0b1016] text-slate-200 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-400">
-      <header className="sticky top-0 z-40 bg-[#0b1016]/90 backdrop-blur-xl border-b border-[#232e3a] px-4 py-3">
+    <div className="min-h-screen text-slate-200 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-400" style={{ backgroundColor: "var(--lean-bg)", color: "var(--lean-text)" }}>
+      <header className="sticky top-0 z-40 bg-[#0b1016]/90 backdrop-blur-xl border-b border-[#232e3a] px-4 py-3" style={{ backgroundColor: "rgba(19, 26, 35, 0.9)" }}>
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <img src="/Logo_LeanMode.png" alt="Lean Mode Logo" className="h-8 w-8" />
@@ -206,6 +244,13 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-2">
             <span className="text-sm font-bold bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">{user?.displayName ?? user?.email ?? "User"}</span>
+            <button
+              onClick={toggleTheme}
+              className="p-2 rounded-full bg-[#131a23] text-slate-300 border border-[#232e3a] hover:bg-[#1c2530] hover:text-slate-100 transition"
+              aria-label="Ganti tema"
+            >
+              {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
+            </button>
             <button
               onClick={handleLogout}
               className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#131a23] text-slate-300 border border-[#232e3a] hover:bg-[#1c2530] hover:text-slate-100 transition"
@@ -261,6 +306,8 @@ export default function Home() {
       <Navbar
         section={section}
         setSection={switchSection}
+        activeTab={activeTab}
+        setActiveTab={setActiveTab}
         onOpenMore={() => setMoreOpen(true)}
       />
 

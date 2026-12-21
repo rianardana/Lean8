@@ -128,7 +128,8 @@ export const api = {
   },
 
   async getConversations(): Promise<AIConversationData[]> {
-    return request<AIConversationData[]>(`/api/ai/conversation`);
+    const res = await request<{ conversations: AIConversationData[] }>(`/api/ai/conversation`);
+    return res.conversations;
   },
 
   async getConversationMessages(conversationId: number): Promise<{ conversationId: number; messages: AIMessageData[] }> {
