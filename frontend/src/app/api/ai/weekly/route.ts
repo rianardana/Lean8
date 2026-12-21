@@ -15,22 +15,16 @@ export async function GET() {
   const from = dates[0]
   const to = dates[6]
 
-  const [user, weights, logs, workouts, fasts] = await Promise.all([
+  const [user, weights, logs, reflections, workouts] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
-    prisma.weightLog.findMany({ where: { userId }, orderBy: { date: 'asc' } }),
-    prisma.dailyLog.findMany({ where: { userId, date: { gte: from, lte: to } } }),
+    prisma.weightLog.findMany({ where: { userId, date: { gte: from, lte: to } }, orderBy: { date: 'asc' } }),
+    prisma.dailyLog.findMany({ where: { userId, date: { gte: from, lte: to } }, orderBy: { date: 'asc' } }),
+    prisma.reflection.findMany({ where: { userId, date: { gte: from, lte: to } }, orderBy: { date: 'asc' } }),
     prisma.workoutLog.findMany({ where: { userId, date: { gte: from, lte: to } } }),
-    prisma.fast.findMany({ where: { userId, startedAt: { gte: new Date(Date.now() - 6 * 86400000) } } }),
   ])
 
   const isBulk = user?.goal === 'bulk'
-  const target = user?.targetWeight ?? 65
   const current = weights.length ? weights[weights.length - 1].weight : (user?.currentWeight ?? 86)
-
-  const weekWeights = weights.filter((w) => w.date >= from && w.date <= to)
-  const firstW = weekWeights.length ? weekWeights[0].weight : (weights[0]?.weight ?? current)
-  const lastW = weekWeights.length ? weekWeights[weekWeights.length - 1].weight : current
-  const delta = Math.round((lastW - firstW) * 10) / 10
 
   const consistency = logs.length
     ? Math.round((logs.reduce((s, l) => s + countCompleted(l), 0) / (logs.length * 6)) * 100)
@@ -38,26 +32,47 @@ export async function GET() {
   const activeDays = logs.filter((l) => countCompleted(l) > 0).length
   const workoutCount = workouts.length
   const workoutMinutes = workouts.reduce((s, w) => s + w.minutes, 0)
-  const fastCount = fasts.length
-  const avgFastHours = fasts.length ? Math.round((fasts.reduce((s, f) => s + f.planHours, 0) / fasts.length) * 10) / 10 : 0
+  const reflectionDays = reflections.length
+
+  const habitCounts: Record<string, number> = {}
+  for (const l of logs) {
+    for (const k of ["workout", "ifCompleted", "proteinCompleted", "waterCompleted", "sleepCompleted", "noSnack"] as const) {
+      if (l[k]) habitCounts[k] = (habitCounts[k] || 0) + 1
+    }
+  }
+
+  const topHabits = Object.entries(habitCounts)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 3)
+    .map(([k, v]) => `${k}: ${v}/7`)
+    .join(" • ")
+
+  const reflectionSummary = reflections.length
+    ? reflections.map((r) => `${r.date}: ${JSON.stringify(r.answers)}`).join("; ")
+    : "belum ada refleksi"
 
   const dataBlock = `
 Rentang: ${from} s/d ${to}
 Goal: ${isBulk ? 'BULKING (naik otot)' : 'CUTTING (turun berat/lean)'}
-Berat: ${firstW} -> ${lastW} kg (${delta >= 0 ? '+' : ''}${delta} kg) | Target: ${target} kg
+Berat sekarang: ${current} kg (indikator pendukung)
+
 Konsistensi habit: ${consistency}% (${activeDays}/7 hari aktif)
-Workout: ${workoutCount} sesi, ${workoutMinutes} menit total
-Puasa (IF): ${fastCount} sesi, rata-rata ${avgFastHours} jam
+Habit paling sering: ${topHabits || "belum ada data"}
+Workout: ${workoutCount} sesi, ${workoutMinutes} menit
+Refleksi tercatat: ${reflectionDays}/7 hari
+Isi refleksi: ${reflectionSummary}
 `
 
-  const prompt = `Kamu Lean Mode Coach, personal coach nutrisi & fitness yang hangat, jujur, dan memotivasi.
+  const prompt = `Kamu Lean Mode Coach, personal coach yang ramah dan non-judgmental.
 
-TUGAS: Tulis rekap mingguan singkat (7 hari terakhir) untuk user, berdasarkan DATA di bawah. Fokus ke apa yang udah dicapai + 2-3 rekomendasi konkret untuk minggu depan.
+TUGAS: Tulis rekap mingguan perilaku (7 hari terakhir) untuk user. Fokus pada kebiasaan yang sudah terbangun + 2-3 saran kecil untuk minggu depan. Bukan tentang berat badan atau hukuman.
 
 ATURAN:
-- Grounded ke data: sebut angka spesifik (konsistensi, workout, puasa, tren berat), bukan pujian kosong.
-- Hormati goal: CUTTING = fokus turun berat/lean; BULKING = fokus naik otot.
-- Kalau ada metrik 0/kosong, jangan pura-pura prestasi — dorong user untuk mulai.
+- Grounded ke data: sebut angka spesifik (konsistensi habit, workout, refleksi), bukan pujian kosong.
+- Berbicara tentang kebiasaan sebagai tindakan positif, bukan penilaian atau hukuman. Hindari kata "gagal", "buruk", "bolong".
+- Jika ada metrik 0/kosong, dorong dengan lembut untuk mulai kecil, jangan pura-pura prestasi.
+- Sertakan insight dari refleksi user jika ada.
+- Hormati goal: CUTTING = fokus perilaku lean; BULKING = fokus perilaku naik otot.
 - Bahasa Indonesia casual, hangat, to-the-point. Format: 3-5 poin pendek, tiap poin diawali "•", tanpa markdown lain. JANGAN pakai emoji sama sekali.
 
 === DATA MINGGU INI ===
@@ -82,13 +97,13 @@ Tulis rekapnya:`
   }
 
   if (!recap) {
-    recap = `• Konsistensi habit minggu ini ${consistency}% (${activeDays}/7 hari aktif).\n• ${workoutCount} sesi workout (${workoutMinutes} menit), ${fastCount} sesi puasa (rata-rata ${avgFastHours} jam).\n• Berat ${delta >= 0 ? `naik ${delta} kg` : `turun ${Math.abs(delta)} kg`} (${firstW} → ${lastW} kg).\n• Pertahankan ritmenya minggu depan — konsistensi kecil tiap hari yang bikin beda.`
+    recap = `• Konsistensi habit minggu ini ${consistency}% (${activeDays}/7 hari aktif).\n• ${workoutCount} sesi workout (${workoutMinutes} menit).\n• Refleksi tercatat ${reflectionDays}/7 hari.\n• ${topHabits ? `Habit terkuat: ${topHabits}.` : "Mulai kecil dari satu kebiasaan yang rasakan ringan."}\n• Pertahankan ritmenya minggu depan — konsistensi kecil tiap hari yang bikin beda.`
   }
 
   return NextResponse.json({
     rangeStart: from,
     rangeEnd: to,
     recap,
-    stats: { consistency, activeDays, workoutCount, workoutMinutes, fastCount, avgFastHours },
+    stats: { consistency, activeDays, workoutCount, workoutMinutes, reflectionDays },
   })
 }

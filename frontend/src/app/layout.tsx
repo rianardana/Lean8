@@ -22,19 +22,19 @@ export const metadata: Metadata = {
 };
 
 export const viewport = {
-  themeColor: "#f8fafc",
+  themeColor: "#0b1016",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased dark`}
     >
       <head>
         <link rel="manifest" href="/manifest.webmanifest" />
       </head>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col dark">{children}</body>
     </html>
   );
 }

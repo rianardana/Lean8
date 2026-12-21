@@ -49,6 +49,8 @@ model User {
   progressPhotos     ProgressPhoto[]
   bodyMeasurements   BodyMeasurement[]
   xpEvents           XpEvent[]
+  reflections        Reflection[]
+  aiConversations    AIConversation[]
   xp                 Int            @default(0)
   level              Int            @default(1)
 }
@@ -215,4 +217,40 @@ model XpEvent {
 
   @@unique([userId, kind, refKey])
   @@index([userId, createdAt])
+}
+
+model Reflection {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  date      String // YYYY-MM-DD
+  answers   Json     // optional reflection answers (mood, energy, win, struggle, note)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, date])
+  @@index([userId, date])
+}
+
+model AIConversation {
+  id        Int      @id @default(autoincrement())
+  userId    Int
+  title     String   @default("Percakapan Coach AI")
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages  AIMessage[]
+
+  @@index([userId, updatedAt])
+}
+
+model AIMessage {
+  id        Int      @id @default(autoincrement())
+  conversationId Int
+  role      String   // user | assistant
+  content   String
+  createdAt DateTime @default(now())
+  conversation AIConversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@index([conversationId, createdAt])
 }

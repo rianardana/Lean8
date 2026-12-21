@@ -21,15 +21,22 @@ export async function GET() {
   const from = wibNow()
   from.setDate(from.getDate() - (DAYS - 1))
 
-  const logs = await prisma.dailyLog.findMany({
-    where: { userId, date: { gte: key(from) } },
-    select: {
-      date: true, workout: true, ifCompleted: true, proteinCompleted: true,
-      waterCompleted: true, sleepCompleted: true, noSnack: true,
-    },
-  })
+  const [logs, reflections] = await Promise.all([
+    prisma.dailyLog.findMany({
+      where: { userId, date: { gte: key(from) } },
+      select: {
+        date: true, workout: true, ifCompleted: true, proteinCompleted: true,
+        waterCompleted: true, sleepCompleted: true, noSnack: true,
+      },
+    }),
+    prisma.reflection.findMany({
+      where: { userId, date: { gte: key(from) } },
+      select: { date: true },
+    }),
+  ])
 
   const byDate = new Map(logs.map((l) => [l.date, countCompleted(l)]))
+  const reflectionDates = new Set(reflections.map((r) => r.date))
 
   const days: { date: string; count: number }[] = []
   for (let i = DAYS - 1; i >= 0; i--) {
@@ -44,9 +51,17 @@ export async function GET() {
   for (let i = DAYS - 1; i >= 0; i--) {
     const c = days[i].count
     if (c >= 4) streak++
-    else if (i === DAYS - 1 && c === 0) continue // hari ini belum diisi
+    else if (i === DAYS - 1 && c === 0) continue
     else break
   }
 
-  return NextResponse.json({ streak, days })
+  // Reflection streak: hari berturut dengan refleksi, berakhir hari ini.
+  let reflectionStreak = 0
+  for (let i = DAYS - 1; i >= 0; i--) {
+    if (reflectionDates.has(days[i].date)) reflectionStreak++
+    else if (i === DAYS - 1 && !reflectionDates.has(days[i].date)) continue
+    else break
+  }
+
+  return NextResponse.json({ streak, reflectionStreak, days })
 }

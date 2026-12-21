@@ -10,7 +10,6 @@ export async function POST(req: NextRequest) {
   if (userId == null) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 })
   const today = wibDate()
 
-  // --- KUMPULIN DATA REAL USER ---
   const [user, todayLog, todayMeals, weights, logs7] = await Promise.all([
     prisma.user.findUnique({ where: { id: userId } }),
     prisma.dailyLog.findUnique({ where: { userId_date: { userId, date: today } } }),
@@ -19,12 +18,6 @@ export async function POST(req: NextRequest) {
     prisma.dailyLog.findMany({ where: { userId }, orderBy: { date: 'desc' }, take: 7 }),
   ])
 
-  // Streak: berapa hari berturut workout TERAKHIR terlewatkan
-  let workoutStreakMissed = 0
-  for (const l of logs7) {
-    if (!l.workout) workoutStreakMissed++
-    else break
-  }
   const workoutDays7 = logs7.filter((l) => l.workout).length
   const isBulk = user?.goal === 'bulk'
   const now = wibNow()
@@ -34,19 +27,26 @@ export async function POST(req: NextRequest) {
   const newUser = logs7.length === 0
   const rekapBlock = newUser
     ? 'User BARU — belum ada history minggu ini. Jangan menilai minggu ini buruk.'
-    : `- Hari workout: ${workoutDays7}/${logs7.length}\n- Streak tanpa workout di akhir: ${workoutStreakMissed} hari berturut-turut`
+    : `- Hari workout tercatat 7 hari terakhir: ${workoutDays7}/${logs7.length}`
 
-  // Tren berat
   const latestW = weights[0]?.weight
   const weekAgoW = weights[weights.length - 1]?.weight
   const weightDelta = latestW && weekAgoW ? Math.round((latestW - weekAgoW) * 10) / 10 : null
 
-  // Kalori & protein hari ini
   const kcalToday = todayMeals.reduce((s, m) => s + m.calories, 0)
   const proteinToday = todayMeals.reduce((s, m) => s + m.protein, 0)
   const mealsSummary = todayMeals.length
     ? todayMeals.map((m) => `${m.foodName} (${m.calories}kcal)`).join(', ')
     : 'belum ada makanan tercatat hari ini'
+
+  const completedHabits = [
+    todayLog?.workout ? 'Gerak' : null,
+    todayLog?.ifCompleted ? (isBulk ? 'Surplus' : 'Puasa') : null,
+    todayLog?.proteinCompleted ? 'Protein' : null,
+    todayLog?.waterCompleted ? 'Air' : null,
+    todayLog?.sleepCompleted ? 'Tidur' : null,
+    todayLog?.noSnack ? 'No snack' : null,
+  ].filter(Boolean)
 
   const dataBlock = `
 === DATA USER HARI INI (${today}) ===
@@ -62,13 +62,7 @@ Protein masuk hari ini: ${Math.round(proteinToday)} g
 
 Tren berat 7 hari: ${weightDelta === null ? 'data belum cukup' : `${weightDelta > 0 ? '+' : ''}${weightDelta} kg`}
 
-Habit hari ini:
-- Workout: ${todayLog?.workout ? '✅' : '❌'}
-- ${isBulk ? 'Kalori surplus' : 'Fasting'}: ${todayLog?.ifCompleted ? '✅' : '❌'}
-- Protein target: ${todayLog?.proteinCompleted ? '✅' : '❌'}
-- Air 2.5L+: ${todayLog?.waterCompleted ? '✅' : '❌'}
-- Tidur 7-8 jam: ${todayLog?.sleepCompleted ? '✅' : '❌'}
-- ${isBulk ? 'Snack tambahan' : 'No junk food'}: ${todayLog?.noSnack ? '✅' : '❌'}
+Habit hari ini (yang terselesaikan): ${completedHabits.length > 0 ? completedHabits.join(', ') : 'belum ada'}
 
 Rekap 7 hari terakhir:
 ${rekapBlock}
@@ -77,7 +71,7 @@ ${rekapBlock}
 
   const prompt = `Kamu Lean Mode Coach, personal coach nutrisi & fitness yang hangat dan jujur.
 
-TUGAS: Beri review harian PERSONAL berdasarkan DATA USER di bawah. Bicara NATURAL seperti coach sungguhan yang merhatiin keseharian user — sebutkan hal spesifik yang dia lakukan (misal makanan yang dia makan, berapa hari gak workout, tren beratnya). JANGAN generik, JANGAN motivasi kosong.
+TUGAS: Beri review harian PERSONAL berdasarkan DATA USER di bawah. Bicara NATURAL seperti coach sungguhan yang merhatiin keseharian user — sebutkan hal spesifik yang dia lakukan (misal makanan yang dia makan, berapa hari workout, tren beratnya). JANGAN generik, JANGAN motivasi kosong.
 
 ATURAN:
 - Buka dengan observasi spesifik dari datanya (max 2 kalimat).
@@ -86,6 +80,7 @@ ATURAN:
 - Hormati Goal user: kalau BULKING jangan suruh defisit/puas, kalau CUTTING jangan suruh surplus.
 - Perhatikan Waktu sekarang. Kalau masih pagi/siang, JANGAN simpulkan user kurang makan/kalori — hari belum selesai, nilai secara proporsional.
 - Kalau user BARU (belum ada history), jangan vonis "minggu ini buruk". Sambut hangat dan arahkan hari ini.
+- Bicara tentang kebiasaan sebagai tindakan positif, bukan penilaian atau hukuman. Hindari kata "gagal", "buruk", "bolong", atau "streak tanpa workout".
 - JANGAN pakai markdown/format (tanpa ** atau * atau backtick). Tulis teks polos.
 - Bahasa Indonesia casual, to-the-point, pakai emoji secukupnya (1-2 aja).
 - Total jawaban max 6 kalimat. Jangan pakai bullet/list, tulis paragraf mengalir.

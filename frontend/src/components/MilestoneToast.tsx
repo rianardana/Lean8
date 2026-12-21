@@ -35,10 +35,7 @@ export const MilestoneToast: React.FC = () => {
         const all = computeMilestones(
           stats.streak,
           dash.activeDays,
-          dash.currentWeight,
-          dash.startingWeight,
-          dash.targetWeight,
-          dash.goal
+          stats.reflectionStreak ?? 0
         );
         setQueue(all.filter((m) => !seen.includes(m.id)));
       })
@@ -64,15 +61,15 @@ export const MilestoneToast: React.FC = () => {
 
   return (
     <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-sm animate-fade-in">
-      <div className="relative flex items-start gap-3 bg-white border border-emerald-200 rounded-2xl p-4 shadow-xl shadow-emerald-500/10">
+      <div className="relative flex items-start gap-3 bg-[#131a23] border border-emerald-500/20 rounded-2xl p-4 shadow-xl shadow-emerald-500/10">
         <div className="flex-1 min-w-0">
-          <p className="font-bold text-slate-900">{current.title}</p>
-          <p className="text-xs text-slate-500 leading-snug mt-0.5">{current.desc}</p>
+          <p className="font-bold text-emerald-200">{current.title}</p>
+          <p className="text-xs text-slate-400 leading-snug mt-0.5">{current.desc}</p>
         </div>
         <button
           onClick={dismiss}
           aria-label="Tutup notifikasi"
-          className="shrink-0 text-slate-400 hover:text-slate-600 p-1"
+          className="shrink-0 text-emerald-400 hover:text-emerald-300 p-1"
         >
           <X className="w-4 h-4" />
         </button>

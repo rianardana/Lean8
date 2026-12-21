@@ -37,7 +37,7 @@ export const BmiVisual: React.FC<{ weight: number; heightCm: number }> = ({ weig
   }).join(", ");
 
   return (
-    <div className="relative overflow-hidden bg-white border border-slate-200 rounded-3xl p-6 sm:p-7 shadow-lg shadow-slate-900/[0.03]">
+    <div className="relative overflow-hidden bg-[#131a23] border border-[#232e3a] rounded-3xl p-6 sm:p-7 shadow-sm">
       <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full blur-3xl opacity-[0.07] pointer-events-none" style={{ background: meta.color }} />
 
       <div className="relative flex flex-col sm:flex-row items-center gap-7">
@@ -87,10 +87,10 @@ export const BmiVisual: React.FC<{ weight: number; heightCm: number }> = ({ weig
           {/* Gauge BMI */}
           <div className="space-y-2">
             <div className="relative h-2.5 rounded-full" style={{ background: `linear-gradient(to right, ${stops})` }}>
-              <div
-                className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-white border-[3px] shadow-md"
-                style={{ left: `calc(${pos}% - 8px)`, borderColor: meta.color }}
-              />
+                <div
+                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#131a23] border-[3px] shadow-md"
+                  style={{ left: `calc(${pos}% - 8px)`, borderColor: meta.color }}
+                />
             </div>
             <div className="flex justify-between text-[9px] font-mono text-slate-400">
               <span>14</span><span>18.5</span><span>25</span><span>30</span><span>40</span>

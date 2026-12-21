@@ -2,7 +2,6 @@
 
 import React, { useEffect, useState } from "react";
 import { api } from "@/lib/api";
-import { Flame } from "lucide-react";
 
 interface StatsData {
   streak: number;
@@ -10,10 +9,10 @@ interface StatsData {
 }
 
 const color = (count: number) => {
-  if (count === 0) return "bg-slate-100";
-  if (count < 3) return "bg-emerald-200";
-  if (count < 5) return "bg-emerald-400";
-  return "bg-emerald-600";
+  if (count === 0) return "bg-[#232e3a]";
+  if (count < 3) return "bg-emerald-500/20";
+  if (count < 5) return "bg-emerald-500/40";
+  return "bg-emerald-500";
 };
 
 export const ConsistencyCard: React.FC<{ activeDays?: number }> = ({ activeDays }) => {
@@ -31,18 +30,18 @@ export const ConsistencyCard: React.FC<{ activeDays?: number }> = ({ activeDays 
   for (let i = 0; i < data.days.length; i += 7) weeks.push(data.days.slice(i, i + 7));
 
   return (
-    <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4">
+    <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-6 space-y-4">
       <div className="flex items-center justify-between">
         <div>
-          <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Consistency Score</span>
-          <h3 className="text-xl font-bold text-slate-900">Konsistensi Harian</h3>
+          <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">Konsistensi Harian</span>
+          <h3 className="text-xl font-bold text-slate-100">Latihan & Kebiasaan</h3>
         </div>
         <div className="text-right">
-          <p className="text-3xl font-black text-emerald-600 flex items-center gap-1.5">
-            <Flame className="w-5 h-5" /> {data.streak}
+          <p className="text-3xl font-black text-emerald-400">
+            {data.streak}
           </p>
           <p className="text-[10px] text-slate-500 font-mono">
-            hari beruntun{activeDays != null ? ` · hari ke-${activeDays}` : ""}
+            hari beruntun{activeDays != null ? ` · ${activeDays} hari aktif` : ""}
           </p>
         </div>
       </div>
@@ -52,7 +51,7 @@ export const ConsistencyCard: React.FC<{ activeDays?: number }> = ({ activeDays 
             {week.map((d) => (
               <div
                 key={d.date}
-                title={`${d.date} — ${d.count}/6 habit`}
+                title={`${d.date} — ${d.count}/6 kebiasaan`}
                 className={`w-4 h-4 rounded-[4px] ${color(d.count)}`}
               />
             ))}
@@ -60,13 +59,13 @@ export const ConsistencyCard: React.FC<{ activeDays?: number }> = ({ activeDays 
         ))}
       </div>
       <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono pt-1">
-        <span>Kurang</span>
+        <span>Sedikit</span>
         <div className="flex items-center gap-1">
-          {["bg-slate-100", "bg-emerald-200", "bg-emerald-400", "bg-emerald-600"].map((c) => (
+          {["bg-[#232e3a]", "bg-emerald-500/20", "bg-emerald-500/40", "bg-emerald-500"].map((c) => (
             <span key={c} className={`w-3 h-3 rounded-[3px] ${c}`} />
           ))}
         </div>
-        <span>Rajin</span>
+        <span>Banyak</span>
       </div>
     </div>
   );

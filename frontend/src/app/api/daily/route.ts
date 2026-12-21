@@ -45,7 +45,7 @@ export async function POST(req: NextRequest) {
     },
   })
   const completedCount = countCompleted(saved)
-  const amount = completedCount * 10 + (completedCount === 6 ? 20 : 0)
+  const amount = completedCount * 10
   const xpGained = await awardXp(userId, "daily", input.date, amount)
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { xp: true, level: true } })
   return NextResponse.json({ ...saved, completedCount, xpGained, xp: user?.xp ?? 0, level: user?.level ?? 1 })
@@ -67,7 +67,7 @@ export async function PATCH(req: NextRequest) {
     create: { userId, date, [habit]: true },
   })
   const completedCount = countCompleted(saved)
-  const amount = completedCount * 10 + (completedCount === 6 ? 20 : 0)
+  const amount = completedCount * 10
   const xpGained = await awardXp(userId, 'daily', date, amount)
   const user = await prisma.user.findUnique({ where: { id: userId }, select: { xp: true, level: true } })
   return NextResponse.json({ ...saved, completedCount, xpGained, xp: user?.xp ?? 0, level: user?.level ?? 1 })

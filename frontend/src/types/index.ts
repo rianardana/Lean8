@@ -196,3 +196,28 @@ export interface ProgramEnrollmentData {
   currentDay: number;
   done: boolean;
 }
+
+export interface ReflectionData {
+  id?: number;
+  userId: number;
+  date: string;
+  answers: Record<string, unknown>;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface AIConversationData {
+  id?: number;
+  userId: number;
+  title: string;
+  createdAt?: string;
+  updatedAt?: string;
+}
+
+export interface AIMessageData {
+  id?: number;
+  conversationId: number;
+  role: "user" | "assistant";
+  content: string;
+  createdAt?: string;
+}

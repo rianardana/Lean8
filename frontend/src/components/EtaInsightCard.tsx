@@ -14,48 +14,57 @@ export const EtaInsightCard: React.FC = () => {
   useEffect(() => {
     let mounted = true;
     const today = wibDate();
-    try {
-      const cached = localStorage.getItem(KEY);
-      if (cached) {
-        const p = JSON.parse(cached);
-        if (p.date === today && typeof p.insight === "string") {
-          setInsight(p.insight);
-          setLoading(false);
-          return;
+    const loadInsight = async () => {
+      let cachedInsight: string | null = null;
+      try {
+        const cached = localStorage.getItem(KEY);
+        if (cached) {
+          const p = JSON.parse(cached);
+          if (p.date === today && typeof p.insight === "string") {
+            cachedInsight = p.insight;
+          }
         }
-      }
-    } catch { /* abaikan cache rusak */ }
+      } catch { /* abaikan cache rusak */ }
 
-    api
-      .getEtaInsight()
-      .then((d) => {
+      if (cachedInsight) {
+        if (!mounted) return;
+        setInsight(cachedInsight);
+        setLoading(false);
+        return;
+      }
+
+      try {
+        const d = await api.getEtaInsight();
         if (!mounted) return;
         setInsight(d.insight);
         localStorage.setItem(KEY, JSON.stringify({ date: d.date, insight: d.insight }));
-      })
-      .catch(() => { if (mounted) setInsight(null); })
-      .finally(() => { if (mounted) setLoading(false); });
-
+      } catch {
+        if (mounted) setInsight(null);
+      } finally {
+        if (mounted) setLoading(false);
+      }
+    };
+    loadInsight();
     return () => { mounted = false; };
   }, []);
 
   if (loading || !insight) return null;
 
   return (
-    <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-3 shadow-lg">
+    <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-6 space-y-3 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
-          <div className="p-2 rounded-xl bg-teal-500/10 text-teal-600">
+          <div className="p-2 rounded-xl bg-teal-500/10 text-teal-400">
             <TrendingUp className="w-4 h-4" />
           </div>
           <div>
-            <span className="text-xs font-mono text-teal-600 uppercase tracking-wider">Analisa AI</span>
-            <h3 className="text-lg font-bold text-slate-900">Prediksi Capai Target</h3>
+            <span className="text-xs font-mono text-teal-400 uppercase tracking-wider">Analisa AI</span>
+            <h3 className="text-lg font-bold text-slate-100">Prediksi Capai Target</h3>
           </div>
         </div>
-        <span className="text-[10px] text-slate-400 font-mono">diperbarui harian</span>
+        <span className="text-[10px] text-slate-500 font-mono">diperbarui harian</span>
       </div>
-      <p className="text-sm text-slate-600 leading-relaxed">{insight}</p>
+      <p className="text-sm text-slate-300 leading-relaxed">{insight}</p>
     </div>
   );
 };

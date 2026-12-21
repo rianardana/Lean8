@@ -1,4 +1,4 @@
-import { DashboardData, DailyLogData, WeightLogData, UserSettingsData, AiReviewData, MealLogData, FoodItemData, WorkoutLogData, FastData, EtaInsightData, ProgramEnrollmentData, ProgressPhotoData, BodyMeasurementData, WeeklyRecapData, WeeklyTargetData, QuestBoardData, QuestClaimData, ProgressCalendarData } from "@/types";
+import { DashboardData, DailyLogData, WeightLogData, UserSettingsData, AiReviewData, MealLogData, FoodItemData, WorkoutLogData, FastData, EtaInsightData, ProgramEnrollmentData, ProgressPhotoData, BodyMeasurementData, WeeklyRecapData, WeeklyTargetData, QuestBoardData, QuestClaimData, ProgressCalendarData, ReflectionData, AIConversationData, AIMessageData } from "@/types";
 import { wibDate } from "@/lib/time";
 import { firebaseAuth } from "@/lib/firebase";
 
@@ -115,7 +115,7 @@ export const api = {
     });
   },
 
-  async getStats(): Promise<{ streak: number; days: { date: string; count: number }[] }> {
+  async getStats(): Promise<{ streak: number; reflectionStreak: number; days: { date: string; count: number }[] }> {
     return request(`/api/stats`);
   },
 
@@ -123,8 +123,16 @@ export const api = {
     return request<ProgressCalendarData>(`/api/progress-calendar`);
   },
 
-  async chatCoach(messages: { role: 'user' | 'assistant'; content: string }[]): Promise<{ reply: string }> {
-    return request(`/api/ai/chat`, { method: "POST", body: JSON.stringify({ messages }) });
+  async chatCoach(messages: { role: 'user' | 'assistant'; content: string }[], conversationId?: number): Promise<{ reply: string; conversationId: number; history: { role: string; content: string }[] }> {
+    return request(`/api/ai/chat`, { method: "POST", body: JSON.stringify({ messages, conversationId }) });
+  },
+
+  async getConversations(): Promise<AIConversationData[]> {
+    return request<AIConversationData[]>(`/api/ai/conversation`);
+  },
+
+  async getConversationMessages(conversationId: number): Promise<{ conversationId: number; messages: AIMessageData[] }> {
+    return request(`/api/ai/conversation?conversationId=${conversationId}`);
   },
 
   async logWeight(weight: number, date?: string): Promise<WeightLogData> {
@@ -168,6 +176,18 @@ export const api = {
 
   async searchFoods(q: string): Promise<FoodItemData[]> {
     return request<FoodItemData[]>(`/api/foods?q=${encodeURIComponent(q)}`);
+  },
+
+  async getReflection(date: string): Promise<ReflectionData | null> {
+    try {
+      return await request<ReflectionData>(`/api/reflection?date=${encodeURIComponent(date)}`);
+    } catch {
+      return null;
+    }
+  },
+
+  async saveReflection(date: string, answers: Record<string, unknown>): Promise<ReflectionData> {
+    return request<ReflectionData>(`/api/reflection`, { method: "POST", body: JSON.stringify({ date, answers }) });
   },
 
   async getMeals(date: string): Promise<MealLogData[]> {
