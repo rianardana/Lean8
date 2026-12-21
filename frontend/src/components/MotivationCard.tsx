@@ -51,3 +51,5 @@ export const MotivationCard: React.FC = () => {
     </div>
   );
 };
+
+

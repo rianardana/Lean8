@@ -137,16 +137,16 @@ export const AiReviewView: React.FC<{ onClose?: () => void }> = ({ onClose }) =>
             </div>
             <div>
               <h2 className="text-lg font-bold text-slate-900">Lean Mode Coach</h2>
-              <p className="text-[11px] text-slate-500">Chat nutrisi & diet personal</p>
+              <p className="text-[11px] text-[var(--lean-text-muted)]">Chat nutrisi & diet personal</p>
             </div>
           </div>
           {onClose && (
             <button onClick={onClose} className="p-2 rounded-full hover:bg-slate-100 transition" aria-label="Tutup">
-              <X className="w-4 h-4 text-slate-500" />
+              <X className="w-4 h-4 text-[var(--lean-text-muted)]" />
             </button>
           )}
         </div>
-        <div className="flex-1 flex items-center justify-center text-slate-500 text-sm">Memuat percakapan...</div>
+        <div className="flex-1 flex items-center justify-center text-[var(--lean-text-muted)] text-sm">Memuat percakapan...</div>
       </div>
     );
   }
@@ -161,7 +161,7 @@ export const AiReviewView: React.FC<{ onClose?: () => void }> = ({ onClose }) =>
           </div>
           <div>
             <h2 className="text-lg font-bold text-slate-900">Lean Mode Coach</h2>
-            <p className="text-[11px] text-slate-500">Chat nutrisi & diet personal</p>
+            <p className="text-[11px] text-[var(--lean-text-muted)]">Chat nutrisi & diet personal</p>
           </div>
         </div>
         <div className="flex items-center gap-2">
@@ -176,14 +176,14 @@ export const AiReviewView: React.FC<{ onClose?: () => void }> = ({ onClose }) =>
           <button
             onClick={handleNewConversation}
             disabled={conversationsLoading || chatLoading}
-            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-[#232e3a] text-slate-300 bg-[#131a23] hover:border-emerald-500/40 hover:text-emerald-400 transition disabled:opacity-50 whitespace-nowrap"
+            className="flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold border border-[var(--lean-border)] text-[var(--lean-text-muted)] bg-[var(--lean-surface)] hover:border-emerald-500/40 hover:text-emerald-400 transition disabled:opacity-50 whitespace-nowrap"
           >
             <RotateCcw className={`w-3.5 h-3.5 ${conversationsLoading ? 'animate-spin' : ''}`} />
             Baru
           </button>
           {onClose && (
             <button onClick={onClose} className="p-2 rounded-full hover:bg-slate-100 transition" aria-label="Tutup">
-              <X className="w-4 h-4 text-slate-500" />
+              <X className="w-4 h-4 text-[var(--lean-text-muted)]" />
             </button>
           )}
         </div>
@@ -195,15 +195,15 @@ export const AiReviewView: React.FC<{ onClose?: () => void }> = ({ onClose }) =>
           <div className="flex flex-col items-center justify-center h-full text-center space-y-3 px-6">
             <img src="/mascot.webp" alt="Coach AI" className="h-28 w-auto" />
             <div className="space-y-1">
-              <p className="text-sm text-slate-500">Halo! Mau tanya apa hari ini?</p>
-              <p className="text-xs text-slate-500">Atau klik <span className="text-teal-600 font-semibold">Review Coach</span> biar Coach rangkum progresmu.</p>
+              <p className="text-sm text-[var(--lean-text-muted)]">Halo! Mau tanya apa hari ini?</p>
+              <p className="text-xs text-[var(--lean-text-muted)]">Atau klik <span className="text-teal-600 font-semibold">Review Coach</span> biar Coach rangkum progresmu.</p>
             </div>
             <div className="flex flex-wrap gap-2 justify-center pt-2">
               {suggestions.map((q) => (
                 <button
                   key={q}
                   onClick={() => setChatInput(q)}
-                  className="px-3 py-1.5 rounded-full text-[11px] bg-[#131a23] border border-[#232e3a] text-slate-400 hover:border-teal-500/50 hover:text-teal-400 transition"
+                  className="px-3 py-1.5 rounded-full text-[11px] bg-[var(--lean-surface)] border border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-teal-500/50 hover:text-teal-400 transition"
                 >
                   {q}
                 </button>
@@ -220,7 +220,7 @@ export const AiReviewView: React.FC<{ onClose?: () => void }> = ({ onClose }) =>
             <div className={`max-w-[85%] rounded-2xl px-4 py-3 text-sm leading-relaxed ${
               msg.role === 'user'
                 ? 'bg-teal-500 text-slate-950 font-medium'
-                : 'bg-[#131a23] border border-[#232e3a] text-slate-200 whitespace-pre-line'
+                : 'bg-[var(--lean-surface)] border border-[var(--lean-border)] text-[var(--lean-text)] whitespace-pre-line'
             }`}>
               {msg.isReview && (
                 <div className="flex items-center gap-1.5 mb-2 text-[10px] font-mono text-teal-600 uppercase tracking-wider">
@@ -234,7 +234,7 @@ export const AiReviewView: React.FC<{ onClose?: () => void }> = ({ onClose }) =>
 
         {chatLoading && (
           <div className="flex justify-start">
-            <div className="bg-[#131a23] border border-[#232e3a] rounded-2xl px-4 py-3 text-sm text-slate-400">
+            <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-2xl px-4 py-3 text-sm text-[var(--lean-text-muted)]">
               <span className="inline-flex gap-1">
                 <span className="w-2 h-2 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></span>
                 <span className="w-2 h-2 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></span>
@@ -247,14 +247,14 @@ export const AiReviewView: React.FC<{ onClose?: () => void }> = ({ onClose }) =>
       </div>
 
       {/* Input Chat — bubble melayang */}
-      <form onSubmit={handleChat} className="shrink-0 mt-2 mb-1 flex items-center gap-2 bg-[#131a23] border border-[#232e3a] rounded-full p-1.5 pl-4 shadow-lg shadow-black/20">
+      <form onSubmit={handleChat} className="shrink-0 mt-2 mb-1 flex items-center gap-2 bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-full p-1.5 pl-4 shadow-lg shadow-black/20">
         <input
           type="text"
           value={chatInput}
           onChange={(e) => setChatInput(e.target.value)}
           placeholder="Tanya Coach sesuatu..."
           disabled={chatLoading}
-          className="flex-1 bg-transparent text-sm text-slate-200 focus:outline-none disabled:opacity-50 placeholder:text-slate-500"
+          className="flex-1 bg-transparent text-sm text-[var(--lean-text)] focus:outline-none disabled:opacity-50 placeholder:text-[var(--lean-text-muted)]"
         />
         <button
           type="submit"
@@ -267,3 +267,5 @@ export const AiReviewView: React.FC<{ onClose?: () => void }> = ({ onClose }) =>
     </div>
   );
 };
+
+

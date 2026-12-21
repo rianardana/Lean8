@@ -96,7 +96,7 @@ const TimeWheel: React.FC<{ hours: number; minutes: number; onChange: (h: number
   return (
     <div className="flex justify-center items-center gap-2 py-1">
       {wheel(hourRef, onHourScroll, Array.from({ length: 24 }, (_, i) => i))}
-      <span className="text-lg font-bold text-slate-400">:</span>
+      <span className="text-lg font-bold text-[var(--lean-text-muted)]">:</span>
       {wheel(minRef, onMinScroll, Array.from({ length: 12 }, (_, i) => i * 5))}
     </div>
   );
@@ -128,7 +128,7 @@ const DurationWheel: React.FC<{ value: number; onChange: (h: number) => void }> 
           <div
             key={v}
             style={{ width: DUR_ITEM }}
-            className={`shrink-0 snap-center h-full flex items-center justify-center text-lg font-bold transition ${v === value ? "text-emerald-700" : "text-slate-400"}`}
+            className={`shrink-0 snap-center h-full flex items-center justify-center text-lg font-bold transition ${v === value ? "text-emerald-700" : "text-[var(--lean-text-muted)]"}`}
           >
             {v}
           </div>
@@ -161,7 +161,7 @@ const Ring: React.FC<{ pct: number; center: string; sub: string }> = ({ pct, cen
       </svg>
       <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
         <span className="text-3xl font-black text-slate-900 font-mono">{center}</span>
-        <span className="text-[11px] text-slate-500 font-medium mt-1">{sub}</span>
+        <span className="text-[11px] text-[var(--lean-text-muted)] font-medium mt-1">{sub}</span>
       </div>
     </div>
   );
@@ -286,7 +286,7 @@ export const FastView: React.FC = () => {
     } catch { /* ignore */ } finally { setBusy(false); }
   };
 
-  if (loading) return <div className="text-center py-16 text-slate-500 text-sm animate-pulse">Memuat tracker puasa...</div>;
+  if (loading) return <div className="text-center py-16 text-[var(--lean-text-muted)] text-sm animate-pulse">Memuat tracker puasa...</div>;
 
   // ===== Sesi aktif =====
   if (active) {
@@ -320,11 +320,11 @@ export const FastView: React.FC = () => {
 
           <div className="space-y-1.5 text-sm">
             <div className="flex items-center justify-between">
-              <span className="text-slate-500">Mulai Puasa</span>
+              <span className="text-[var(--lean-text-muted)]">Mulai Puasa</span>
               <span className="font-bold text-slate-900 font-mono">{pad2(start.getHours())}:{pad2(start.getMinutes())}</span>
             </div>
             <div className="flex items-center justify-between">
-              <span className="text-slate-500">Sudah berjalan</span>
+              <span className="text-[var(--lean-text-muted)]">Sudah berjalan</span>
               <span className="font-bold text-slate-900 font-mono">{fmtShort(elapsed)}</span>
             </div>
           </div>
@@ -338,35 +338,35 @@ export const FastView: React.FC = () => {
               <span className="text-3xl leading-none animate-float">{stage.emoji}</span>
               <div className="flex-1">
                 <p className="text-sm font-bold text-slate-900">{stage.label}</p>
-                <p className="text-[11px] text-slate-500 font-mono">{stage.range} · Jam ke-{Math.min(active.planHours, Math.floor(elapsedHours) + 1)}</p>
+                <p className="text-[11px] text-[var(--lean-text-muted)] font-mono">{stage.range} · Jam ke-{Math.min(active.planHours, Math.floor(elapsedHours) + 1)}</p>
               </div>
               <span className="text-xs font-semibold text-emerald-600 whitespace-nowrap">Lihat semua →</span>
             </div>
-            <p className="text-xs text-slate-600 leading-relaxed">{stage.desc}</p>
+            <p className="text-xs text-[var(--lean-text-muted)] leading-relaxed">{stage.desc}</p>
             <p className="text-[11px] text-emerald-700 leading-relaxed italic">💬 {stage.motivation}</p>
           </button>
 
           {editing ? (
             <div className="space-y-3 border-t border-slate-100 pt-4">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-500">Tanggal</label>
+                <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Tanggal</label>
                 <input type="date" value={editDate} onChange={(e) => setEditDate(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-500">Jam Mulai Puasa</label>
+                <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Jam Mulai Puasa</label>
                 <TimeWheel hours={editHour} minutes={editMinute} onChange={(h, m) => { setEditHour(h); setEditMinute(m); }} />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-500">Durasi Puasa (jam)</label>
+                <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Durasi Puasa (jam)</label>
                 <DurationWheel value={editPlan} onChange={setEditPlan} />
               </div>
               <div className="flex gap-2">
                 <button onClick={saveEdit} disabled={busy} className="flex-1 py-3 rounded-2xl bg-emerald-500 text-slate-950 font-bold text-sm hover:opacity-95 disabled:opacity-50 transition">Simpan Perubahan</button>
-                <button onClick={() => setEditing(false)} className="px-4 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm hover:bg-slate-200 transition">Batal</button>
+                <button onClick={() => setEditing(false)} className="px-4 py-3 rounded-2xl bg-slate-100 text-[var(--lean-text-muted)] font-bold text-sm hover:bg-slate-200 transition">Batal</button>
               </div>
             </div>
           ) : (
-            <button onClick={openEdit} className="w-full py-3 rounded-2xl border border-slate-200 text-slate-600 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-50 transition">
+            <button onClick={openEdit} className="w-full py-3 rounded-2xl border border-slate-200 text-[var(--lean-text-muted)] font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-50 transition">
               <Pencil className="w-4 h-4" /> Edit Waktu / Durasi
             </button>
           )}
@@ -374,16 +374,16 @@ export const FastView: React.FC = () => {
           {ending ? (
             <div className="space-y-3 border-t border-slate-100 pt-4">
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-500">Tanggal</label>
+                <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Tanggal</label>
                 <input type="date" value={endDate} onChange={(e) => setEndDate(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-semibold text-slate-500">Jam Buka Puasa</label>
+                <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Jam Buka Puasa</label>
                 <TimeWheel hours={endHour} minutes={endMinute} onChange={(h, m) => { setEndHour(h); setEndMinute(m); }} />
               </div>
               <div className="flex gap-2">
                 <button onClick={confirmEnd} disabled={busy || !endDate} className="flex-1 py-3 rounded-2xl bg-slate-900 text-white font-bold text-sm hover:opacity-90 disabled:opacity-50 transition">Konfirmasi Akhiri</button>
-                <button onClick={() => setEnding(false)} className="px-4 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm hover:bg-slate-200 transition">Batal</button>
+                <button onClick={() => setEnding(false)} className="px-4 py-3 rounded-2xl bg-slate-100 text-[var(--lean-text-muted)] font-bold text-sm hover:bg-slate-200 transition">Batal</button>
               </div>
             </div>
           ) : (
@@ -419,7 +419,7 @@ export const FastView: React.FC = () => {
         <div>
           <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Intermittent Fasting</span>
           <h2 className="text-2xl font-bold text-slate-900">Pilih Durasi Puasa</h2>
-          <p className="text-xs text-slate-500 mt-1">Fast : Eat window. Tekan mulai untuk menyalakan timer.</p>
+          <p className="text-xs text-[var(--lean-text-muted)] mt-1">Fast : Eat window. Tekan mulai untuk menyalakan timer.</p>
         </div>
 
         <div className="grid grid-cols-2 gap-2.5">
@@ -427,7 +427,7 @@ export const FastView: React.FC = () => {
             <button
               key={h}
               onClick={() => { setPlanHours(h); setCustomHours(null); }}
-              className={`py-4 rounded-2xl border text-center transition-all ${planHours === h && customHours === null ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-700" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}
+              className={`py-4 rounded-2xl border text-center transition-all ${planHours === h && customHours === null ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-700" : "bg-slate-50 border-slate-200 text-[var(--lean-text-muted)] hover:border-slate-300"}`}
             >
               <span className="block text-lg font-black">{h}:{24 - h}</span>
               <span className="block text-[10px] font-medium">{h} jam puasa</span>
@@ -436,7 +436,7 @@ export const FastView: React.FC = () => {
         </div>
 
         <div className="space-y-1">
-          <label className="text-xs font-semibold text-slate-500">Durasi Kustom (jam)</label>
+          <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Durasi Kustom (jam)</label>
           <DurationWheel key={customHours === null ? `p-${planHours}` : "c"} value={customHours ?? planHours} onChange={setCustomHours} />
         </div>
 
@@ -451,20 +451,20 @@ export const FastView: React.FC = () => {
         {logging ? (
           <div className="space-y-3 border-t border-slate-100 pt-4">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Jam Mulai Puasa</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Jam Mulai Puasa</label>
               <input type="datetime-local" value={logStart} onChange={(e) => setLogStart(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" />
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Jam Selesai Puasa</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Jam Selesai Puasa</label>
               <input type="datetime-local" value={logEnd} onChange={(e) => setLogEnd(e.target.value)} className="w-full bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5 text-sm text-slate-900 focus:outline-none focus:border-emerald-500" />
             </div>
             <div className="flex gap-2">
               <button onClick={saveLog} disabled={busy || !logStart || !logEnd} className="flex-1 py-3 rounded-2xl bg-emerald-500 text-slate-950 font-bold text-sm hover:opacity-95 disabled:opacity-50 transition">Simpan Puasa Lampau</button>
-              <button onClick={() => setLogging(false)} className="px-4 py-3 rounded-2xl bg-slate-100 text-slate-600 font-bold text-sm hover:bg-slate-200 transition">Batal</button>
+              <button onClick={() => setLogging(false)} className="px-4 py-3 rounded-2xl bg-slate-100 text-[var(--lean-text-muted)] font-bold text-sm hover:bg-slate-200 transition">Batal</button>
             </div>
           </div>
         ) : (
-          <button onClick={() => setLogging(true)} className="w-full py-3 rounded-2xl border border-slate-200 text-slate-600 font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-50 transition">
+          <button onClick={() => setLogging(true)} className="w-full py-3 rounded-2xl border border-slate-200 text-[var(--lean-text-muted)] font-semibold text-sm flex items-center justify-center gap-2 hover:bg-slate-50 transition">
             <Plus className="w-4 h-4" /> Catat Puasa Lampau
           </button>
         )}
@@ -493,11 +493,11 @@ const HistoryList: React.FC<{ history: FastData[]; onDelete: (id: number) => voi
             <div key={f.id} className="flex items-center justify-between py-2.5 px-4 rounded-2xl bg-slate-50 border border-slate-200">
               <div>
                 <p className="text-sm font-semibold text-slate-900">{start.toLocaleDateString("id-ID", { day: "numeric", month: "short" })}</p>
-                <p className="text-[11px] text-slate-500 font-mono">{time(start)} – {end ? time(end) : "sekarang"}</p>
+                <p className="text-[11px] text-[var(--lean-text-muted)] font-mono">{time(start)} – {end ? time(end) : "sekarang"}</p>
               </div>
               <div className="flex items-center gap-3">
                 <span className="text-sm font-bold text-emerald-600 font-mono">{fmtShort(dur)}</span>
-                <button onClick={() => onDelete(f.id)} className="p-1.5 rounded-lg text-slate-400 hover:text-red-500 hover:bg-red-50 transition" aria-label="Hapus">
+                <button onClick={() => onDelete(f.id)} className="p-1.5 rounded-lg text-[var(--lean-text-muted)] hover:text-red-500 hover:bg-red-50 transition" aria-label="Hapus">
                   <Trash2 className="w-4 h-4" />
                 </button>
               </div>
@@ -519,9 +519,9 @@ const JourneySheet: React.FC<{ current: Stage; onClose: () => void }> = ({ curre
         <div className="p-5 border-b border-slate-100 flex items-start justify-between gap-3">
           <div>
             <h3 className="text-lg font-bold text-slate-900">Pembelajaran Intermittent Fasting</h3>
-            <p className="text-xs text-slate-500 mt-0.5">Tahapan yang terjadi di tubuhmu selama berpuasa.</p>
+            <p className="text-xs text-[var(--lean-text-muted)] mt-0.5">Tahapan yang terjadi di tubuhmu selama berpuasa.</p>
           </div>
-          <button onClick={onClose} className="p-2 rounded-xl bg-slate-100 text-slate-500 hover:bg-slate-200 transition" aria-label="Tutup">
+          <button onClick={onClose} className="p-2 rounded-xl bg-slate-100 text-[var(--lean-text-muted)] hover:bg-slate-200 transition" aria-label="Tutup">
             <X className="w-5 h-5" />
           </button>
         </div>
@@ -537,13 +537,13 @@ const JourneySheet: React.FC<{ current: Stage; onClose: () => void }> = ({ curre
                   <div className="text-3xl leading-none">{s.emoji}</div>
                   <div className="flex-1">
                     <h4 className="text-sm font-bold text-slate-900">{s.label}</h4>
-                    <span className="text-[11px] text-slate-400 font-mono">{s.range}</span>
+                    <span className="text-[11px] text-[var(--lean-text-muted)] font-mono">{s.range}</span>
                   </div>
                   {isCurrent && (
                     <span className="px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 text-[10px] font-mono">Sekarang</span>
                   )}
                 </div>
-                <p className="text-xs text-slate-600 leading-relaxed">{s.desc}</p>
+                <p className="text-xs text-[var(--lean-text-muted)] leading-relaxed">{s.desc}</p>
                 <p className="text-[11px] text-emerald-700 leading-relaxed italic">💬 {s.motivation}</p>
               </div>
             );
@@ -553,3 +553,5 @@ const JourneySheet: React.FC<{ current: Stage; onClose: () => void }> = ({ curre
     </div>
   );
 };
+
+

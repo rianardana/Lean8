@@ -223,15 +223,15 @@ export default function Home() {
 
   if (isPending) {
     return (
-      <div className="min-h-screen bg-[#0b1016] flex items-center justify-center text-slate-400 text-sm animate-pulse">
+      <div className="min-h-screen bg-[var(--lean-bg)] flex items-center justify-center text-[var(--lean-text-muted)] text-sm animate-pulse">
         Memuat...
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen text-slate-200 flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-400" style={{ backgroundColor: "var(--lean-bg)", color: "var(--lean-text)" }}>
-      <header className="sticky top-0 z-40 bg-[#0b1016]/90 backdrop-blur-xl border-b border-[#232e3a] px-4 py-3" style={{ backgroundColor: "rgba(19, 26, 35, 0.9)" }}>
+    <div className="min-h-screen text-[var(--lean-text)] flex flex-col font-sans selection:bg-emerald-500/30 selection:text-emerald-400" style={{ backgroundColor: "var(--lean-bg)", color: "var(--lean-text)" }}>
+      <header className="sticky top-0 z-40 bg-[var(--lean-surface)]/90 backdrop-blur-xl border-b border-[var(--lean-border)] px-4 py-3">
         <div className="max-w-4xl mx-auto flex items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <img src="/Logo_LeanMode.png" alt="Lean Mode Logo" className="h-8 w-8" />
@@ -246,14 +246,14 @@ export default function Home() {
             <span className="text-sm font-bold bg-gradient-to-r from-emerald-400 via-teal-400 to-cyan-400 bg-clip-text text-transparent">{user?.displayName ?? user?.email ?? "User"}</span>
             <button
               onClick={toggleTheme}
-              className="p-2 rounded-full bg-[#131a23] text-slate-300 border border-[#232e3a] hover:bg-[#1c2530] hover:text-slate-100 transition"
+              className="p-2 rounded-full bg-[var(--lean-surface)] text-[var(--lean-text-muted)] border border-[var(--lean-border)] hover:bg-[var(--lean-surface-lift)] hover:text-[var(--lean-text)] transition"
               aria-label="Ganti tema"
             >
               {theme === "dark" ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
             <button
               onClick={handleLogout}
-              className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[#131a23] text-slate-300 border border-[#232e3a] hover:bg-[#1c2530] hover:text-slate-100 transition"
+              className="px-3 py-1.5 rounded-full text-xs font-semibold bg-[var(--lean-surface)] text-[var(--lean-text-muted)] border border-[var(--lean-border)] hover:bg-[var(--lean-surface-lift)] hover:text-[var(--lean-text)] transition"
             >
               Logout
             </button>
@@ -320,37 +320,37 @@ export default function Home() {
         className="fixed z-40 touch-none select-none"
         style={coachPos ? { left: coachPos.x, top: coachPos.y } : { right: 16, bottom: 100 }}
       >
-        <div className="relative w-14 h-14 rounded-full bg-[#131a23] border-2 border-emerald-500/30 shadow-xl shadow-emerald-500/20 flex items-center justify-center overflow-hidden">
+        <div className="relative w-14 h-14 rounded-full bg-[var(--lean-surface)] border-2 border-emerald-500/30 shadow-xl shadow-emerald-500/20 flex items-center justify-center overflow-hidden">
           <img src="/mascot.webp" alt="Coach AI" className="w-12 h-12 rounded-full object-cover object-top" />
-          <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-[#0b1016] animate-pulse" />
+          <span className="absolute top-0.5 right-0.5 w-3.5 h-3.5 bg-emerald-500 rounded-full border-2 border-[var(--lean-bg)] animate-pulse" />
         </div>
       </button>
 
       {coachOpen && (
-        <div className="fixed inset-0 z-[60] bg-[#0b1016]">
+        <div className="fixed inset-0 z-[60] bg-[var(--lean-bg)]">
           <AiReviewView onClose={() => setCoachOpen(false)} />
         </div>
       )}
 
       {moreOpen && (
-        <div className="fixed inset-0 z-[70] bg-[#0b1016]/60 backdrop-blur-sm" onClick={() => setMoreOpen(false)}>
-          <div className="absolute bottom-0 left-0 right-0 bg-[#131a23] rounded-t-3xl p-6 pb-10 max-w-4xl mx-auto" onClick={(e) => e.stopPropagation()}>
+        <div className="fixed inset-0 z-[70] bg-[var(--lean-bg)]/60 backdrop-blur-sm" onClick={() => setMoreOpen(false)}>
+          <div className="absolute bottom-0 left-0 right-0 bg-[var(--lean-surface)] rounded-t-3xl p-6 pb-10 max-w-4xl mx-auto" onClick={(e) => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-4">
-              <h3 className="text-lg font-bold text-slate-200">Menu Lainnya</h3>
-              <button onClick={() => setMoreOpen(false)} className="text-slate-500 text-sm px-2 font-semibold">Tutup</button>
+              <h3 className="text-lg font-bold text-[var(--lean-text)]">Menu Lainnya</h3>
+              <button onClick={() => setMoreOpen(false)} className="text-[var(--lean-text-muted)] text-sm px-2 font-semibold">Tutup</button>
             </div>
             <div className="grid grid-cols-2 gap-3">
               <button
                 key="settings"
                 onClick={() => { setSection("home"); setActiveTab("settings"); setMoreOpen(false); }}
-                className="flex flex-col items-center gap-2 py-5 rounded-2xl border transition-all border-[#232e3a] text-slate-400 hover:border-emerald-500/40 hover:text-emerald-400"
+                className="flex flex-col items-center gap-2 py-5 rounded-2xl border transition-all border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-emerald-500/40 hover:text-emerald-400"
               >
                 <SettingsIcon className="w-6 h-6" />
                 <span className="text-xs font-semibold">Setting</span>
               </button>
               <button
                 onClick={() => { setShowTour(true); setMoreOpen(false); }}
-                className="flex flex-col items-center gap-2 py-5 rounded-2xl border transition-all border-[#232e3a] text-slate-400 hover:border-emerald-500/40 hover:text-emerald-400"
+                className="flex flex-col items-center gap-2 py-5 rounded-2xl border transition-all border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-emerald-500/40 hover:text-emerald-400"
               >
                 <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10" />

@@ -60,27 +60,27 @@ export const QuickDailyLogCard: React.FC<QuickDailyLogCardProps> = ({ onSaved, o
     }
   };
 
-  if (loading) return <div className="h-36 animate-pulse rounded-3xl border border-[#232e3a] bg-[#131a23]" aria-label="Memuat catatan cepat" />;
-  if (!log) return <div className="rounded-3xl border border-[#232e3a] bg-[#131a23] p-5 text-sm text-slate-400">{error || "Catatan cepat belum tersedia."}</div>;
+  if (loading) return <div className="h-36 animate-pulse rounded-3xl border border-[var(--lean-border)] bg-[var(--lean-surface)]" aria-label="Memuat catatan cepat" />;
+  if (!log) return <div className="rounded-3xl border border-[var(--lean-border)] bg-[var(--lean-surface)] p-5 text-sm text-[var(--lean-text-muted)]">{error || "Catatan cepat belum tersedia."}</div>;
 
   const completed = getCompletedCount(log);
 
   return (
-    <section className="rounded-3xl border border-[#232e3a] bg-[#131a23] p-5 shadow-sm sm:p-6" aria-labelledby="quick-log-title">
+    <section className="rounded-3xl border border-[var(--lean-border)] bg-[var(--lean-surface)] p-5 shadow-sm sm:p-6" aria-labelledby="quick-log-title">
       <div className="mb-4 flex items-start justify-between gap-3">
         <div>
           <span className="text-xs font-mono uppercase tracking-wider text-emerald-400">Tanpa form panjang</span>
-          <h3 id="quick-log-title" className="text-xl font-bold text-slate-100">Catat Cepat</h3>
-          <p className="mt-1 text-xs text-slate-400">Ketuk habit yang sudah dilakukan. Langsung tersimpan.</p>
+          <h3 id="quick-log-title" className="text-xl font-bold text-[var(--lean-text)]">Catat Cepat</h3>
+          <p className="mt-1 text-xs text-[var(--lean-text-muted)]">Ketuk habit yang sudah dilakukan. Langsung tersimpan.</p>
         </div>
         <div className="rounded-xl bg-emerald-500/10 p-2 text-emerald-400"><Zap className="h-5 w-5" /></div>
       </div>
 
       <div className="mb-3 flex items-center justify-between text-xs">
-        <span className="font-semibold text-slate-300">Progres hari ini</span>
+        <span className="font-semibold text-[var(--lean-text-muted)]">Progres hari ini</span>
         <span className="font-mono font-bold text-emerald-400">{completed}/6</span>
       </div>
-      <div className="mb-4 h-2 overflow-hidden rounded-full bg-[#232e3a]">
+      <div className="mb-4 h-2 overflow-hidden rounded-full bg-[var(--lean-border)]">
         <div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-teal-400 transition-all" style={{ width: `${(completed / 6) * 100}%` }} />
       </div>
 
@@ -95,9 +95,9 @@ export const QuickDailyLogCard: React.FC<QuickDailyLogCardProps> = ({ onSaved, o
               onClick={() => markHabit(habit.key)}
               disabled={checked || saving !== null}
               aria-pressed={checked}
-              className={`flex min-h-12 items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${checked ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400" : "border-[#232e3a] bg-[#0b1016]/40 text-slate-400 hover:border-emerald-500/50 hover:bg-emerald-500/20"} disabled:cursor-default disabled:opacity-50`}
+              className={`flex min-h-12 items-center gap-2 rounded-xl border px-3 py-2 text-left text-xs font-semibold transition ${checked ? "border-emerald-500/40 bg-emerald-500/10 text-emerald-400" : "border-[var(--lean-border)] bg-[var(--lean-surface)]/40 text-[var(--lean-text-muted)] hover:border-emerald-500/50 hover:bg-emerald-500/20"} disabled:cursor-default disabled:opacity-50`}
             >
-              {isSaving ? <LoaderCircle className="h-4 w-4 shrink-0 animate-spin" /> : checked ? <Check className="h-4 w-4 shrink-0" /> : <Circle className="h-4 w-4 shrink-0 text-slate-600" />}
+              {isSaving ? <LoaderCircle className="h-4 w-4 shrink-0 animate-spin" /> : checked ? <Check className="h-4 w-4 shrink-0" /> : <Circle className="h-4 w-4 shrink-0 text-[var(--lean-text-muted)]" />}
               <span>{habit.label}</span>
             </button>
           );
@@ -115,3 +115,5 @@ export const QuickDailyLogCard: React.FC<QuickDailyLogCardProps> = ({ onSaved, o
     </section>
   );
 };
+
+

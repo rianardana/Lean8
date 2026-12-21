@@ -51,7 +51,7 @@ export const EtaInsightCard: React.FC = () => {
   if (loading || !insight) return null;
 
   return (
-    <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-6 space-y-3 shadow-sm">
+    <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-6 space-y-3 shadow-sm">
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="p-2 rounded-xl bg-teal-500/10 text-teal-400">
@@ -59,12 +59,14 @@ export const EtaInsightCard: React.FC = () => {
           </div>
           <div>
             <span className="text-xs font-mono text-teal-400 uppercase tracking-wider">Analisa AI</span>
-            <h3 className="text-lg font-bold text-slate-100">Prediksi Capai Target</h3>
+            <h3 className="text-lg font-bold text-[var(--lean-text)]">Prediksi Capai Target</h3>
           </div>
         </div>
-        <span className="text-[10px] text-slate-500 font-mono">diperbarui harian</span>
+        <span className="text-[10px] text-[var(--lean-text-muted)] font-mono">diperbarui harian</span>
       </div>
-      <p className="text-sm text-slate-300 leading-relaxed">{insight}</p>
+      <p className="text-sm text-[var(--lean-text-muted)] leading-relaxed">{insight}</p>
     </div>
   );
 };
+
+

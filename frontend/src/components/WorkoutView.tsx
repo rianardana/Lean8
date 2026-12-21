@@ -208,7 +208,7 @@ export const WorkoutView: React.FC = () => {
         <div>
           <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Program</span>
           <h3 className="text-base font-bold text-slate-900">Program Pilihan</h3>
-          <p className="text-xs text-slate-500 mt-0.5">Geser, lalu tekan untuk mulai latihan.</p>
+          <p className="text-xs text-[var(--lean-text-muted)] mt-0.5">Geser, lalu tekan untuk mulai latihan.</p>
         </div>
 
         <div className="relative">
@@ -276,7 +276,7 @@ export const WorkoutView: React.FC = () => {
         <div>
           <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Cardio / Aktivitas</span>
           <h3 className="text-base font-bold text-slate-900">Tambah Aktivitas Manual</h3>
-          <p className="text-xs text-slate-500 mt-0.5">Jalan, lari, sepeda — isi durasi, langsung dihitung kalorinya.</p>
+          <p className="text-xs text-[var(--lean-text-muted)] mt-0.5">Jalan, lari, sepeda — isi durasi, langsung dihitung kalorinya.</p>
         </div>
         <div className="grid grid-cols-4 gap-2">
           {ACTIVITIES.map((a) => (
@@ -286,7 +286,7 @@ export const WorkoutView: React.FC = () => {
               className={`flex flex-col items-center gap-1.5 py-3 rounded-2xl border transition-all ${actType === a.type ? "bg-emerald-500/10 border-emerald-500/40" : "bg-slate-50 border-slate-200 hover:border-slate-300"}`}
             >
               <span className="text-2xl leading-none"><img src={a.image} alt="" className="w-8 h-8 rounded-lg object-cover" /></span>
-              <span className={`text-[10px] font-semibold ${actType === a.type ? "text-emerald-700" : "text-slate-500"}`}>{a.label}</span>
+              <span className={`text-[10px] font-semibold ${actType === a.type ? "text-emerald-700" : "text-[var(--lean-text-muted)]"}`}>{a.label}</span>
             </button>
           ))}
         </div>
@@ -318,16 +318,16 @@ export const WorkoutView: React.FC = () => {
         <div>
           <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Panduan Latihan</span>
           <h2 className="text-2xl font-bold text-slate-900">Workout Library</h2>
-          <p className="text-xs text-slate-500 mt-1">Pilih gerakan gym atau kalisthenics, klik untuk lihat demo &amp; timer.</p>
+          <p className="text-xs text-[var(--lean-text-muted)] mt-1">Pilih gerakan gym atau kalisthenics, klik untuk lihat demo &amp; timer.</p>
         </div>
 
         <div className="flex items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-3.5 py-2.5">
-          <Search className="w-4 h-4 text-slate-400 shrink-0" />
+          <Search className="w-4 h-4 text-[var(--lean-text-muted)] shrink-0" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Cari gerakan (mis. squat, pull up)..."
-            className="bg-transparent text-xs text-slate-900 focus:outline-none w-full placeholder:text-slate-400"
+            className="bg-transparent text-xs text-slate-900 focus:outline-none w-full placeholder:text-[var(--lean-text-muted)]"
           />
         </div>
 
@@ -336,7 +336,7 @@ export const WorkoutView: React.FC = () => {
             <button
               key={key}
               onClick={() => setType(key)}
-              className={`flex-1 px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${type === key ? "bg-emerald-500 border-emerald-400 text-slate-950" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}
+              className={`flex-1 px-4 py-2 rounded-xl text-xs font-semibold border transition-all ${type === key ? "bg-emerald-500 border-emerald-400 text-slate-950" : "bg-slate-50 border-slate-200 text-[var(--lean-text-muted)] hover:border-slate-300"}`}
             >
               {label}
             </button>
@@ -344,7 +344,7 @@ export const WorkoutView: React.FC = () => {
         </div>
 
         <div className="space-y-2 pt-1">
-          <span className="text-xs font-semibold text-slate-500">Fokus Otot</span>
+          <span className="text-xs font-semibold text-[var(--lean-text-muted)]">Fokus Otot</span>
           <div className="relative">
             <div
               className="overflow-hidden rounded-2xl"
@@ -393,7 +393,7 @@ export const WorkoutView: React.FC = () => {
       </div>
 
       {list.length === 0 ? (
-        <div className="text-center py-12 text-slate-500 text-sm">Belum ada gerakan untuk filter ini.</div>
+        <div className="text-center py-12 text-[var(--lean-text-muted)] text-sm">Belum ada gerakan untuk filter ini.</div>
       ) : (
         <div className="grid grid-cols-1 gap-2.5">
           {list.map((e) => {
@@ -410,12 +410,12 @@ export const WorkoutView: React.FC = () => {
                   </div>
                   <div>
                     <h4 className="text-sm font-semibold text-slate-900">{e.name}</h4>
-                    <span className="text-[11px] text-slate-400 font-mono">{muscleLabel(e.muscle)}</span>
+                    <span className="text-[11px] text-[var(--lean-text-muted)] font-mono">{muscleLabel(e.muscle)}</span>
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className={`text-[10px] font-semibold px-2 py-1 rounded-full border whitespace-nowrap ${t.cls}`}>{t.label}</span>
-                  <ChevronRight className="w-4 h-4 text-slate-300" />
+                  <ChevronRight className="w-4 h-4 text-[var(--lean-text-muted)]" />
                 </div>
               </button>
             );
@@ -442,7 +442,7 @@ export const WorkoutView: React.FC = () => {
                   <img src={selected.gif} alt={selected.name} loading="lazy" className="w-full h-56 object-contain rounded-2xl bg-slate-100" />
                 )
               ) : (
-                <div className="w-full h-56 bg-slate-100 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-slate-300">
+                <div className="w-full h-56 bg-slate-100 rounded-2xl flex flex-col items-center justify-center gap-1.5 text-[var(--lean-text-muted)]">
                   <Dumbbell className="w-6 h-6" />
                   <span className="text-[11px] font-medium">Belum ada demo</span>
                 </div>
@@ -450,13 +450,13 @@ export const WorkoutView: React.FC = () => {
 
               <div className="flex items-center gap-2">
                 <span className={`text-[10px] font-semibold px-2 py-1 rounded-full border ${TYPE_LABEL[selected.type].cls}`}>{TYPE_LABEL[selected.type].label}</span>
-                <span className="text-[11px] text-slate-400 font-mono">{muscleLabel(selected.muscle)}</span>
+                <span className="text-[11px] text-[var(--lean-text-muted)] font-mono">{muscleLabel(selected.muscle)}</span>
                 <span className="ml-auto text-xs font-semibold text-emerald-600 font-mono">{selected.setsReps}</span>
               </div>
 
               <div className="bg-white border border-slate-200 rounded-2xl p-4 space-y-3">
-                <p className="text-sm text-slate-600 leading-relaxed">{selected.how}</p>
-                {selected.tip && <p className="text-xs text-slate-400 border-t border-slate-100 pt-3">{selected.tip}</p>}
+                <p className="text-sm text-[var(--lean-text-muted)] leading-relaxed">{selected.how}</p>
+                {selected.tip && <p className="text-xs text-[var(--lean-text-muted)] border-t border-slate-100 pt-3">{selected.tip}</p>}
               </div>
 
               <WorkoutTimer key={sessionKey} onElapsedChange={setElapsedSec} />
@@ -509,13 +509,13 @@ export const WorkoutView: React.FC = () => {
 
                 <div className="text-center space-y-1">
                   <h2 className="text-xl font-bold text-slate-900">{selectedProgram.emoji} {selectedProgram.name}</h2>
-                  <p className="text-sm text-slate-500">{selectedProgram.tagline}</p>
-                  <p className="text-xs text-slate-400 font-mono">{selectedProgram.progression}</p>
+                  <p className="text-sm text-[var(--lean-text-muted)]">{selectedProgram.tagline}</p>
+                  <p className="text-xs text-[var(--lean-text-muted)] font-mono">{selectedProgram.progression}</p>
                 </div>
 
                 <div className="flex gap-2">
                   {selectedProgram.variants.map((v) => (
-                    <button key={v.type} onClick={() => setProgVariant(v.type)} className={`flex-1 py-2 rounded-xl text-xs font-semibold border transition-all ${progVariant === v.type ? "bg-emerald-500 border-emerald-400 text-slate-950" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}>
+                    <button key={v.type} onClick={() => setProgVariant(v.type)} className={`flex-1 py-2 rounded-xl text-xs font-semibold border transition-all ${progVariant === v.type ? "bg-emerald-500 border-emerald-400 text-slate-950" : "bg-slate-50 border-slate-200 text-[var(--lean-text-muted)] hover:border-slate-300"}`}>
                       {v.type === "gym" ? "Gym" : "Calisthenics"}
                     </button>
                   ))}
@@ -534,7 +534,7 @@ export const WorkoutView: React.FC = () => {
                       <>
                         <div className="flex items-center justify-between text-xs">
                           <span className="font-bold text-slate-900">Hari {enrollment.currentDay} dari 7</span>
-                          <span className="text-slate-400 font-mono">{Math.round(((enrollment.currentDay - 1) / 7) * 100)}%</span>
+                          <span className="text-[var(--lean-text-muted)] font-mono">{Math.round(((enrollment.currentDay - 1) / 7) * 100)}%</span>
                         </div>
                         <div className="h-2 bg-slate-100 rounded-full overflow-hidden">
                           <div className="h-full bg-emerald-500 rounded-full transition-all" style={{ width: `${((enrollment.currentDay - 1) / 7) * 100}%` }} />
@@ -547,7 +547,7 @@ export const WorkoutView: React.FC = () => {
                       ) : (
                         <button onClick={() => advanceProg(selectedProgram.id, variant.type)} disabled={busy} className="flex-1 py-2.5 rounded-xl bg-emerald-500 text-slate-950 font-bold text-xs disabled:opacity-40">✓ Selesai Hari Ini</button>
                       )}
-                      <button onClick={() => cancelProg(selectedProgram.id, variant.type)} disabled={busy} className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-slate-500 font-semibold text-xs hover:border-red-300 hover:text-red-600 transition disabled:opacity-40">Berhenti</button>
+                      <button onClick={() => cancelProg(selectedProgram.id, variant.type)} disabled={busy} className="px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-[var(--lean-text-muted)] font-semibold text-xs hover:border-red-300 hover:text-red-600 transition disabled:opacity-40">Berhenti</button>
                     </div>
                   </div>
                 )}
@@ -564,7 +564,7 @@ export const WorkoutView: React.FC = () => {
                           {status === "today" && <span className="ml-auto text-[10px] font-bold text-amber-600 bg-amber-500/10 border border-amber-500/30 px-2 py-0.5 rounded-full">Hari ini</span>}
                         </div>
                         {d.rest ? (
-                          <p className="text-xs text-slate-400 mt-1.5">😴 Istirahat — pemulihan itu bagian dari progress.</p>
+                          <p className="text-xs text-[var(--lean-text-muted)] mt-1.5">😴 Istirahat — pemulihan itu bagian dari progress.</p>
                         ) : (
                           <div className="mt-2.5 space-y-1.5">
                             {d.exercises.map((id) => {
@@ -574,11 +574,11 @@ export const WorkoutView: React.FC = () => {
                                 <button key={id} onClick={() => setSelected(ex)} className="w-full flex items-center gap-3 p-2.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition text-left">
                                   {ex.image ? <img src={ex.image} alt="" className="w-8 h-8 rounded-lg object-cover" /> : <span className="text-xl leading-none">{ex.emoji}</span>}
                                   <span className="text-sm font-medium text-slate-900">{ex.name}</span>
-                                  <span className="ml-auto text-[11px] font-mono text-slate-400">{ex.setsReps}</span>
+                                  <span className="ml-auto text-[11px] font-mono text-[var(--lean-text-muted)]">{ex.setsReps}</span>
                                 </button>
                               );
                             })}
-                            {d.note && <p className="text-[11px] text-slate-400 mt-2">{d.note}</p>}
+                            {d.note && <p className="text-[11px] text-[var(--lean-text-muted)] mt-2">{d.note}</p>}
                           </div>
                         )}
                       </div>
@@ -594,3 +594,5 @@ export const WorkoutView: React.FC = () => {
     </div>
   );
 };
+
+

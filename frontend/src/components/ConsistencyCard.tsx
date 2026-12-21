@@ -9,7 +9,7 @@ interface StatsData {
 }
 
 const color = (count: number) => {
-  if (count === 0) return "bg-[#232e3a]";
+  if (count === 0) return "bg-[var(--lean-border)]";
   if (count < 3) return "bg-emerald-500/20";
   if (count < 5) return "bg-emerald-500/40";
   return "bg-emerald-500";
@@ -30,17 +30,17 @@ export const ConsistencyCard: React.FC<{ activeDays?: number }> = ({ activeDays 
   for (let i = 0; i < data.days.length; i += 7) weeks.push(data.days.slice(i, i + 7));
 
   return (
-    <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-6 space-y-4">
+    <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-6 space-y-4">
       <div className="flex items-center justify-between">
         <div>
           <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">Konsistensi Harian</span>
-          <h3 className="text-xl font-bold text-slate-100">Latihan & Kebiasaan</h3>
+          <h3 className="text-xl font-bold text-[var(--lean-text)]">Latihan & Kebiasaan</h3>
         </div>
         <div className="text-right">
           <p className="text-3xl font-black text-emerald-400">
             {data.streak}
           </p>
-          <p className="text-[10px] text-slate-500 font-mono">
+          <p className="text-[10px] text-[var(--lean-text-muted)] font-mono">
             hari beruntun{activeDays != null ? ` · ${activeDays} hari aktif` : ""}
           </p>
         </div>
@@ -58,10 +58,10 @@ export const ConsistencyCard: React.FC<{ activeDays?: number }> = ({ activeDays 
           </div>
         ))}
       </div>
-      <div className="flex items-center justify-between text-[10px] text-slate-500 font-mono pt-1">
+      <div className="flex items-center justify-between text-[10px] text-[var(--lean-text-muted)] font-mono pt-1">
         <span>Sedikit</span>
         <div className="flex items-center gap-1">
-          {["bg-[#232e3a]", "bg-emerald-500/20", "bg-emerald-500/40", "bg-emerald-500"].map((c) => (
+          {["bg-[var(--lean-border)]", "bg-emerald-500/20", "bg-emerald-500/40", "bg-emerald-500"].map((c) => (
             <span key={c} className={`w-3 h-3 rounded-[3px] ${c}`} />
           ))}
         </div>
@@ -70,3 +70,5 @@ export const ConsistencyCard: React.FC<{ activeDays?: number }> = ({ activeDays 
     </div>
   );
 };
+
+

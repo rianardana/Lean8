@@ -154,10 +154,10 @@ export const ProgressView: React.FC<ProgressViewProps> = ({ onWeightLogged, onOp
   const baseline = measurements.length ? measurements[measurements.length - 1] : null;
   const renderM = (m: BodyMeasurementData, key: MKey) => {
     const v = m[key];
-    if (v == null) return <td key={key} className="py-2.5 px-3 text-slate-400">-</td>;
+    if (v == null) return <td key={key} className="py-2.5 px-3 text-[var(--lean-text-muted)]">-</td>;
     const base = baseline?.[key] ?? null;
     const delta = base != null ? Math.round((v - base) * 10) / 10 : 0;
-    const color = delta < 0 ? "text-emerald-600" : delta > 0 ? "text-rose-500" : "text-slate-300";
+    const color = delta < 0 ? "text-emerald-600" : delta > 0 ? "text-rose-500" : "text-[var(--lean-text-muted)]";
     const arrow = delta < 0 ? "▾" : delta > 0 ? "▴" : "";
     return (
       <td key={key} className="py-2.5 px-3 font-bold text-slate-900">
@@ -181,14 +181,14 @@ export const ProgressView: React.FC<ProgressViewProps> = ({ onWeightLogged, onOp
           </div>
           <form onSubmit={handleSubmit} className="space-y-3">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Tanggal Log</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Tanggal Log</label>
               <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
                 <Calendar className="w-4 h-4 text-emerald-600" />
                 <input type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} className="bg-transparent text-xs text-slate-800 focus:outline-none w-full cursor-pointer" />
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Berat (kg)</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Berat (kg)</label>
               <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
                 <Scale className="w-4 h-4 text-emerald-600" />
                 <input type="number" step="0.1" placeholder="Contoh: 84.5" value={newWeight} onChange={(e) => setNewWeight(e.target.value)} className="bg-transparent text-xs text-slate-800 focus:outline-none w-full" required />
@@ -208,13 +208,13 @@ export const ProgressView: React.FC<ProgressViewProps> = ({ onWeightLogged, onOp
               <h3 className="text-xl font-bold text-slate-900">Grafik Perjalanan Berat Badan</h3>
             </div>
             <div className="text-right">
-              <span className="text-xs text-slate-500">Terbaru</span>
+              <span className="text-xs text-[var(--lean-text-muted)]">Terbaru</span>
               <p className="text-lg font-black text-emerald-600">{weights.length ? `${weights[weights.length - 1].weight} kg` : "-"}</p>
             </div>
           </div>
           <div className="relative w-full h-44 bg-slate-50 rounded-2xl border border-slate-200 p-4 flex items-center justify-center">
-            {loading ? (<span className="text-xs text-slate-500 animate-pulse">Memuat grafik...</span>)
-              : weights.length < 2 ? (<span className="text-xs text-slate-500">Minimal 2 entri berat untuk menampilkan trend grafik.</span>)
+            {loading ? (<span className="text-xs text-[var(--lean-text-muted)] animate-pulse">Memuat grafik...</span>)
+              : weights.length < 2 ? (<span className="text-xs text-[var(--lean-text-muted)]">Minimal 2 entri berat untuk menampilkan trend grafik.</span>)
               : (
               <svg viewBox="0 0 300 140" className="w-full h-full overflow-visible">
                 <defs><linearGradient id="chartGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#10B981" stopOpacity="0.4" /><stop offset="100%" stopColor="#10B981" stopOpacity="0.0" /></linearGradient></defs>
@@ -234,8 +234,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({ onWeightLogged, onOp
       <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-4">
         <h3 className="text-lg font-bold text-slate-900">Riwayat Penimbangan</h3>
         <div className="overflow-x-auto">
-          <table className="w-full text-left text-xs text-slate-500">
-            <thead className="bg-slate-50 text-slate-500 font-mono uppercase text-[10px]">
+          <table className="w-full text-left text-xs text-[var(--lean-text-muted)]">
+            <thead className="bg-slate-50 text-[var(--lean-text-muted)] font-mono uppercase text-[10px]">
               <tr><th className="py-2.5 px-4 rounded-l-xl">Tanggal</th><th className="py-2.5 px-4">Berat (kg)</th><th className="py-2.5 px-4 rounded-r-xl">Status</th></tr>
             </thead>
             <tbody className="divide-y divide-slate-200">
@@ -255,7 +255,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({ onWeightLogged, onOp
         <div>
           <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Body Measurements</span>
           <h3 className="text-xl font-bold text-slate-900 flex items-center gap-2">Ukuran Tubuh <Ruler className="w-4 h-4 text-emerald-600" /></h3>
-          <p className="text-[11px] text-slate-400">Lingkar dalam cm. Kosongkan yang ga diukur. Δ = perubahan dari log pertama.</p>
+          <p className="text-[11px] text-[var(--lean-text-muted)]">Lingkar dalam cm. Kosongkan yang ga diukur. Δ = perubahan dari log pertama.</p>
         </div>
         <form onSubmit={handleMeasurementSubmit} className="space-y-3">
           <div className="flex items-center gap-2 bg-slate-50 px-3 py-2 rounded-xl border border-slate-200">
@@ -276,8 +276,8 @@ export const ProgressView: React.FC<ProgressViewProps> = ({ onWeightLogged, onOp
         </form>
         {measurements.length > 0 && (
           <div className="overflow-x-auto">
-            <table className="w-full text-left text-xs text-slate-500">
-              <thead className="bg-slate-50 text-slate-500 font-mono uppercase text-[10px]">
+            <table className="w-full text-left text-xs text-[var(--lean-text-muted)]">
+              <thead className="bg-slate-50 text-[var(--lean-text-muted)] font-mono uppercase text-[10px]">
                 <tr><th className="py-2.5 px-3 rounded-l-xl">Tanggal</th><th className="py-2.5 px-3">Pinggang</th><th className="py-2.5 px-3">Dada</th><th className="py-2.5 px-3">Lengan</th><th className="py-2.5 px-3 rounded-r-xl">Paha</th></tr>
               </thead>
               <tbody className="divide-y divide-slate-200">
@@ -333,7 +333,7 @@ export const ProgressView: React.FC<ProgressViewProps> = ({ onWeightLogged, onOp
                   return p ? (
                     <div key={id}>
                       <img src={p.url} alt={p.date} className="w-full aspect-[3/4] object-cover rounded-2xl border-2 border-emerald-500" />
-                      <span className="block text-center text-[11px] font-mono text-slate-500 mt-1">{p.date}</span>
+                      <span className="block text-center text-[11px] font-mono text-[var(--lean-text-muted)] mt-1">{p.date}</span>
                     </div>
                   ) : null;
                 })}
@@ -341,17 +341,17 @@ export const ProgressView: React.FC<ProgressViewProps> = ({ onWeightLogged, onOp
             )}
 
             {photos.length === 0 ? (
-              <p className="text-xs text-slate-500">Belum ada foto. Ambil foto dari depan tiap minggu biar progres makin keliatan.</p>
+              <p className="text-xs text-[var(--lean-text-muted)]">Belum ada foto. Ambil foto dari depan tiap minggu biar progres makin keliatan.</p>
             ) : (
               <>
                 <div className="flex items-center justify-between">
                   <button
                     onClick={() => { setCompareMode((c) => !c); setCompare([]); }}
-                    className={`text-xs font-semibold px-3 py-1.5 rounded-xl border transition ${compareMode ? "bg-emerald-500 text-slate-950 border-emerald-500" : "text-slate-600 border-slate-200 hover:border-slate-300"}`}
+                    className={`text-xs font-semibold px-3 py-1.5 rounded-xl border transition ${compareMode ? "bg-emerald-500 text-slate-950 border-emerald-500" : "text-[var(--lean-text-muted)] border-slate-200 hover:border-slate-300"}`}
                   >
                     {compareMode ? "Selesai Banding" : "Bandingkan 2 Foto"}
                   </button>
-                  <span className="text-[10px] text-slate-400">{compareMode ? "Pilih 2 foto" : "Ketuk foto untuk lihat besar"}</span>
+                  <span className="text-[10px] text-[var(--lean-text-muted)]">{compareMode ? "Pilih 2 foto" : "Ketuk foto untuk lihat besar"}</span>
                 </div>
                 <div className="grid grid-cols-3 sm:grid-cols-4 gap-3">
                   {photos.map((p, idx) => (
@@ -403,3 +403,5 @@ export const ProgressView: React.FC<ProgressViewProps> = ({ onWeightLogged, onOp
     </div>
   );
 };
+
+

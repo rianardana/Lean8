@@ -45,14 +45,14 @@ export const WeightNudge: React.FC<{ onSaved?: () => void }> = ({ onSaved }) => 
   return (
     <form
       onSubmit={submit}
-      className="bg-[#131a23] border border-[#232e3a] rounded-2xl p-4 flex items-center gap-3 shadow-sm"
+      className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-2xl p-4 flex items-center gap-3 shadow-sm"
     >
       <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
         <Scale className="w-4 h-4" />
       </div>
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-bold text-slate-100">Catat berat hari ini?</p>
-        <p className="text-[11px] text-slate-500">Berat adalah indikator pendukung, tidak menentukan nilai kamu.</p>
+        <p className="text-sm font-bold text-[var(--lean-text)]">Catat berat hari ini?</p>
+        <p className="text-[11px] text-[var(--lean-text-muted)]">Berat adalah indikator pendukung, tidak menentukan nilai kamu.</p>
       </div>
       <input
         type="number"
@@ -61,7 +61,7 @@ export const WeightNudge: React.FC<{ onSaved?: () => void }> = ({ onSaved }) => 
         placeholder="84.5"
         value={val}
         onChange={(e) => setVal(e.target.value)}
-        className="w-20 bg-[#0b1016]/40 border border-[#232e3a] rounded-xl px-2 py-2 text-sm text-slate-300 focus:outline-none focus:border-emerald-500"
+        className="w-20 bg-[var(--lean-surface)]/40 border border-[var(--lean-border)] rounded-xl px-2 py-2 text-sm text-[var(--lean-text-muted)] focus:outline-none focus:border-emerald-500"
       />
       <button
         type="submit"
@@ -73,3 +73,5 @@ export const WeightNudge: React.FC<{ onSaved?: () => void }> = ({ onSaved }) => 
     </form>
   );
 };
+
+

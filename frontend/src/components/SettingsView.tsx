@@ -186,7 +186,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
     }
   };
 
-  if (loading) return <div className="text-center py-12 text-slate-500 text-sm animate-pulse">Memuat pengaturan...</div>;
+  if (loading) return <div className="text-center py-12 text-[var(--lean-text-muted)] text-sm animate-pulse">Memuat pengaturan...</div>;
 
   return (
     <div className="space-y-6 max-w-2xl mx-auto animate-fade-in">
@@ -197,12 +197,12 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
         </div>
         <form onSubmit={handleSave} className="space-y-4">
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-500">Mode Goal</label>
+            <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Mode Goal</label>
             <div className="grid grid-cols-2 gap-2">
               <button
                 type="button"
                 onClick={() => setSettings({ ...settings, goal: "cut" })}
-                className={`flex flex-col items-start gap-0.5 px-4 py-3 rounded-2xl border text-left transition-all ${settings.goal === "cut" ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-700" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}
+                className={`flex flex-col items-start gap-0.5 px-4 py-3 rounded-2xl border text-left transition-all ${settings.goal === "cut" ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-700" : "bg-slate-50 border-slate-200 text-[var(--lean-text-muted)] hover:border-slate-300"}`}
               >
                 <span className="text-xs font-bold flex items-center gap-1.5"><TrendingDown className="w-4 h-4" /> Cutting</span>
                 <span className="text-[10px]">Turun berat / lean</span>
@@ -210,7 +210,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
               <button
                 type="button"
                 onClick={() => setSettings({ ...settings, goal: "bulk" })}
-                className={`flex flex-col items-start gap-0.5 px-4 py-3 rounded-2xl border text-left transition-all ${settings.goal === "bulk" ? "bg-amber-500/10 border-amber-500/40 text-amber-700" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}
+                className={`flex flex-col items-start gap-0.5 px-4 py-3 rounded-2xl border text-left transition-all ${settings.goal === "bulk" ? "bg-amber-500/10 border-amber-500/40 text-amber-700" : "bg-slate-50 border-slate-200 text-[var(--lean-text-muted)] hover:border-slate-300"}`}
               >
                 <span className="text-xs font-bold flex items-center gap-1.5"><TrendingUp className="w-4 h-4" /> Bulking</span>
                 <span className="text-[10px]">Naik berat / otot</span>
@@ -218,32 +218,32 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
             </div>
           </div>
           <div className="space-y-2">
-            <label className="text-xs font-semibold text-slate-500">Data Tubuh (buat hitung kalori)</label>
+            <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Data Tubuh (buat hitung kalori)</label>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-slate-400">Jenis Kelamin</label>
+                <label className="text-[11px] font-semibold text-[var(--lean-text-muted)]">Jenis Kelamin</label>
                 <div className="grid grid-cols-2 gap-1.5">
                   <button
                     type="button"
                     onClick={() => setSettings({ ...settings, sex: "male" })}
-                    className={`px-3 py-2 rounded-xl border text-xs font-semibold transition ${settings.sex === "male" ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}
+                    className={`px-3 py-2 rounded-xl border text-xs font-semibold transition ${settings.sex === "male" ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 border-slate-200 text-[var(--lean-text-muted)] hover:border-slate-300"}`}
                   >Laki-laki</button>
                   <button
                     type="button"
                     onClick={() => setSettings({ ...settings, sex: "female" })}
-                    className={`px-3 py-2 rounded-xl border text-xs font-semibold transition ${settings.sex === "female" ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}
+                    className={`px-3 py-2 rounded-xl border text-xs font-semibold transition ${settings.sex === "female" ? "bg-slate-900 text-white border-slate-900" : "bg-slate-50 border-slate-200 text-[var(--lean-text-muted)] hover:border-slate-300"}`}
                   >Perempuan</button>
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-slate-400">Tanggal Lahir</label>
+                <label className="text-[11px] font-semibold text-[var(--lean-text-muted)]">Tanggal Lahir</label>
                 <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
                   <Calendar className="w-4 h-4 text-emerald-600" />
                   <input type="date" value={settings.birthdate ?? ""} onChange={(e) => setSettings({ ...settings, birthdate: e.target.value })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full cursor-pointer" />
                 </div>
               </div>
               <div className="space-y-1">
-                <label className="text-[11px] font-semibold text-slate-400">Tingkat Aktivitas</label>
+                <label className="text-[11px] font-semibold text-[var(--lean-text-muted)]">Tingkat Aktivitas</label>
                 <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
                   <Activity className="w-4 h-4 text-emerald-600" />
                   <select value={settings.activityLevel ?? "moderate"} onChange={(e) => setSettings({ ...settings, activityLevel: e.target.value })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full cursor-pointer">
@@ -259,30 +259,30 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 bg-slate-50 border border-slate-200 rounded-2xl p-3 text-center">
               <div>
-                <p className="text-[10px] font-semibold text-slate-400">BMR</p>
+                <p className="text-[10px] font-semibold text-[var(--lean-text-muted)]">BMR</p>
                 <p className="text-lg font-black text-slate-900 font-mono">{plan.bmr || "—"}</p>
-                <p className="text-[9px] text-slate-400 font-mono">kcal/hari</p>
+                <p className="text-[9px] text-[var(--lean-text-muted)] font-mono">kcal/hari</p>
               </div>
               <div>
-                <p className="text-[10px] font-semibold text-slate-400">TDEE</p>
+                <p className="text-[10px] font-semibold text-[var(--lean-text-muted)]">TDEE</p>
                 <p className="text-lg font-black text-slate-900 font-mono">{plan.tdee || "—"}</p>
-                <p className="text-[9px] text-slate-400 font-mono">kcal/hari</p>
+                <p className="text-[9px] text-[var(--lean-text-muted)] font-mono">kcal/hari</p>
               </div>
               <div>
                 <p className="text-[10px] font-semibold text-emerald-600">Target Kalori</p>
                 <p className="text-lg font-black text-emerald-600 font-mono">{plan.target || "—"}</p>
-                <p className="text-[9px] text-slate-400 font-mono">kcal/hari</p>
+                <p className="text-[9px] text-[var(--lean-text-muted)] font-mono">kcal/hari</p>
               </div>
               <div>
-                <p className="text-[10px] font-semibold text-slate-400">Batas Aman</p>
+                <p className="text-[10px] font-semibold text-[var(--lean-text-muted)]">Batas Aman</p>
                 <p className="text-lg font-black text-slate-900 font-mono">{plan.floor || "—"}</p>
-                <p className="text-[9px] text-slate-400 font-mono">kcal/hari</p>
+                <p className="text-[9px] text-[var(--lean-text-muted)] font-mono">kcal/hari</p>
               </div>
             </div>
             {plan.target === 0 && <p className="text-[11px] text-amber-600">Isi tanggal lahir buat lihat hitungan BMR/TDEE.</p>}
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-500">Nama</label>
+            <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Nama</label>
             <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
               <User className="w-4 h-4 text-emerald-600" />
               <input type="text" value={settings.name} onChange={(e) => setSettings({ ...settings, name: e.target.value })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full" required />
@@ -290,21 +290,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Berat Badan (kg)</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Berat Badan (kg)</label>
               <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
                 <Scale className="w-4 h-4 text-emerald-600" />
                 <input type="number" step="0.5" value={settings.currentWeight} onChange={(e) => setSettings({ ...settings, currentWeight: parseFloat(e.target.value) || 0 })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full" required />
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Tinggi Badan (cm)</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Tinggi Badan (cm)</label>
               <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
                 <Ruler className="w-4 h-4 text-emerald-600" />
                 <input type="number" value={settings.heightCm} onChange={(e) => setSettings({ ...settings, heightCm: parseFloat(e.target.value) || 0 })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full" required />
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Target Berat (kg)</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Target Berat (kg)</label>
               <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
                 <Target className="w-4 h-4 text-emerald-600" />
                 <input type="number" step="0.5" value={settings.targetWeight} onChange={(e) => setSettings({ ...settings, targetWeight: parseFloat(e.target.value) || 0 })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full" required />
@@ -313,21 +313,21 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
           </div>
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Jam Latihan</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Jam Latihan</label>
               <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
                 <Dumbbell className="w-4 h-4 text-emerald-600" />
                 <input type="time" value={settings.workoutTime || "07:00"} onChange={(e) => setSettings({ ...settings, workoutTime: e.target.value })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full cursor-pointer" />
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Jam Tidur</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Jam Tidur</label>
               <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
                 <Moon className="w-4 h-4 text-emerald-600" />
                 <input type="time" value={settings.sleepTime || "22:00"} onChange={(e) => setSettings({ ...settings, sleepTime: e.target.value })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full cursor-pointer" />
               </div>
             </div>
             <div className="space-y-1">
-              <label className="text-xs font-semibold text-slate-500">Target Protein (g)</label>
+              <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Target Protein (g)</label>
               <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
                 <Utensils className="w-4 h-4 text-emerald-600" />
                 <input type="number" value={settings.proteinTargetGrams} onChange={(e) => setSettings({ ...settings, proteinTargetGrams: parseInt(e.target.value) || 0 })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full" />
@@ -349,45 +349,45 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
           <div>
             <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Weekly Target</span>
             <h2 className="text-2xl font-bold text-slate-900 flex items-center gap-2">Target Minggu Ini <TargetIcon className="w-5 h-5 text-emerald-600" /></h2>
-            <p className="text-[11px] text-slate-400 mt-1">Pilih target yang mau kamu kejar minggu ini (Senin–Minggu, WIB). Isi 0 kalau tidak dipasang.</p>
+            <p className="text-[11px] text-[var(--lean-text-muted)] mt-1">Pilih target yang mau kamu kejar minggu ini (Senin–Minggu, WIB). Isi 0 kalau tidak dipasang.</p>
           </div>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-500">Target Sesi Workout</label>
+            <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Target Sesi Workout</label>
             <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
               <Dumbbell className="w-4 h-4 text-emerald-600" />
               <input type="number" min={0} max={21} value={weekly.workoutSessions} onChange={(e) => setWeekly({ ...weekly, workoutSessions: Math.max(0, parseInt(e.target.value) || 0) })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full" />
-              <span className="text-[10px] text-slate-400 whitespace-nowrap">sesi/minggu</span>
+              <span className="text-[10px] text-[var(--lean-text-muted)] whitespace-nowrap">sesi/minggu</span>
             </div>
-            <p className="text-[10px] text-slate-400">Mis. 3 = target 3 sesi workout minggu ini.</p>
+            <p className="text-[10px] text-[var(--lean-text-muted)]">Mis. 3 = target 3 sesi workout minggu ini.</p>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-500">Target Hari Aktif (Habit)</label>
+            <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Target Hari Aktif (Habit)</label>
             <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
               <Activity className="w-4 h-4 text-emerald-600" />
               <input type="number" min={0} max={7} value={weekly.activeDays} onChange={(e) => setWeekly({ ...weekly, activeDays: Math.max(0, Math.min(7, parseInt(e.target.value) || 0)) })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full" />
-              <span className="text-[10px] text-slate-400 whitespace-nowrap">hari/minggu</span>
+              <span className="text-[10px] text-[var(--lean-text-muted)] whitespace-nowrap">hari/minggu</span>
             </div>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-500">Target Sesi Puasa</label>
+            <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Target Sesi Puasa</label>
             <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
               <Moon className="w-4 h-4 text-emerald-600" />
               <input type="number" min={0} max={14} value={weekly.fastSessions} onChange={(e) => setWeekly({ ...weekly, fastSessions: Math.max(0, parseInt(e.target.value) || 0) })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full" />
-              <span className="text-[10px] text-slate-400 whitespace-nowrap">sesi/minggu</span>
+              <span className="text-[10px] text-[var(--lean-text-muted)] whitespace-nowrap">sesi/minggu</span>
             </div>
-            <p className="text-[10px] text-slate-400">Mis. 3 = target 3 hari puasa minggu ini.</p>
+            <p className="text-[10px] text-[var(--lean-text-muted)]">Mis. 3 = target 3 hari puasa minggu ini.</p>
           </div>
           <div className="space-y-1">
-            <label className="text-xs font-semibold text-slate-500">Minimal Durasi Puasa</label>
+            <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Minimal Durasi Puasa</label>
             <div className="flex items-center gap-2 bg-slate-50 px-3.5 py-2.5 rounded-2xl border border-slate-200 focus-within:border-emerald-500 transition-colors">
               <Moon className="w-4 h-4 text-emerald-600" />
               <input type="number" min={1} max={48} value={weekly.fastMinHours} onChange={(e) => setWeekly({ ...weekly, fastMinHours: Math.max(1, Math.min(48, parseInt(e.target.value) || 16)) })} className="bg-transparent text-xs text-slate-900 focus:outline-none w-full" />
-              <span className="text-[10px] text-slate-400 whitespace-nowrap">jam/sesi</span>
+              <span className="text-[10px] text-[var(--lean-text-muted)] whitespace-nowrap">jam/sesi</span>
             </div>
-            <p className="text-[10px] text-slate-400">Sesi puasa dihitung kalau durasinya ≥ nilai ini (mis. 16 jam).</p>
+            <p className="text-[10px] text-[var(--lean-text-muted)]">Sesi puasa dihitung kalau durasinya ≥ nilai ini (mis. 16 jam).</p>
           </div>
         </div>
 
@@ -397,7 +397,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
               <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 mt-0.5"><Bell className="w-4 h-4" /></div>
               <div>
                 <p className="text-sm font-semibold text-slate-900">Reminder Target Mingguan (Android PWA)</p>
-                <p className="text-[11px] text-slate-500">
+                <p className="text-[11px] text-[var(--lean-text-muted)]">
                   Maksimalkan notifikasi: popup, badge, aksi, dan pola getar via Web Push/Service Worker. Suara &amp; getar saat app tertutup
                   mengikuti <span className="font-semibold">setelan notifikasi Android (channel/DND)</span> perangkat — Lean Mode mengirim opsi maksimal.
                 </p>
@@ -425,7 +425,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
               <Smartphone className="w-3.5 h-3.5" />
               {pushBusy ? "Mengirim..." : "Tes Notifikasi Push"}
             </button>
-            <span className="text-[10px] text-slate-400">
+            <span className="text-[10px] text-[var(--lean-text-muted)]">
               {pushSupported() ? "Untuk hasil terbaik: install ke Home Screen (Android Chrome)." : "Push butuh Service Worker + PushManager."}
             </span>
           </div>
@@ -448,7 +448,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
         <div>
           <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Schedule Notifications</span>
           <h2 className="text-2xl font-bold text-slate-900">Notifikasi Jadwal</h2>
-          <p className="text-[11px] text-slate-400 mt-1">
+          <p className="text-[11px] text-[var(--lean-text-muted)] mt-1">
             Push Android saat app tertutup (butuh PWA terpasang, izin notifikasi, VAPID, dan cron server). Akurasi mengikuti interval cron (±15 menit) &amp; waktu WIB. Suara/getar nyata mengikuti setelan Android/DND.
           </p>
         </div>
@@ -487,7 +487,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
                   <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-600 mt-0.5">{item.icon}</div>
                   <div>
                     <p className="text-sm font-semibold text-slate-900">{item.title}</p>
-                    <p className="text-[11px] text-slate-500">{item.desc}</p>
+                    <p className="text-[11px] text-[var(--lean-text-muted)]">{item.desc}</p>
                   </div>
                 </div>
                 <button
@@ -508,7 +508,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
         <div className="flex flex-col gap-3 rounded-2xl border border-slate-200 bg-slate-50 p-4 sm:flex-row sm:items-end sm:justify-between">
           <div className="space-y-1">
             <label htmlFor="daily-check-reminder-time" className="text-xs font-semibold text-slate-700">Waktu rutin check-in (WIB)</label>
-            <p className="text-[10px] text-slate-500">Pilih momen yang cocok dengan rutinitasmu. Reminder hanya dikirim sekali sehari.</p>
+            <p className="text-[10px] text-[var(--lean-text-muted)]">Pilih momen yang cocok dengan rutinitasmu. Reminder hanya dikirim sekali sehari.</p>
             <input
               id="daily-check-reminder-time"
               type="time"
@@ -526,7 +526,7 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
             {routineTimeSaving ? "Menyimpan..." : "Simpan waktu"}
           </button>
         </div>
-        <p className="text-[10px] text-slate-400">
+        <p className="text-[10px] text-[var(--lean-text-muted)]">
           Ubah <span className="font-semibold">Jam Latihan</span> / <span className="font-semibold">Jam Tidur</span> di Pengaturan Personal lalu Simpan Perubahan agar jadwal notif mengikuti jam terbaru.
         </p>
       </div>
@@ -575,3 +575,5 @@ export const SettingsView: React.FC<SettingsViewProps> = ({ onSaved }) => {
     </div>
   );
 };
+
+

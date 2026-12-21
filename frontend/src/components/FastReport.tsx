@@ -327,7 +327,7 @@ export const FastReport: React.FC = () => {
 
   const pickerInputClass = "bg-transparent text-xs font-mono text-slate-800 focus:outline-none cursor-pointer";
 
-  if (loading) return <div className="text-center py-16 text-slate-500 text-sm animate-pulse">Memuat laporan...</div>;
+  if (loading) return <div className="text-center py-16 text-[var(--lean-text-muted)] text-sm animate-pulse">Memuat laporan...</div>;
 
   return (
     <div className="space-y-6 max-w-3xl mx-auto animate-fade-in">
@@ -335,7 +335,7 @@ export const FastReport: React.FC = () => {
         <div>
           <span className="text-xs font-mono text-emerald-600 uppercase tracking-wider">Laporan Puasa</span>
           <h2 className="text-2xl font-bold text-slate-900">Statistik Fasting</h2>
-          <p className="text-xs text-slate-500 mt-1">{RANGE_HINT[range]}</p>
+          <p className="text-xs text-[var(--lean-text-muted)] mt-1">{RANGE_HINT[range]}</p>
         </div>
 
         <div className="grid grid-cols-4 gap-2">
@@ -343,7 +343,7 @@ export const FastReport: React.FC = () => {
             <button
               key={r.id}
               onClick={() => setRange(r.id)}
-              className={`px-2 py-2 rounded-xl text-xs font-semibold border truncate transition-all ${range === r.id ? "bg-emerald-500 border-emerald-400 text-slate-950" : "bg-slate-50 border-slate-200 text-slate-500 hover:border-slate-300"}`}
+              className={`px-2 py-2 rounded-xl text-xs font-semibold border truncate transition-all ${range === r.id ? "bg-emerald-500 border-emerald-400 text-slate-950" : "bg-slate-50 border-slate-200 text-[var(--lean-text-muted)] hover:border-slate-300"}`}
             >
               {r.label}
             </button>
@@ -356,7 +356,7 @@ export const FastReport: React.FC = () => {
               type="button"
               onClick={() => step(-1)}
               aria-label={STEP_LABEL[range].prev}
-              className="p-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 transition"
+              className="p-2 rounded-xl border border-slate-200 bg-slate-50 text-[var(--lean-text-muted)] hover:border-slate-300 transition"
             >
               <ChevronLeft className="w-4 h-4" />
             </button>
@@ -365,12 +365,12 @@ export const FastReport: React.FC = () => {
               {range === "day" && (
                 <>
                   <label className="flex items-center gap-1.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Dari</span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--lean-text-muted)]">Dari</span>
                     <input type="date" aria-label="Tanggal mulai" value={dayStart} max={dayEnd} onChange={(e) => onDayStartPick(e.target.value)} className={pickerInputClass} />
                   </label>
-                  <span className="text-xs text-slate-400">–</span>
+                  <span className="text-xs text-[var(--lean-text-muted)]">–</span>
                   <label className="flex items-center gap-1.5">
-                    <span className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Sampai</span>
+                    <span className="text-[10px] font-semibold uppercase tracking-wide text-[var(--lean-text-muted)]">Sampai</span>
                     <input type="date" aria-label="Tanggal selesai" value={dayEnd} min={dayStart} max={todayStr} onChange={(e) => onDayEndPick(e.target.value)} className={pickerInputClass} />
                   </label>
                 </>
@@ -394,7 +394,7 @@ export const FastReport: React.FC = () => {
               onClick={() => step(1)}
               disabled={atLatestPeriod}
               aria-label={STEP_LABEL[range].next}
-              className="p-2 rounded-xl border border-slate-200 bg-slate-50 text-slate-600 hover:border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition"
+              className="p-2 rounded-xl border border-slate-200 bg-slate-50 text-[var(--lean-text-muted)] hover:border-slate-300 disabled:opacity-40 disabled:cursor-not-allowed transition"
             >
               <ChevronRight className="w-4 h-4" />
             </button>
@@ -410,23 +410,23 @@ export const FastReport: React.FC = () => {
           </div>
           <p className="mt-2 text-sm font-semibold text-slate-800">{period.label}</p>
           {range === "week" && (
-            <p className="mt-0.5 text-[11px] text-slate-400">Pilih tanggal apa pun di dalam minggu — laporan ditampilkan Senin sampai Minggu.</p>
+            <p className="mt-0.5 text-[11px] text-[var(--lean-text-muted)]">Pilih tanggal apa pun di dalam minggu — laporan ditampilkan Senin sampai Minggu.</p>
           )}
         </div>
 
         <div className="grid grid-cols-2 gap-3">
           <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4">
-            <p className="text-[11px] text-slate-500 font-mono uppercase">Total Jam</p>
-            <p className="text-2xl font-black text-emerald-600 font-mono">{totalHours.toFixed(0)}<span className="text-xs font-semibold text-slate-400"> jam</span></p>
+            <p className="text-[11px] text-[var(--lean-text-muted)] font-mono uppercase">Total Jam</p>
+            <p className="text-2xl font-black text-emerald-600 font-mono">{totalHours.toFixed(0)}<span className="text-xs font-semibold text-[var(--lean-text-muted)]"> jam</span></p>
           </div>
           <div className="rounded-2xl bg-slate-50 border border-slate-200 p-4">
-            <p className="text-[11px] text-slate-500 font-mono uppercase">Sesi Selesai</p>
-            <p className="text-2xl font-black text-emerald-600 font-mono">{completed}<span className="text-xs font-semibold text-slate-400"> puasa</span></p>
+            <p className="text-[11px] text-[var(--lean-text-muted)] font-mono uppercase">Sesi Selesai</p>
+            <p className="text-2xl font-black text-emerald-600 font-mono">{completed}<span className="text-xs font-semibold text-[var(--lean-text-muted)]"> puasa</span></p>
           </div>
         </div>
 
         {completed === 0 ? (
-          <p className="text-xs text-slate-500 text-center py-8">
+          <p className="text-xs text-[var(--lean-text-muted)] text-center py-8">
             {history.length === 0
               ? "Belum ada puasa selesai. Mulai atau catat puasa dulu ya."
               : `Tidak ada puasa pada ${period.label.toLowerCase()}. Coba pilih tanggal lain.`}
@@ -449,7 +449,7 @@ export const FastReport: React.FC = () => {
               </svg>
               <div className="flex mt-1.5">
                 {visible.map((b, i) => (
-                  <span key={i} className="flex-1 text-center text-[10px] text-slate-500 truncate">{b.showLabel ? b.label : ""}</span>
+                  <span key={i} className="flex-1 text-center text-[10px] text-[var(--lean-text-muted)] truncate">{b.showLabel ? b.label : ""}</span>
                 ))}
               </div>
             </div>
@@ -460,3 +460,5 @@ export const FastReport: React.FC = () => {
     </div>
   );
 };
+
+

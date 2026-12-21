@@ -61,10 +61,10 @@ export const MilestoneToast: React.FC = () => {
 
   return (
     <div className="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] max-w-sm animate-fade-in">
-      <div className="relative flex items-start gap-3 bg-[#131a23] border border-emerald-500/20 rounded-2xl p-4 shadow-xl shadow-emerald-500/10">
+      <div className="relative flex items-start gap-3 bg-[var(--lean-surface)] border border-emerald-500/20 rounded-2xl p-4 shadow-xl shadow-emerald-500/10">
         <div className="flex-1 min-w-0">
           <p className="font-bold text-emerald-200">{current.title}</p>
-          <p className="text-xs text-slate-400 leading-snug mt-0.5">{current.desc}</p>
+          <p className="text-xs text-[var(--lean-text-muted)] leading-snug mt-0.5">{current.desc}</p>
         </div>
         <button
           onClick={dismiss}
@@ -77,3 +77,5 @@ export const MilestoneToast: React.FC = () => {
     </div>
   );
 };
+
+

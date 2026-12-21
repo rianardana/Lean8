@@ -88,14 +88,14 @@ export const MealPrepView: React.FC = () => {
           </div>
         </div>
 
-        <p className="text-xs font-semibold text-slate-500">
+        <p className="text-xs font-semibold text-[var(--lean-text-muted)]">
           Target lo: <span className="font-mono text-slate-900">{target.protein}g protein</span> ·{" "}
           <span className="font-mono text-slate-900">{target.kcal} kcal</span> ·{" "}
           <span className="text-slate-900">{target.goal === "bulk" ? "bulk" : "cut"}</span>
         </p>
 
         <div>
-          <p className="text-[11px] text-slate-400 font-mono mb-1.5">Bahan utama — pilih lebih dari 1 buat rotasi</p>
+          <p className="text-[11px] text-[var(--lean-text-muted)] font-mono mb-1.5">Bahan utama — pilih lebih dari 1 buat rotasi</p>
           <div className="flex gap-2 flex-wrap">
             {PROTEIN_SOURCES.map((s) => {
               const isOn = selected.some((x) => x.id === s.id);
@@ -104,7 +104,7 @@ export const MealPrepView: React.FC = () => {
                   key={s.id}
                   onClick={() => toggleSource(s)}
                   className={`px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition ${
-                    isOn ? "bg-orange-500 text-slate-950 border-orange-400" : "bg-slate-50 text-slate-500 border-slate-200 hover:border-slate-300"
+                    isOn ? "bg-orange-500 text-slate-950 border-orange-400" : "bg-slate-50 text-[var(--lean-text-muted)] border-slate-200 hover:border-slate-300"
                   }`}
                 >
                   {s.name}
@@ -146,19 +146,19 @@ export const MealPrepView: React.FC = () => {
 
       {/* Hasil */}
       <div className="bg-white border border-slate-200 rounded-3xl p-6 space-y-3">
-        <h4 className="text-xs font-semibold text-slate-500">Hasil — {DAYS} hari · {MEALS}x makan/hari</h4>
+        <h4 className="text-xs font-semibold text-[var(--lean-text-muted)]">Hasil — {DAYS} hari · {MEALS}x makan/hari</h4>
 
         <div className="space-y-1.5">
           {plan.rotation.map((d, i) => (
             <div key={i} className="bg-slate-50 border border-slate-200 rounded-xl px-3 py-2">
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <span className="text-[11px] font-mono text-slate-400 w-10 shrink-0">{WEEKDAYS[i] ?? `H${i + 1}`}</span>
+                  <span className="text-[11px] font-mono text-[var(--lean-text-muted)] w-10 shrink-0">{WEEKDAYS[i] ?? `H${i + 1}`}</span>
                   <span className="text-xs font-semibold text-slate-800 truncate">{d.source.name}</span>
                 </div>
                 <span className="text-xs font-mono text-orange-600 shrink-0">{fmtPortion(d.sourceGramsPerMeal, d.source)}</span>
               </div>
-              <p className="text-[11px] text-slate-500 font-mono mt-1 pl-12">{d.riceGramsPerMeal}g nasi · {d.veggie.name} · {fmtShop(d.fatGramsPerMeal, d.fat)}</p>
+              <p className="text-[11px] text-[var(--lean-text-muted)] font-mono mt-1 pl-12">{d.riceGramsPerMeal}g nasi · {d.veggie.name} · {fmtShop(d.fatGramsPerMeal, d.fat)}</p>
             </div>
           ))}
         </div>
@@ -168,7 +168,7 @@ export const MealPrepView: React.FC = () => {
         </div>
 
         <div className="bg-slate-900 rounded-2xl p-4 space-y-1.5">
-          <p className="text-[10px] font-mono text-slate-400 uppercase">Daftar Belanja</p>
+          <p className="text-[10px] font-mono text-[var(--lean-text-muted)] uppercase">Daftar Belanja</p>
           {Object.entries(plan.weekly.sourceGrams).map(([id, g]) => {
             const src = selected.find((s) => s.id === id)!;
             return <p key={id} className="text-sm font-bold text-white">{fmtPortion(g, src)} {src.name}</p>;
@@ -181,7 +181,7 @@ export const MealPrepView: React.FC = () => {
             const f = FAT_SOURCES.find((s) => s.id === id)!;
             return <p key={id} className="text-sm font-bold text-white">{fmtShop(g, f)} {f.name}</p>;
           })}
-          <p className="text-xs text-slate-300">+ {fmtG(plan.weekly.riceGrams)} nasi</p>
+          <p className="text-xs text-[var(--lean-text-muted)]">+ {fmtG(plan.weekly.riceGrams)} nasi</p>
         </div>
       </div>
 
@@ -209,13 +209,13 @@ export const MealPrepView: React.FC = () => {
               <div key={i} className="bg-slate-50 border border-slate-200 rounded-xl p-3 space-y-1">
                 <div className="flex items-center justify-between">
                   <span className="text-xs font-semibold text-slate-800">{r.name}</span>
-                  <span className="text-[10px] font-mono text-slate-400">{WEEKDAYS[i] ?? `H${i + 1}`}</span>
+                  <span className="text-[10px] font-mono text-[var(--lean-text-muted)]">{WEEKDAYS[i] ?? `H${i + 1}`}</span>
                 </div>
-                <p className="text-[11px] text-slate-500">Bahan: {r.ingredients.join(", ")}</p>
-                <p className="text-[11px] text-slate-500">Cara: {r.steps}</p>
+                <p className="text-[11px] text-[var(--lean-text-muted)]">Bahan: {r.ingredients.join(", ")}</p>
+                <p className="text-[11px] text-[var(--lean-text-muted)]">Cara: {r.steps}</p>
               </div>
             ))}
-            <button onClick={() => setRecipes(null)} className="w-full text-[11px] text-slate-400 hover:text-orange-600 transition pt-1">
+            <button onClick={() => setRecipes(null)} className="w-full text-[11px] text-[var(--lean-text-muted)] hover:text-orange-600 transition pt-1">
               Acak lagi
             </button>
           </div>
@@ -224,3 +224,5 @@ export const MealPrepView: React.FC = () => {
     </div>
   );
 };
+
+

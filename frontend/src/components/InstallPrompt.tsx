@@ -57,15 +57,15 @@ export const InstallPrompt: React.FC = () => {
           <div className="space-y-0.5">
             <p className="text-sm font-semibold text-slate-900">Install Lean Mode</p>
             {isIOS ? (
-              <p className="text-xs text-slate-500">
+              <p className="text-xs text-[var(--lean-text-muted)]">
                 Buka menu Share di Safari, lalu pilih <span className="font-semibold">&quot;Add to Home Screen&quot;</span>.
               </p>
             ) : (
-              <p className="text-xs text-slate-500">Pasang di home screen biar aksesnya makin cepat.</p>
+              <p className="text-xs text-[var(--lean-text-muted)]">Pasang di home screen biar aksesnya makin cepat.</p>
             )}
           </div>
         </div>
-        <button onClick={() => setShow(false)} className="text-slate-400 hover:text-slate-600 transition-colors">
+        <button onClick={() => setShow(false)} className="text-[var(--lean-text-muted)] hover:text-[var(--lean-text-muted)] transition-colors">
           <X className="w-4 h-4" />
         </button>
       </div>
@@ -80,3 +80,5 @@ export const InstallPrompt: React.FC = () => {
     </div>
   );
 };
+
+

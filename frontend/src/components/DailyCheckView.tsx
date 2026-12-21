@@ -75,46 +75,46 @@ export const DailyCheckView: React.FC<DailyCheckViewProps> = ({ onSaved, initial
 
   return (
     <div className="space-y-6 max-w-3xl mx-auto animate-fade-in">
-      <div className="bg-[#131a23] backdrop-blur-md border border-[#232e3a] rounded-3xl p-6 space-y-4">
+      <div className="bg-[var(--lean-surface)] backdrop-blur-md border border-[var(--lean-border)] rounded-3xl p-6 space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
             <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">Input Harian (&lt; 60 detik)</span>
-            <h2 className="text-2xl font-bold text-slate-100">Daily Checklist</h2>
+            <h2 className="text-2xl font-bold text-[var(--lean-text)]">Daily Checklist</h2>
           </div>
-          <div className="flex items-center gap-2 bg-[#0b1016]/50 px-3.5 py-2 rounded-2xl border border-[#232e3a]">
+          <div className="flex items-center gap-2 bg-[var(--lean-surface)]/50 px-3.5 py-2 rounded-2xl border border-[var(--lean-border)]">
             <Calendar className="w-4 h-4 text-emerald-400" />
-            <input type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} className="bg-transparent text-xs font-mono text-slate-300 focus:outline-none cursor-pointer" />
+            <input type="date" value={selectedDate} onChange={(e) => setSelectedDate(e.target.value)} className="bg-transparent text-xs font-mono text-[var(--lean-text-muted)] focus:outline-none cursor-pointer" />
           </div>
         </div>
-        <div className="space-y-2 pt-2 border-t border-[#232e3a]">
+        <div className="space-y-2 pt-2 border-t border-[var(--lean-border)]">
           <div className="flex items-center justify-between text-xs font-semibold">
-            <span className="text-slate-400">Habit Hari Ini</span>
+            <span className="text-[var(--lean-text-muted)]">Habit Hari Ini</span>
             <span className="text-emerald-400 font-mono">{completedCount} dari 6 selesai</span>
           </div>
-          <div className="w-full h-3 bg-[#232e3a] rounded-full overflow-hidden p-0.5 border border-transparent">
+          <div className="w-full h-3 bg-[var(--lean-border)] rounded-full overflow-hidden p-0.5 border border-transparent">
             <div className="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300 shadow-sm shadow-emerald-500/30" style={{ width: `${(completedCount / 6) * 100}%` }} />
           </div>
         </div>
       </div>
 
       {loading ? (
-        <div className="text-center py-12 text-slate-500 text-sm animate-pulse">Memuat checklist...</div>
+        <div className="text-center py-12 text-[var(--lean-text-muted)] text-sm animate-pulse">Memuat checklist...</div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
           {habits.map((habit) => {
             return (
               <div key={habit.id} onClick={() => toggleHabit(habit.id as keyof Omit<DailyLogData, "id" | "date" | "notes" | "completedCount">)}
-                className={`group cursor-pointer select-none rounded-2xl border p-4 transition-all duration-200 flex items-start justify-between gap-3 ${habit.completed ? "bg-emerald-500/10 border-emerald-500/40 shadow-md shadow-emerald-500/10" : "bg-[#0b1016]/40 border-[#232e3a] hover:border-slate-600"}`}>
+                className={`group cursor-pointer select-none rounded-2xl border p-4 transition-all duration-200 flex items-start justify-between gap-3 ${habit.completed ? "bg-emerald-500/10 border-emerald-500/40 shadow-md shadow-emerald-500/10" : "bg-[var(--lean-surface)]/40 border-[var(--lean-border)] hover:border-[var(--lean-border)]"}`}>
                 <div className="flex items-start gap-3">
                   <img src={habit.image} alt={habit.title} className="w-12 h-12 rounded-xl object-cover shrink-0" />
                   <div className="space-y-1">
                     <div className="flex items-center gap-1.5">
-                      <h4 className={`text-sm font-semibold transition-colors ${habit.completed ? "text-slate-100" : "text-slate-400"}`}>{habit.title}</h4>
+                      <h4 className={`text-sm font-semibold transition-colors ${habit.completed ? "text-[var(--lean-text)]" : "text-[var(--lean-text-muted)]"}`}>{habit.title}</h4>
                     </div>
-                    <p className="text-xs text-slate-500 leading-relaxed">{habit.desc}</p>
+                    <p className="text-xs text-[var(--lean-text-muted)] leading-relaxed">{habit.desc}</p>
                   </div>
                 </div>
-                <div className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-200 shrink-0 ${habit.completed ? "bg-emerald-500 border-emerald-400 text-slate-950 scale-110 shadow-sm shadow-emerald-500/50" : "border-[#232e3a] bg-[#0b1016] text-transparent group-hover:border-emerald-500/50"}`}>
+                <div className={`w-6 h-6 rounded-full flex items-center justify-center border transition-all duration-200 shrink-0 ${habit.completed ? "bg-emerald-500 border-emerald-400 text-slate-950 scale-110 shadow-sm shadow-emerald-500/50" : "border-[var(--lean-border)] bg-[var(--lean-surface)] text-transparent group-hover:border-emerald-500/50"}`}>
                   <CheckCircle2 className="w-4 h-4 stroke-[3]" />
                 </div>
               </div>
@@ -123,9 +123,9 @@ export const DailyCheckView: React.FC<DailyCheckViewProps> = ({ onSaved, initial
         </div>
       )}
 
-      <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-5 space-y-2">
-        <label className="text-xs font-semibold text-slate-500">Catatan Tambahan (Opsional)</label>
-        <textarea rows={2} value={log.notes || ""} onChange={(e) => setLog((prev) => ({ ...prev, notes: e.target.value }))} placeholder="Tuliskan kendala, rasanya hari ini, atau mood latihan..." className="w-full bg-[#0b1016]/40 border border-[#232e3a] rounded-xl p-3 text-xs text-slate-300 focus:outline-none focus:border-emerald-500 transition-colors placeholder:text-slate-600 resize-none" />
+      <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-5 space-y-2">
+        <label className="text-xs font-semibold text-[var(--lean-text-muted)]">Catatan Tambahan (Opsional)</label>
+        <textarea rows={2} value={log.notes || ""} onChange={(e) => setLog((prev) => ({ ...prev, notes: e.target.value }))} placeholder="Tuliskan kendala, rasanya hari ini, atau mood latihan..." className="w-full bg-[var(--lean-surface)]/40 border border-[var(--lean-border)] rounded-xl p-3 text-xs text-[var(--lean-text-muted)] focus:outline-none focus:border-emerald-500 transition-colors placeholder:text-[var(--lean-text-muted)] resize-none" />
       </div>
 
       {saveSuccess && (
@@ -155,3 +155,5 @@ export const DailyCheckView: React.FC<DailyCheckViewProps> = ({ onSaved, initial
     </div>
   );
 };
+
+

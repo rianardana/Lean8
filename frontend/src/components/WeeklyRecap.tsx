@@ -20,16 +20,16 @@ export const WeeklyRecap: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-6">
-        <p className="text-xs text-slate-500 animate-pulse">Menyusun rekap minggu ini...</p>
+      <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-6">
+        <p className="text-xs text-[var(--lean-text-muted)] animate-pulse">Menyusun rekap minggu ini...</p>
       </div>
     );
   }
 
   if (!data) {
     return (
-      <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-6">
-        <p className="text-xs text-slate-500">Gagal memuat rekap — coba lagi nanti.</p>
+      <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-6">
+        <p className="text-xs text-[var(--lean-text-muted)]">Gagal memuat rekap — coba lagi nanti.</p>
       </div>
     );
   }
@@ -47,7 +47,7 @@ export const WeeklyRecap: React.FC = () => {
     .filter(Boolean);
 
   return (
-    <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl overflow-hidden shadow-sm">
+    <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl overflow-hidden shadow-sm">
       <div className="bg-gradient-to-r from-emerald-600 to-teal-500 px-6 py-5">
         <div className="flex items-center justify-between">
           <div>
@@ -65,7 +65,7 @@ export const WeeklyRecap: React.FC = () => {
             <div key={t.label} className="bg-emerald-500/10 rounded-2xl px-2 py-3 text-center">
               <p className="text-xl font-black text-emerald-400 leading-none">{t.value}</p>
               <p className="text-[10px] font-semibold text-emerald-200 uppercase tracking-wide mt-1.5">{t.label}</p>
-              <p className="text-[9px] text-slate-500 mt-0.5">{t.sub}</p>
+              <p className="text-[9px] text-[var(--lean-text-muted)] mt-0.5">{t.sub}</p>
             </div>
           ))}
         </div>
@@ -76,7 +76,7 @@ export const WeeklyRecap: React.FC = () => {
           {bullets.map((b, i) => (
             <div key={i} className="flex items-start gap-2.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-500 mt-[7px] shrink-0" />
-              <p className="text-sm text-slate-200 leading-relaxed">{b}</p>
+              <p className="text-sm text-[var(--lean-text)] leading-relaxed">{b}</p>
             </div>
           ))}
         </div>
@@ -84,3 +84,5 @@ export const WeeklyRecap: React.FC = () => {
     </div>
   );
 };
+
+

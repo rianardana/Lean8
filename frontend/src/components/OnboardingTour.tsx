@@ -26,7 +26,7 @@ export const OnboardingTour: React.FC<{ onDone: () => void }> = ({ onDone }) => 
       <div className="w-full max-w-sm bg-white border border-slate-200 rounded-3xl p-6 space-y-4 animate-fade-in">
         <div className="flex items-center justify-between">
           <span className="text-xs font-mono text-emerald-600">{step + 1} / {STEPS.length}</span>
-          <button onClick={onDone} className="text-slate-400 hover:text-slate-600 transition-colors">
+          <button onClick={onDone} className="text-[var(--lean-text-muted)] hover:text-[var(--lean-text-muted)] transition-colors">
             <X className="w-4 h-4" />
           </button>
         </div>
@@ -38,7 +38,7 @@ export const OnboardingTour: React.FC<{ onDone: () => void }> = ({ onDone }) => 
           </div>
           <div className="space-y-1">
             <h3 className="text-lg font-bold text-slate-900">{STEPS[step].title}</h3>
-            <p className="text-xs text-slate-500 leading-relaxed">{STEPS[step].desc}</p>
+            <p className="text-xs text-[var(--lean-text-muted)] leading-relaxed">{STEPS[step].desc}</p>
           </div>
         </div>
 
@@ -50,7 +50,7 @@ export const OnboardingTour: React.FC<{ onDone: () => void }> = ({ onDone }) => 
 
         <div className="flex gap-2">
           {!last && (
-            <button onClick={onDone} className="flex-1 py-2.5 rounded-xl text-sm text-slate-500 hover:bg-slate-50 transition">
+            <button onClick={onDone} className="flex-1 py-2.5 rounded-xl text-sm text-[var(--lean-text-muted)] hover:bg-slate-50 transition">
               Lewati
             </button>
           )}
@@ -62,3 +62,5 @@ export const OnboardingTour: React.FC<{ onDone: () => void }> = ({ onDone }) => 
     </div>
   );
 };
+
+

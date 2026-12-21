@@ -62,14 +62,16 @@ export const ProactiveCoachCard: React.FC = () => {
   const accent = type === 'recovery' ? 'text-amber-400 bg-amber-500/10 border-amber-500/20' : 'text-emerald-400 bg-emerald-500/10 border-emerald-500/20';
 
   return (
-    <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-5 space-y-2">
+    <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-5 space-y-2">
       <div className="flex items-center gap-2">
         <Icon className={`w-4 h-4 ${accent.split(' ')[0]}`} />
         <span className={`text-xs font-mono uppercase tracking-wider ${accent.split(' ').filter(c => c.startsWith('text-')).join(' ')}`}>
           {type === 'recovery' ? 'Recovery' : 'AI Coach'}
         </span>
       </div>
-      <p className="text-sm text-slate-200">{tips[0]}</p>
+      <p className="text-sm text-[var(--lean-text)]">{tips[0]}</p>
     </div>
   );
 };
+
+

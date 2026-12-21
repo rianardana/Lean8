@@ -38,7 +38,7 @@ function habitColor(count: number, hasAny: boolean) {
   if (count >= 5) return "bg-emerald-600 text-white";
   if (count >= 3) return "bg-emerald-300 text-emerald-950";
   if (count > 0) return "bg-emerald-100 text-emerald-900";
-  return hasAny ? "bg-slate-100 text-slate-700" : "bg-white text-slate-400 hover:bg-slate-50";
+  return hasAny ? "bg-slate-100 text-slate-700" : "bg-white text-[var(--lean-text-muted)] hover:bg-slate-50";
 }
 
 export const ProgressCalendar: React.FC<ProgressCalendarProps> = ({ onOpenDailyLog }) => {
@@ -66,7 +66,7 @@ export const ProgressCalendar: React.FC<ProgressCalendarProps> = ({ onOpenDailyL
   }
 
   if (!data) {
-    return <section className="rounded-3xl border border-slate-200 bg-white p-6 text-sm text-slate-500">{error || "Kalender progres belum tersedia."}</section>;
+    return <section className="rounded-3xl border border-slate-200 bg-white p-6 text-sm text-[var(--lean-text-muted)]">{error || "Kalender progres belum tersedia."}</section>;
   }
 
   const firstWeekday = (dateAtLocalNoon(data.startDate).getDay() + 6) % 7;
@@ -85,14 +85,14 @@ export const ProgressCalendar: React.FC<ProgressCalendarProps> = ({ onOpenDailyL
         <div>
           <span className="text-xs font-mono uppercase tracking-wider text-emerald-600">Jejak Konsistensi</span>
           <h3 id="progress-calendar-title" className="text-xl font-bold text-slate-900">Kalender Progres</h3>
-          <p className="mt-1 text-xs text-slate-500">30 hari terakhir · setiap catatan kecil ikut dihitung.</p>
+          <p className="mt-1 text-xs text-[var(--lean-text-muted)]">30 hari terakhir · setiap catatan kecil ikut dihitung.</p>
         </div>
         <div className="rounded-xl bg-emerald-500/10 p-2 text-emerald-600"><CalendarDays className="h-5 w-5" /></div>
       </div>
 
       <div className="grid grid-cols-7 gap-1.5 sm:gap-2" role="group" aria-label="Kalender 30 hari terakhir">
         {WEEKDAYS.map((day) => (
-          <div key={day} aria-hidden="true" className="pb-1 text-center text-[10px] font-semibold text-slate-400">{day}</div>
+          <div key={day} aria-hidden="true" className="pb-1 text-center text-[10px] font-semibold text-[var(--lean-text-muted)]">{day}</div>
         ))}
         {cells.map((day, index) => {
           if (!day) return <div key={`empty-${index}`} aria-hidden="true" />;
@@ -122,7 +122,7 @@ export const ProgressCalendar: React.FC<ProgressCalendarProps> = ({ onOpenDailyL
       </div>
 
       <div className="flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-3">
-        <div className="flex items-center gap-2 text-[10px] text-slate-500">
+        <div className="flex items-center gap-2 text-[10px] text-[var(--lean-text-muted)]">
           <span>Habit tercapai</span>
           <span className="h-3 w-3 rounded bg-slate-100" aria-hidden="true" />
           <span className="h-3 w-3 rounded bg-emerald-100" aria-hidden="true" />
@@ -130,7 +130,7 @@ export const ProgressCalendar: React.FC<ProgressCalendarProps> = ({ onOpenDailyL
           <span className="h-3 w-3 rounded bg-emerald-600" aria-hidden="true" />
           <span>lebih banyak</span>
         </div>
-        <span className="text-[10px] font-semibold text-slate-400">Titik biru = hari ini</span>
+        <span className="text-[10px] font-semibold text-[var(--lean-text-muted)]">Titik biru = hari ini</span>
       </div>
 
       <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
@@ -138,7 +138,7 @@ export const ProgressCalendar: React.FC<ProgressCalendarProps> = ({ onOpenDailyL
           <div>
             <p className="text-[10px] font-mono uppercase tracking-wide text-emerald-600">Detail hari</p>
             <h4 className="mt-0.5 text-sm font-bold capitalize text-slate-900">{formatDate(selected.date)}</h4>
-            <p className="mt-1 text-xs text-slate-500">
+            <p className="mt-1 text-xs text-[var(--lean-text-muted)]">
               {selected.hasHabitLog ? `${selected.habitCount} dari 6 habit tercapai` : "Checklist habit belum dicatat"}
             </p>
           </div>
@@ -156,7 +156,7 @@ export const ProgressCalendar: React.FC<ProgressCalendarProps> = ({ onOpenDailyL
             {HABITS.map((habit) => {
               const completed = selected.habits?.[habit.key] ?? false;
               return (
-                <div key={habit.key} className={`flex items-center gap-1.5 text-[10px] ${completed ? "font-semibold text-emerald-700" : "text-slate-400"}`}>
+                <div key={habit.key} className={`flex items-center gap-1.5 text-[10px] ${completed ? "font-semibold text-emerald-700" : "text-[var(--lean-text-muted)]"}`}>
                   {completed ? <Check className="h-3.5 w-3.5 shrink-0" /> : <Circle className="h-3 w-3 shrink-0" />}
                   <span>{habit.label}</span>
                 </div>
@@ -167,17 +167,19 @@ export const ProgressCalendar: React.FC<ProgressCalendarProps> = ({ onOpenDailyL
 
         {hasOtherProgress && (
           <div className="mt-3 flex flex-wrap gap-1.5 border-t border-slate-200 pt-3">
-            {selected.weight !== null && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600"><Scale className="h-3 w-3 text-emerald-600" />{selected.weight} kg</span>}
-            {selected.workoutCount > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600"><Dumbbell className="h-3 w-3 text-emerald-600" />{selected.workoutCount} workout</span>}
-            {selected.mealCount > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600"><Utensils className="h-3 w-3 text-amber-600" />{selected.mealCount} makanan</span>}
-            {selected.fastCount > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600"><Timer className="h-3 w-3 text-sky-600" />{selected.fastCount} puasa selesai</span>}
-            {selected.hasMeasurement && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600"><Ruler className="h-3 w-3 text-violet-600" />Ukuran tubuh</span>}
-            {selected.photoCount > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-slate-600"><ImageIcon className="h-3 w-3 text-pink-600" />{selected.photoCount} foto progres</span>}
+            {selected.weight !== null && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[var(--lean-text-muted)]"><Scale className="h-3 w-3 text-emerald-600" />{selected.weight} kg</span>}
+            {selected.workoutCount > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[var(--lean-text-muted)]"><Dumbbell className="h-3 w-3 text-emerald-600" />{selected.workoutCount} workout</span>}
+            {selected.mealCount > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[var(--lean-text-muted)]"><Utensils className="h-3 w-3 text-amber-600" />{selected.mealCount} makanan</span>}
+            {selected.fastCount > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[var(--lean-text-muted)]"><Timer className="h-3 w-3 text-sky-600" />{selected.fastCount} puasa selesai</span>}
+            {selected.hasMeasurement && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[var(--lean-text-muted)]"><Ruler className="h-3 w-3 text-violet-600" />Ukuran tubuh</span>}
+            {selected.photoCount > 0 && <span className="inline-flex items-center gap-1 rounded-full bg-white px-2.5 py-1 text-[10px] font-semibold text-[var(--lean-text-muted)]"><ImageIcon className="h-3 w-3 text-pink-600" />{selected.photoCount} foto progres</span>}
           </div>
         )}
 
-        {!selectedHasProgress && <p className="mt-3 text-[11px] text-slate-400">Belum ada progres tercatat pada tanggal ini. Kamu masih bisa melengkapi checklist.</p>}
+        {!selectedHasProgress && <p className="mt-3 text-[11px] text-[var(--lean-text-muted)]">Belum ada progres tercatat pada tanggal ini. Kamu masih bisa melengkapi checklist.</p>}
       </div>
     </section>
   );
 };
+
+

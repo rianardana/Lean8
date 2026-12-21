@@ -43,7 +43,7 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
   const subTabs = section === "activity" ? ACTIVITY_TABS : section === "progress" ? PROGRESS_TABS : [];
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[#0b1016]/95 backdrop-blur-xl border-t border-[#232e3a] safe-area-pb">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[var(--lean-bg)]/95 backdrop-blur-xl border-t border-[var(--lean-border)] safe-area-pb">
       <div className="max-w-4xl mx-auto flex items-stretch justify-around px-1 py-1.5">
         {SECTIONS.map((s) => {
           const Icon = s.icon;
@@ -53,7 +53,7 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
               key={s.id}
               onClick={() => setSection(s.id)}
               className={`relative flex flex-col items-center justify-center gap-0.5 flex-1 py-1.5 rounded-xl transition-all duration-200 ${
-                isActive ? "text-emerald-400" : "text-slate-500 hover:text-slate-400"
+                isActive ? "text-emerald-400" : "text-[var(--lean-text-muted)] hover:text-[var(--lean-text-muted)]"
               }`}
             >
               {isActive && (
@@ -67,7 +67,7 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
 
         <button
           onClick={onOpenMore}
-          className={`relative flex flex-col items-center justify-center gap-0.5 flex-1 py-1.5 rounded-xl transition-all duration-200 ${moreSections.includes(section) ? "text-emerald-400" : "text-slate-500 hover:text-slate-400"}`}
+          className={`relative flex flex-col items-center justify-center gap-0.5 flex-1 py-1.5 rounded-xl transition-all duration-200 ${moreSections.includes(section) ? "text-emerald-400" : "text-[var(--lean-text-muted)] hover:text-[var(--lean-text-muted)]"}`}
         >
           {moreSections.includes(section) && (
             <span className="absolute top-0 w-7 h-0.5 bg-gradient-to-r from-emerald-400 to-teal-400 rounded-full" />
@@ -87,8 +87,8 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
                 onClick={() => setActiveTab(t.id)}
                 className={`w-full text-left px-3 py-1.5 rounded-lg text-xs font-medium transition ${
                   isActive
-                    ? "bg-[#131a23] text-emerald-400 border border-emerald-500/30"
-                    : "text-slate-400 hover:text-slate-200 hover:bg-[#131a23]/50"
+                    ? "bg-[var(--lean-surface)] text-emerald-400 border border-emerald-500/30"
+                    : "text-[var(--lean-text-muted)] hover:text-[var(--lean-text)] hover:bg-[var(--lean-surface)]/50"
                 }`}
               >
                 {t.label}
@@ -100,3 +100,5 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
     </nav>
   );
 };
+
+

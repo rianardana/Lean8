@@ -37,7 +37,7 @@ export const BmiVisual: React.FC<{ weight: number; heightCm: number }> = ({ weig
   }).join(", ");
 
   return (
-    <div className="relative overflow-hidden bg-[#131a23] border border-[#232e3a] rounded-3xl p-6 sm:p-7 shadow-sm">
+    <div className="relative overflow-hidden bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-6 sm:p-7 shadow-sm">
       <div className="absolute -top-16 -right-16 w-56 h-56 rounded-full blur-3xl opacity-[0.07] pointer-events-none" style={{ background: meta.color }} />
 
       <div className="relative flex flex-col sm:flex-row items-center gap-7">
@@ -72,7 +72,7 @@ export const BmiVisual: React.FC<{ weight: number; heightCm: number }> = ({ weig
         {/* Info */}
         <div className="flex-1 w-full space-y-4">
           <div className="flex items-center justify-between gap-3">
-            <span className="text-xs font-mono uppercase tracking-wider text-slate-400">Kondisi Tubuh</span>
+            <span className="text-xs font-mono uppercase tracking-wider text-[var(--lean-text-muted)]">Kondisi Tubuh</span>
             <span className="px-2.5 py-1 rounded-full text-[11px] font-bold border" style={{ background: `${meta.color}15`, color: meta.color, borderColor: `${meta.color}35` }}>
               {meta.label}
             </span>
@@ -80,29 +80,31 @@ export const BmiVisual: React.FC<{ weight: number; heightCm: number }> = ({ weig
 
           <div className="flex items-baseline gap-2">
             <span className="text-5xl font-black tracking-tight" style={{ color: meta.color }}>{bmi}</span>
-            <span className="text-sm font-medium text-slate-400">kg/m²</span>
-            <span className="ml-auto text-[11px] font-mono text-slate-400">{meta.range}</span>
+            <span className="text-sm font-medium text-[var(--lean-text-muted)]">kg/m²</span>
+            <span className="ml-auto text-[11px] font-mono text-[var(--lean-text-muted)]">{meta.range}</span>
           </div>
 
           {/* Gauge BMI */}
           <div className="space-y-2">
             <div className="relative h-2.5 rounded-full" style={{ background: `linear-gradient(to right, ${stops})` }}>
                 <div
-                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[#131a23] border-[3px] shadow-md"
+                  className="absolute top-1/2 -translate-y-1/2 w-4 h-4 rounded-full bg-[var(--lean-surface)] border-[3px] shadow-md"
                   style={{ left: `calc(${pos}% - 8px)`, borderColor: meta.color }}
                 />
             </div>
-            <div className="flex justify-between text-[9px] font-mono text-slate-400">
+            <div className="flex justify-between text-[9px] font-mono text-[var(--lean-text-muted)]">
               <span>14</span><span>18.5</span><span>25</span><span>30</span><span>40</span>
             </div>
-            <div className="flex justify-between text-[9px] font-medium text-slate-400">
+            <div className="flex justify-between text-[9px] font-medium text-[var(--lean-text-muted)]">
               {ZONES.map((z) => <span key={z.label} style={{ color: z.color }}>{z.label}</span>)}
             </div>
           </div>
 
-          <p className="text-xs text-slate-500 leading-relaxed">{meta.hint}</p>
+          <p className="text-xs text-[var(--lean-text-muted)] leading-relaxed">{meta.hint}</p>
         </div>
       </div>
     </div>
   );
 };
+
+

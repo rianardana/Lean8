@@ -13,13 +13,13 @@ const QUESTIONS = [
   {
     key: "mood",
     label: "Mood hari ini",
-    type: "select" as const,
+    type: "emoji" as const,
     options: ["😊 Baik", "😐 Biasa", "😞 Lemah", "🔥 Semangat"],
   },
   {
     key: "energy",
     label: "Energi badan",
-    type: "select" as const,
+    type: "emoji" as const,
     options: ["⚡ Tinggi", "🔋 Cukup", "🪫 Rendah"],
   },
   {
@@ -83,15 +83,15 @@ export const ReflectionView: React.FC<ReflectionViewProps> = ({ onSaved }) => {
     }
   };
 
-  if (loading) return <div className="h-40 animate-pulse rounded-3xl border border-[#232e3a] bg-[#131a23]" aria-label="Memuat refleksi" />;
+  if (loading) return <div className="h-40 animate-pulse rounded-3xl border border-[var(--lean-border)] bg-[var(--lean-surface)]" aria-label="Memuat refleksi" />;
 
   if (reflection && saved) {
     return (
-      <section className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-5 sm:p-6 space-y-3 animate-fade-in">
+      <section className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-5 sm:p-6 space-y-3 animate-fade-in">
         <div className="flex items-center justify-between">
           <div>
             <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">Refleksi Harian</span>
-            <h3 className="text-base font-bold text-slate-100">Disimpan untuk hari ini</h3>
+            <h3 className="text-base font-bold text-[var(--lean-text)]">Disimpan untuk hari ini</h3>
           </div>
           <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
             <CheckCircle2 className="w-4 h-4" />
@@ -102,28 +102,28 @@ export const ReflectionView: React.FC<ReflectionViewProps> = ({ onSaved }) => {
             const v = answers[q.key] || String(reflection.answers[q.key] ?? "");
             if (!v) return null;
             return (
-              <div key={q.key} className="flex items-start gap-2 px-3 py-2 rounded-xl bg-[#0b1016]/30 border border-transparent hover:border-[#232e3a] transition-colors">
+              <div key={q.key} className="flex items-start gap-2 px-3 py-2 rounded-xl bg-[var(--lean-surface)]/30 border border-[var(--lean-border)]/50 hover:border-[var(--lean-border)] transition-colors">
                 <Heart className="w-4 h-4 shrink-0 text-emerald-500/50 mt-0.5" />
                 <div className="flex-1">
-                  <p className="text-[11px] font-semibold text-slate-500 uppercase tracking-wider">{q.label}</p>
-                  <p className="text-sm text-slate-200">{v}</p>
+                  <p className="text-[11px] font-semibold text-[var(--lean-text-muted)] uppercase tracking-wider">{q.label}</p>
+                  <p className="text-sm text-[var(--lean-text)]">{v}</p>
                 </div>
               </div>
             );
           })}
         </div>
-        <p className="text-[11px] text-slate-500 text-center">Refleksi bersifat opsional dan hanya untuk kamu sendiri.</p>
+        <p className="text-[11px] text-[var(--lean-text-muted)] text-center">Refleksi bersifat opsional dan hanya untuk kamu sendiri.</p>
       </section>
     );
   }
 
   return (
-    <section className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-5 sm:p-6 space-y-4 animate-fade-in">
+    <section className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-5 sm:p-6 space-y-4 animate-fade-in">
       <div className="flex items-center justify-between">
         <div>
           <span className="text-xs font-mono text-emerald-400 uppercase tracking-wider">Opsional &lt; 2 menit</span>
-          <h3 className="text-base font-bold text-slate-100">Refleksi Hari Ini</h3>
-          <p className="mt-1 text-xs text-slate-500">Bersampaikan saja, tidak ada jawaban salah.</p>
+          <h3 className="text-base font-bold text-[var(--lean-text)]">Refleksi Hari Ini</h3>
+          <p className="mt-1 text-xs text-[var(--lean-text-muted)]">Bersampaikan saja, tidak ada jawaban salah.</p>
         </div>
         <div className="p-2 rounded-xl bg-emerald-500/10 text-emerald-400">
           <Sparkles className="w-4 h-4" />
@@ -132,25 +132,31 @@ export const ReflectionView: React.FC<ReflectionViewProps> = ({ onSaved }) => {
       <form onSubmit={(e) => { e.preventDefault(); handleSave(); }} className="space-y-3">
         {QUESTIONS.map((q) => (
           <div key={q.key} className="space-y-1">
-            <label className="text-xs font-semibold text-slate-300">{q.label}</label>
-            {q.type === "select" ? (
-              <select
-                value={answers[q.key] || ""}
-                onChange={(e) => handleChange(q.key, e.target.value)}
-                className="w-full bg-[#0b1016]/40 border border-[#232e3a] rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500"
-              >
-                <option value="">Pilih salah satu</option>
+            <label className="text-xs font-semibold text-[var(--lean-text-muted)]">{q.label}</label>
+            {q.type === "emoji" ? (
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                 {q.options.map((opt) => (
-                  <option key={opt} value={opt}>{opt}</option>
+                  <button
+                    key={opt}
+                    type="button"
+                    onClick={() => handleChange(q.key, opt)}
+                    className={`w-full py-2.5 rounded-xl text-sm font-medium transition-colors border ${
+                      answers[q.key] === opt
+                        ? "bg-emerald-500/20 border-emerald-500/50 text-emerald-300"
+                        : "bg-[var(--lean-surface)] border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:bg-[var(--lean-surface-lift)]"
+                    }`}
+                  >
+                    {opt}
+                  </button>
                 ))}
-              </select>
+              </div>
             ) : (
               <textarea
                 rows={2}
                 value={answers[q.key] || ""}
                 onChange={(e) => handleChange(q.key, e.target.value)}
                 placeholder={q.placeholder}
-                className="w-full bg-[#0b1016]/40 border border-[#232e3a] rounded-xl px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-emerald-500 placeholder:text-slate-600 resize-none"
+                className="w-full bg-[var(--lean-surface)]/40 border border-[var(--lean-border)] rounded-xl px-3 py-2 text-sm text-[var(--lean-text)] focus:outline-none focus:border-emerald-500 placeholder:text-[var(--lean-text-muted)] resize-none"
               />
             )}
           </div>
@@ -175,16 +181,18 @@ export const ReflectionView: React.FC<ReflectionViewProps> = ({ onSaved }) => {
         <button
           type="button"
           onClick={() => { setSaved(true); onSaved?.(); }}
-          className="w-full py-3 rounded-2xl border border-[#232e3a] text-slate-500 text-sm hover:border-slate-600 hover:text-slate-300 transition-colors flex items-center justify-center gap-2"
+          className="w-full py-3 rounded-2xl border border-[var(--lean-border)] text-[var(--lean-text-muted)] text-sm hover:border-[var(--lean-border)] hover:text-[var(--lean-text)] transition-colors flex items-center justify-center gap-2"
         >
           <ArrowLeft className="w-4 h-4" /> Lewati untuk hari ini
         </button>
+        {saved && (
+          <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-emerald-400 text-sm text-center animate-fade-in">
+            Disimpan! Refleksi akan membantu pola kebiasaan kamu menjadi lebih jelas.
+          </div>
+        )}
       </form>
-      {saved && (
-        <div className="rounded-2xl bg-emerald-500/10 border border-emerald-500/30 p-3 text-emerald-400 text-sm text-center animate-fade-in">
-          Disimpan! Refleksi akan membantu pola kebiasaan kamu menjadi lebih jelas.
-        </div>
-      )}
     </section>
   );
 };
+
+

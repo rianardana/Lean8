@@ -55,39 +55,39 @@ export const AchievementsView: React.FC = () => {
     try { await shareAchievement(m); } catch { /* user cancel share sheet */ }
   };
 
-  if (loading) return <p className="text-xs text-slate-500 animate-pulse">Memuat prestasi...</p>;
+  if (loading) return <p className="text-xs text-[var(--lean-text-muted)] animate-pulse">Memuat prestasi...</p>;
 
   return (
     <div className="space-y-6">
-      <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-5 sm:p-6">
+      <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-5 sm:p-6">
         <div className="flex flex-wrap gap-4 items-center">
           <div className="flex flex-col gap-1">
-            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Streak Kebiasaan</span>
+            <span className="text-[10px] font-mono text-[var(--lean-text-muted)] uppercase tracking-wider">Streak Kebiasaan</span>
             <p className="text-2xl font-black text-emerald-400">{streak} hari</p>
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Refleksi Berturut</span>
+            <span className="text-[10px] font-mono text-[var(--lean-text-muted)] uppercase tracking-wider">Refleksi Berturut</span>
             <p className="text-2xl font-black text-teal-400">{reflectionStreak} hari</p>
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Hari Aktif</span>
-            <p className="text-2xl font-black text-slate-200">{activeDays} hari</p>
+            <span className="text-[10px] font-mono text-[var(--lean-text-muted)] uppercase tracking-wider">Hari Aktif</span>
+            <p className="text-2xl font-black text-[var(--lean-text)]">{activeDays} hari</p>
           </div>
           <div className="flex flex-col gap-1">
-            <span className="text-[10px] font-mono text-slate-500 uppercase tracking-wider">Level</span>
-            <p className="text-2xl font-black text-slate-100">Lv {level}</p>
+            <span className="text-[10px] font-mono text-[var(--lean-text-muted)] uppercase tracking-wider">Level</span>
+            <p className="text-2xl font-black text-[var(--lean-text)]">Lv {level}</p>
           </div>
         </div>
       </div>
 
       <div>
-        <h3 className="text-sm font-bold text-slate-200 mb-3">Level Badges</h3>
+        <h3 className="text-sm font-bold text-[var(--lean-text)] mb-3">Level Badges</h3>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {LEVEL_BADGES.map((b) => {
             const unlocked = level >= b.level;
             const needXp = b.level * 100;
             return (
-              <div key={b.level} className="relative aspect-[9/16] rounded-3xl overflow-hidden border border-[#232e3a] bg-gradient-to-b from-[#0b1016] via-[#131a23] to-emerald-900/20">
+              <div key={b.level} className="relative aspect-[9/16] rounded-3xl overflow-hidden border border-[var(--lean-border)] bg-gradient-to-b from-[var(--lean-bg)] via-[var(--lean-surface)] to-emerald-900/20">
                 <img src={b.image} alt={b.title} className={`absolute inset-0 w-full h-full object-cover ${unlocked ? "drop-shadow-2xl" : "grayscale opacity-40"}`} />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/30" />
                 {!unlocked && (
@@ -119,14 +119,14 @@ export const AchievementsView: React.FC = () => {
       </div>
 
       {items.length === 0 ? (
-        <div className="bg-[#131a23] border border-[#232e3a] rounded-3xl p-6 text-center space-y-1">
-          <p className="text-sm font-bold text-slate-200">Belum ada prestasi</p>
-          <p className="text-xs text-slate-500">Jaga streak & refleksi — pencapaian pertama lo bakal muncul di sini.</p>
+        <div className="bg-[var(--lean-surface)] border border-[var(--lean-border)] rounded-3xl p-6 text-center space-y-1">
+          <p className="text-sm font-bold text-[var(--lean-text)]">Belum ada prestasi</p>
+          <p className="text-xs text-[var(--lean-text-muted)]">Jaga streak & refleksi — pencapaian pertama lo bakal muncul di sini.</p>
         </div>
       ) : (
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
           {items.map((m) => (
-            <div key={m.id} className="relative aspect-[9/16] rounded-3xl overflow-hidden border border-[#232e3a] bg-[#0b1016]/40">
+            <div key={m.id} className="relative aspect-[9/16] rounded-3xl overflow-hidden border border-[var(--lean-border)] bg-[var(--lean-surface)]/40">
               <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 178" preserveAspectRatio="none" aria-hidden="true">
                 <line x1="-10" y1="30" x2="110" y2="70" stroke="white" strokeOpacity="0.10" strokeWidth="0.6" />
                 <line x1="-10" y1="70" x2="110" y2="30" stroke="white" strokeOpacity="0.10" strokeWidth="0.6" />
@@ -160,3 +160,5 @@ export const AchievementsView: React.FC = () => {
     </div>
   );
 };
+
+
