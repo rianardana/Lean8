@@ -22,8 +22,23 @@ export const SECTIONS = [
   { id: "learn", label: "Pelajari", icon: BookOpen },
 ] as const;
 
+const ACTIVITY_TABS = [
+  { id: "fast", label: "Puasa", icon: Dumbbell },
+  { id: "workout", label: "Workout", icon: Dumbbell },
+  { id: "nutrition", label: "Nutrisi", icon: LayoutDashboard },
+  { id: "mealprep", label: "Meal Prep", icon: LayoutDashboard },
+  { id: "fastReport", label: "Laporan Puasa", icon: LayoutDashboard },
+] as const;
+
+const PROGRESS_TABS = [
+  { id: "progress", label: "Berat", icon: Scale },
+  { id: "bmi", label: "BMI", icon: Scale },
+] as const;
+
 export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, setActiveTab, onOpenMore, onCloseMore }) => {
   const moreSections = ["activity", "progress"];
+
+  const subTabs = section === "activity" ? ACTIVITY_TABS : section === "progress" ? PROGRESS_TABS : [];
 
   return (
     <nav className="fixed bottom-0 left-0 right-0 z-50 bg-[var(--lean-bg)]/95 backdrop-blur-xl border-t border-[var(--lean-border)] safe-area-pb">
@@ -62,6 +77,34 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
           <span className={`text-[10px] font-medium leading-none ${moreSections.includes(section) ? "text-emerald-400" : ""}`}>Lainnya</span>
         </button>
       </div>
+
+      {moreSections.includes(section) && subTabs.length > 0 && (
+        <div className="max-w-4xl mx-auto px-2 mt-2 space-y-1">
+          <div className="grid grid-cols-2 gap-3">
+            {subTabs.map((t) => {
+              const Icon = t.icon;
+              const isActive = activeTab === t.id;
+              return (
+                <button
+                  key={t.id}
+                  onClick={() => {
+                    setActiveTab(t.id);
+                    onCloseMore();
+                  }}
+                  className={`flex flex-col items-center justify-center gap-1 py-3 rounded-2xl border transition-all duration-200 ${
+                    isActive
+                      ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400 shadow-sm shadow-emerald-500/20"
+                      : "bg-[var(--lean-surface)] border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-emerald-500/50 hover:text-[var(--lean-text)] hover:bg-[var(--lean-surface-lift)]"
+                  } min-h-[70px]`}
+                >
+                  <Icon className={`w-6 h-6 ${isActive ? "text-emerald-400" : "text-[var(--lean-text-muted)]"}`} />
+                  <span className={`text-[11px] font-semibold leading-tight ${isActive ? "text-emerald-400" : ""}`}>{t.label}</span>
+                </button>
+              );
+            })}
+          </div>
+        </div>
+      )}
     </nav>
   );
 };
