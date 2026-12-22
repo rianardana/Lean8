@@ -74,7 +74,6 @@ export const PROGRAMS: Program[] = [
     emoji: "🔥",
     tagline: "Plank & core circuit, 21 hari berturut-turut",
     progression: "Tambah durasi plank & reps tiap minggu",
-    cover: "/Perut%20Rata.png",
     variants: [
       {
         type: "gym",
@@ -110,7 +109,7 @@ export const PROGRAMS: Program[] = [
     emoji: "🏋️",
     tagline: "Dorong: dada lebar, bahu kuat",
     progression: "Naik beban/rep tiap minggu",
-    cover: "/Dada%20%26%20Bahu.png",
+    cover: "/Dada%20Card.webp",
     variants: [
       {
         type: "gym",
@@ -146,7 +145,7 @@ export const PROGRAMS: Program[] = [
     emoji: "🧗",
     tagline: "Tegak, punggung kuat, bahu lebar",
     progression: "Naik beban/rep tiap minggu",
-    cover: "/Pull%20Up.png",
+    cover: "/pull%20up.webp",
     variants: [
       {
         type: "gym",
@@ -182,7 +181,7 @@ export const PROGRAMS: Program[] = [
     emoji: "🦵",
     tagline: "Kaki kuat, glute kencang",
     progression: "Naik beban/rep tiap minggu",
-    cover: "/Kaki%20%26%20Glutes.png",
+    cover: "/Kaki%20Card.webp",
     variants: [
       {
         type: "gym",
