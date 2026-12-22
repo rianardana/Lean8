@@ -12,6 +12,7 @@ interface NavbarProps {
   setActiveTab: (tab: string) => void;
   onOpenMore: () => void;
   onCloseMore: () => void;
+  isMoreOpen: boolean;
 }
 
 export const SECTIONS = [
@@ -38,7 +39,7 @@ const PROGRESS_SUBMENU = [
 const SUBMENU_BUTTON = "flex flex-col items-center justify-center gap-2.5 py-8 rounded-3xl border transition-all duration-200 border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-emerald-500/40 hover:text-emerald-400 hover:shadow-md hover:bg-[var(--lean-surface-lift)] min-h-[120px]";
 const SUBMENU_BUTTON_ACTIVE = "bg-emerald-500/10 border-emerald-500/40 text-emerald-400 shadow-sm shadow-emerald-500/20";
 
-export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, setActiveTab, onOpenMore, onCloseMore }) => {
+export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, setActiveTab, onOpenMore, onCloseMore, isMoreOpen }) => {
   const moreSections = ["activity", "progress"];
 
   const subTabs = section === "activity" ? ACTIVITY_SUBMENU : section === "progress" ? PROGRESS_SUBMENU : [];
@@ -81,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
         </button>
       </div>
 
-      {moreSections.includes(section) && subTabs.length > 0 && (
+      {isMoreOpen && moreSections.includes(section) && subTabs.length > 0 && (
         <div className="max-w-4xl mx-auto px-2 mt-2 space-y-1">
           <div className="grid grid-cols-2 gap-3">
             {subTabs.map((item) => {
