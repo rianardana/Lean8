@@ -110,9 +110,14 @@ export const LearningView: React.FC<LearningViewProps> = ({ onLessonClick }) => 
             return (
               <button
                 key={module.id}
-                disabled={isComingSoon}
-                className={`group flex flex-col gap-3 rounded-3xl border p-5 transition-all duration-200 ${
-                  isComingSoon
+                disabled={isComingSoon || module.lessons.length === 0}
+                onClick={() => {
+                  if (!isComingSoon && module.lessons.length > 0) {
+                    onLessonClick?.(module.id, module.lessons[0].id);
+                  }
+                }}
+                className={`group flex flex-col gap-3 rounded-3xl border p-5 transition-all duration-200 cursor-pointer ${
+                  isComingSoon || module.lessons.length === 0
                     ? "bg-[var(--lean-surface)]/30 border-[var(--lean-border)]/50 text-[var(--lean-text-muted)] opacity-70"
                     : "bg-[var(--lean-surface)] border-[var(--lean-border)] hover:border-emerald-500/50 hover:shadow-md"
                 }`}

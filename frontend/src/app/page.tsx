@@ -28,6 +28,7 @@ import { HabitHistoryView } from "@/components/HabitHistoryView";
 import { WeightNudge } from "@/components/WeightNudge";
 import { LearningView } from "@/components/LearningView";
 import { LessonView } from "@/components/LessonView";
+import { SettingsView } from "@/components/SettingsView";
 import { maybeShowWeeklyReminder } from "@/lib/weekly-reminder";
 import { ensurePushSubscription, pushSupported } from "@/lib/push";
 import { DashboardData } from "@/types";
@@ -278,7 +279,7 @@ export default function Home() {
       </header>
 
       <main className="flex-1 max-w-4xl w-full mx-auto px-4 pt-5 pb-24 sm:pb-28 space-y-6">
-        {section === "home" && dashboardData && (
+        {section === "home" && activeTab === "dashboard" && dashboardData && (
           <>
             <MotivationCard />
             <ProactiveCoachCard />
@@ -292,6 +293,7 @@ export default function Home() {
             <WeeklyRecap />
           </>
         )}
+        {section === "home" && activeTab === "settings" && <SettingsView onSaved={refreshDashboard} />}
         {section === "growth" && (
           <>
             <HabitHistoryView />
@@ -366,29 +368,41 @@ export default function Home() {
       {moreOpen && (
         <div className="fixed inset-0 z-[70] bg-[var(--lean-bg)]/60 backdrop-blur-sm" onClick={() => setMoreOpen(false)}>
           <div className="absolute bottom-0 left-0 right-0 bg-[var(--lean-surface)] rounded-t-3xl p-6 pb-10 max-w-4xl mx-auto" onClick={(e) => e.stopPropagation()}>
-            <div className="flex items-center justify-between mb-4">
+            <div className="flex items-center justify-between mb-6">
               <h3 className="text-lg font-bold text-[var(--lean-text)]">Menu Lainnya</h3>
-              <button onClick={() => setMoreOpen(false)} className="text-[var(--lean-text-muted)] text-sm px-2 font-semibold">Tutup</button>
+              <button onClick={() => setMoreOpen(false)} className="text-[var(--lean-text-muted)] text-sm font-semibold px-3 py-1.5 rounded-xl border border-[var(--lean-border)] hover:bg-[var(--lean-surface-lift)]">Tutup</button>
             </div>
-            <div className="grid grid-cols-2 gap-3">
+            <div className="grid grid-cols-3 gap-4">
               <button
                 key="settings"
                 onClick={() => { setSection("home"); setActiveTab("settings"); setMoreOpen(false); }}
-                className="flex flex-col items-center gap-2 py-5 rounded-2xl border transition-all border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-emerald-500/40 hover:text-emerald-400"
+                className="flex flex-col items-center gap-2.5 py-8 rounded-3xl border transition-all duration-200 border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-emerald-500/40 hover:text-emerald-400 hover:shadow-md hover:bg-[var(--lean-surface-lift)] min-h-[120px]"
               >
-                <SettingsIcon className="w-6 h-6" />
-                <span className="text-xs font-semibold">Setting</span>
+                <SettingsIcon className="w-8 h-8" />
+                <span className="text-sm font-semibold leading-tight">Setting</span>
               </button>
               <button
                 onClick={() => { setShowTour(true); setMoreOpen(false); }}
-                className="flex flex-col items-center gap-2 py-5 rounded-2xl border transition-all border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-emerald-500/40 hover:text-emerald-400"
+                className="flex flex-col items-center gap-2.5 py-8 rounded-3xl border transition-all duration-200 border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-emerald-500/40 hover:text-emerald-400 hover:shadow-md hover:bg-[var(--lean-surface-lift)] min-h-[120px]"
               >
-                <svg viewBox="0 0 24 24" className="w-6 h-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                   <circle cx="12" cy="12" r="10" />
                   <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
                   <path d="M12 17h.01" />
                 </svg>
-                <span className="text-xs font-semibold">Petunjuk</span>
+                <span className="text-sm font-semibold leading-tight">Petunjuk</span>
+              </button>
+              <button
+                key="logout"
+                onClick={() => { handleLogout(); setMoreOpen(false); }}
+                className="flex flex-col items-center gap-2.5 py-8 rounded-3xl border transition-all duration-200 border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-rose-500/40 hover:text-rose-400 hover:shadow-md hover:bg-[var(--lean-surface-lift)] min-h-[120px]"
+              >
+                <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                  <polyline points="16 17 21 12 16 7" />
+                  <line x1="21" y1="12" x2="9" y2="12" />
+                </svg>
+                <span className="text-sm font-semibold leading-tight">Keluar</span>
               </button>
             </div>
           </div>
