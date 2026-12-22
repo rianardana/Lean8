@@ -11,6 +11,8 @@ interface NavbarProps {
   activeTab: string;
   setActiveTab: (tab: string) => void;
   onOpenMore: () => void;
+  onCloseMore: () => void;
+  isMoreOpen: boolean;
 }
 
 export const SECTIONS = [
@@ -38,7 +40,7 @@ const PROGRESS_TABS = [
   { id: "bmi", label: "BMI", icon: Scale },
 ] as const;
 
-export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, setActiveTab, onOpenMore }) => {
+export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, setActiveTab, onOpenMore, onCloseMore, isMoreOpen }) => {
   const moreSections = ["activity", "progress"];
 
   const subTabs = section === "activity" ? ACTIVITY_TABS : section === "progress" ? PROGRESS_TABS : [];
@@ -78,7 +80,7 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
         </button>
       </div>
 
-      {moreSections.includes(section) && subTabs.length > 0 && (
+      {isMoreOpen && moreSections.includes(section) && subTabs.length > 0 && (
         <div className="max-w-4xl mx-auto px-2 mt-2">
           <div className="grid grid-cols-2 gap-3">
             {subTabs.map((t) => {
@@ -86,7 +88,10 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
               return (
                 <button
                   key={t.id}
-                  onClick={() => setActiveTab(t.id)}
+                  onClick={() => {
+                    setActiveTab(t.id);
+                    onCloseMore();
+                  }}
                   className={`flex flex-col items-center justify-center gap-1 py-4 rounded-2xl border transition-all duration-200 ${
                     isActive
                       ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400 shadow-sm shadow-emerald-500/20"

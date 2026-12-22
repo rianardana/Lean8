@@ -342,6 +342,8 @@ export default function Home() {
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         onOpenMore={() => setMoreOpen(true)}
+        onCloseMore={() => setMoreOpen(false)}
+        isMoreOpen={moreOpen}
       />
 
       <button
