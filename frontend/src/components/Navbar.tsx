@@ -54,7 +54,10 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
           return (
             <button
               key={s.id}
-              onClick={() => setSection(s.id)}
+              onClick={() => {
+                setSection(s.id);
+                onCloseMore();
+              }}
               className={`relative flex flex-col items-center justify-center gap-0.5 flex-1 py-1.5 rounded-xl transition-all duration-200 ${
                 isActive ? "text-emerald-400" : "text-[var(--lean-text-muted)] hover:text-[var(--lean-text-muted)]"
               }`}
