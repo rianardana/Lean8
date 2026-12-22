@@ -12,7 +12,6 @@ interface NavbarProps {
   setActiveTab: (tab: string) => void;
   onOpenMore: () => void;
   onCloseMore: () => void;
-  isMoreOpen: boolean;
 }
 
 export const SECTIONS = [
@@ -40,7 +39,7 @@ const PROGRESS_TABS = [
   { id: "bmi", label: "BMI", icon: Scale },
 ] as const;
 
-export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, setActiveTab, onOpenMore, onCloseMore, isMoreOpen }) => {
+export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, setActiveTab, onOpenMore, onCloseMore }) => {
   const moreSections = ["activity", "progress"];
 
   const subTabs = section === "activity" ? ACTIVITY_TABS : section === "progress" ? PROGRESS_TABS : [];
@@ -83,7 +82,7 @@ export const Navbar: React.FC<NavbarProps> = ({ section, setSection, activeTab, 
         </button>
       </div>
 
-      {isMoreOpen && moreSections.includes(section) && subTabs.length > 0 && (
+      {moreSections.includes(section) && subTabs.length > 0 && (
         <div className="max-w-4xl mx-auto px-2 mt-2">
           <div className="grid grid-cols-2 gap-3">
             {subTabs.map((t) => {
