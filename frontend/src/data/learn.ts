@@ -29,7 +29,7 @@ export const LEARNING_MODULES: LearningModule[] = [
             id: "s2",
             type: "visual",
             visual: {
-              src: "/human torso.webp",
+              src: "/human%20torso.webp",
               alt: "Overview anatomi tubuh",
               caption: "Tubuh menyimpan lemak sebagai cadangan energi yang aman.",
               aspect: "landscape",
@@ -105,7 +105,7 @@ export const LEARNING_MODULES: LearningModule[] = [
             id: "s2",
             type: "visual",
             visual: {
-              src: "/subcutaeous fat.webp",
+              src: "/subcutaeous%20fat.webp",
               alt: "Lemak subkutan di bawah kulit",
               caption: "Lemak subkutan terletak di bawah kulit, bukan di dalam organ.",
               aspect: "landscape",
@@ -152,7 +152,7 @@ export const LEARNING_MODULES: LearningModule[] = [
             id: "s2",
             type: "visual",
             visual: {
-              src: "/visceral fat.webp",
+              src: "/visceral%20fat.webp",
               alt: "Lemak viseral di sekitar organ dalam",
               caption: "Lemak viseral mengelilingi organ dalam di rongga perut.",
               aspect: "landscape",
@@ -193,7 +193,7 @@ export const LEARNING_MODULES: LearningModule[] = [
             id: "s1",
             type: "visual",
             visual: {
-              src: "/subkutan vs visceral.webp",
+              src: "/subkutan%20vs%20visceral.webp",
               alt: "Perbandingan dua jenis lemak",
               caption: "Dua jenis lemak dengan lokasi dan ciri yang berbeda.",
               aspect: "landscape",
