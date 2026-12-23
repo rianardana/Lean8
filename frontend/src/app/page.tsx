@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
-import { Navbar } from "@/components/Navbar";
+import { Navbar, ACTIVITY_SUBMENU, PROGRESS_SUBMENU } from "@/components/Navbar";
 import { DashboardView } from "@/components/DashboardView";
 import { DailyCheckView } from "@/components/DailyCheckView";
 import { CalorieTracker } from "@/components/CalorieTracker";
@@ -343,7 +343,6 @@ export default function Home() {
         setActiveTab={setActiveTab}
         onOpenMore={() => setMoreOpen(true)}
         onCloseMore={() => setMoreOpen(false)}
-        isMoreOpen={moreOpen}
       />
 
       <button
@@ -375,6 +374,19 @@ export default function Home() {
               <button onClick={() => setMoreOpen(false)} className="text-[var(--lean-text-muted)] text-sm font-semibold px-3 py-1.5 rounded-xl border border-[var(--lean-border)] hover:bg-[var(--lean-surface-lift)]">Tutup</button>
             </div>
             <div className="grid grid-cols-3 gap-4">
+              {(section === "activity" ? ACTIVITY_SUBMENU : section === "progress" ? PROGRESS_SUBMENU : []).map((item) => {
+                const isActive = activeTab === item.id;
+                return (
+                  <button
+                    key={item.id}
+                    onClick={() => { setActiveTab(item.id); setMoreOpen(false); }}
+                    className={`flex flex-col items-center gap-2.5 py-8 rounded-3xl border transition-all duration-200 min-h-[120px] ${isActive ? "bg-emerald-500/10 border-emerald-500/40 text-emerald-400 shadow-sm shadow-emerald-500/20" : "border-[var(--lean-border)] text-[var(--lean-text-muted)] hover:border-emerald-500/40 hover:text-emerald-400 hover:shadow-md hover:bg-[var(--lean-surface-lift)]"}`}
+                  >
+                    {item.svg}
+                    <span className={`text-sm font-semibold leading-tight ${isActive ? "text-emerald-400" : ""}`}>{item.label}</span>
+                  </button>
+                );
+              })}
               <button
                 key="settings"
                 onClick={() => { setSection("home"); setActiveTab("settings"); setMoreOpen(false); }}
